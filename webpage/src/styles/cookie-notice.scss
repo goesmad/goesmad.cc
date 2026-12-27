@@ -1,0 +1,117 @@
+// @import "variables.scss";
+
+.cookie-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    .cookie-notice-overlay {
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -5;
+        background: $color--black-opacity;
+        backdrop-filter: blur(.1rem);
+    }
+
+    .cookie-notice-inner {
+        width: calc(100% - 3rem);
+        max-width: 800px;
+        padding: 3rem;
+        position: relative;
+        z-index: 1;
+        background: $color--black-opacity;
+        border: 1px solid $color--black-accent;
+        border-radius: $radius--base;
+
+        &.hidden {
+            display: none;
+        }
+
+        .cn--heading {
+            margin-bottom: .75rem;
+            color: $color--white;
+        }
+
+        p {
+            color: $color--white;
+
+            a {
+                color: inherit;
+                text-decoration: underline;
+            }
+        }
+
+        .cn--options {
+            display: flex;
+            margin: 1rem 0 3rem;
+
+            .cn--cookie-option {
+                flex: 1;
+
+                > * {
+                    flex: 1;
+                }
+
+                .cn--switch--label {
+                    display: block;
+                    margin-bottom: .5rem;
+                }
+
+                .cn--switch {
+                    position: relative;
+                    display: inline-block;
+                    width: 60px;
+                    height: 34px;
+
+                    input {
+                        opacity: 0;
+                        width: 0;
+                        height: 0;
+                    }
+
+                    .cn--slider {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        bottom: 0;
+                        background-color: $color--gray-dark;
+                        transition: all $transition--ms-quick ease;
+                        border-radius: $radius--round;
+                        cursor: pointer;
+
+                        &.cn--round:before {
+                            content: '';
+                            position: absolute;
+                            height: 26px;
+                            width: 26px;
+                            left: 4px;
+                            bottom: 4px;
+                            background-color: $color--white;
+                            transition: all $transition--ms-quick ease;
+                            border-radius: 50%;
+                        }
+                    }
+
+                    input:checked + .cn--slider {
+                        background-color: $color--secondary;
+                    }
+
+                    input:checked + .cn--slider.cn--round:before {
+                        transform: translateX(26px);
+                    }
+                }
+            }
+        }
+    }
+}

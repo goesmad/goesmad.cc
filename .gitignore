@@ -1,0 +1,9 @@
+/__backups/
+/__old/
+/webpage/dist/
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

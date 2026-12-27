@@ -1,0 +1,24 @@
+{
+    "short_name": "GoesMad.cc",
+    "name": "GoesMad.cc",
+    "icons": [
+        {
+            "src": "./media/favicon-192x192.png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "./media/favicon-512x512.png",
+            "sizes": "512x512"
+        }
+    ],
+    "id": "goesmadcc.goesmadcc",
+    "start_url": "/",
+    "scope": "/",
+    "theme_color": "#ffffff",
+    "background_color": "#0e0e18",
+    "display_override": [
+        "standalone"
+    ],
+    "display": "standalone",
+    "orientation": "portrait"
+}

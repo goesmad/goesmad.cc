@@ -1,0 +1,96 @@
+import React from 'react';
+import Logo  from '../components/Logo.js';
+import Image from '../components/Image.js';
+import Card  from '../components/Card.js';
+
+export default () => {
+    const route = { title: goesmad.meta.title };
+    document.title = `${route.title}`;
+
+    const slug = 'home';
+
+    return (
+        <div className="route" data-slug={slug}>
+
+            <section className="hero">
+                <div className="container">
+                    <div className="row row--content">
+                        <div className="col">
+                            <Logo classes="margin--center" />
+                        </div>
+                    </div>
+                </div>
+                <div className="bg">
+                    <Image src="../../public/media/hero.jpg" alt="" />
+                </div>
+            </section>
+
+            <section className="grid grid--featured">
+                <div className="container">
+                    <div className="row row--cards">
+                        <div className="col">
+                            <div className="cards margin-top">
+                                <Card
+                                    thumbnail="../../public/media/games/artdashpuzzles.mp4"
+                                    title="ArtDashPuzzles"
+                                    labels={['Godot 4']}
+                                    url={true}
+                                    googlePlayUrl="https://play.google.com/store/apps/details?id=com.goesmad.artdashpuzzles.artdashpuzzles"
+                                    desc="This game combines simple puzzle mechanics with visually appealing artwork, all set in a&nbsp;laid-back atmosphere. Get comfortable, but keep an eye on the clock!"
+                                />
+                                <Card
+                                    thumbnail="../../public/media/games/elishkarl.mp4"
+                                    title="Elishkarl"
+                                    labels={['Godot 4']}
+                                    url={false}
+                                    desc="Help Karl on&nbsp;his journey to&nbsp;find his sister Eleni. Through the dark and&nbsp;mystery, Karl is&nbsp;seeking answers and his identity. But something weird is&nbsp;happening there..."
+                                />
+                                <Card
+                                    thumbnail="../../public/media/games/spacegoesmad.mp4"
+                                    title="SpaceGoesMad"
+                                    labels={['Experiments', 'Node.js', 'Socket.IO']}
+                                    url={false}
+                                    desc="An attempt to make a&nbsp;2D online multiplayer space shooter based on NodeJS/Socket.IO with custom game engine/mechanics. This project is on hold at the moment."
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="about spacing">
+                <div className="container narrow">
+                    <div className="row row--heading">
+                        <div className="col gray">
+                            {/* /ɡeɪmz ɡoʊz mæd/ */}
+                            <div className="margin-top quote"><h1 className="fs1 inline">Games Goes Mad</h1> /geimz gouz mæd/, <em>noun</em>. A&nbsp;phenomenon in the gaming industry marked by a&nbsp;rapid increase in excitement, pioneering innovations, and&nbsp;heightened gamer engagement. As the digital realms expand, whispers of a&nbsp;hidden, virtual world begin to surface — a&nbsp;shadowy dimension where the games seem almost too alive, blurring the lines between simulation and&nbsp;reality.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="about spacing">
+                <div className="container narrow">
+                    <div className="row row--heading">
+                        <div className="col center quote gray">
+                            <p>...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="about spacing">
+                <div className="container narrow">
+                    <div className="row row--heading">
+                        <div className="col gray">
+                            <h2 className="margin-top fs1">GamesGoesMad is a&nbsp;final destination for me having fun creating games, apps and&nbsp;lots of experiments with web technologies like #python #c++ #js #php #html #css #blender #vscode #godot #arduino #ai.</h2>
+                            <p className="margin-top">I'm passionate about creation, both in the digital world and&nbsp;beyond. My life revolves around design and&nbsp;web development. I've been immersed in game development for as long as I can remember, engaging in everything from playing and&nbsp;designing to programming and&nbsp;experimenting. I have a&nbsp;deep appreciation for pixel art, simplicity, retro aesthetics, and&nbsp;both 2D and&nbsp;3D games. This space represents my aspiration to one day make a&nbsp;significant impact with something truly meaningful — perhaps a&nbsp;game, an app, or&nbsp;something entirely different.</p>
+                            <p className="margin-top">Thank you for visiting,<br />M</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    );
+}
