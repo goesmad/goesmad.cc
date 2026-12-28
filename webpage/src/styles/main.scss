@@ -429,7 +429,7 @@ nav {
     color: inherit;
 }
 
-a.brand-link:not([aria-disabled="true"]) {
+a.brand-link {
     &:hover,
     &:focus-visible {
         color: $color--white;
@@ -444,6 +444,7 @@ a.brand-link:not([aria-disabled="true"]) {
 .brand-icon {
     width: var(--brand-size, 1em);
     height: var(--brand-size, 1em);
+    color: inherit;
     background: currentColor;
     mask-position: center;
     mask-repeat: no-repeat;
@@ -461,7 +462,7 @@ footer {
     .icons-group {
         display: flex;
         flex-wrap: wrap;
-        gap: .75rem;
+        gap: $space-4;
         --brand-size: 20px;
     }
 
@@ -601,16 +602,26 @@ footer * {
 
 
         .card--content {
-            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: $space-2;
+            padding: $space-4 $space-8 $space-2;
             position: relative;
             z-index: 10;
 
-            .card--desc {
-                margin-top: .5rem;
+            .labels-group {
+                display: flex;
+                flex-wrap: wrap;
+                gap: $space-1 $space-2;
+                margin: 0;
+
+                .label {
+                    margin: 0;
+                }
             }
 
             @media (max-width: 1279px) {
-                padding: 1.5rem;
+                padding-inline: $space-4;
             }
         }
 
@@ -619,28 +630,24 @@ footer * {
             outline-offset: -2px;
         }
 
-        .card--title a:hover {
-            text-decoration: underline;
-        }
-
         .card--meta {
             display: flex;
             align-items: center;
-            gap: .5rem;
+            gap: $space-2;
             min-height: 24px;
             margin-top: auto;
-            padding: .5rem 2rem;
+            padding: $space-2 $space-8 $space-4;
             background: $color--black;
             color: $color--gray;
             font-size: .85rem;
 
             .card--source {
                 display: inline-flex;
-                gap: .35rem;
+                gap: $space-1;
             }
 
             @media (max-width: 1279px) {
-                padding-inline: 1.5rem;
+                padding-inline: $space-4;
             }
         }
     }

@@ -1,6 +1,10 @@
 $font-size--smallest: 13px;
 $font-size--base: 17px;
 $font-size--mobile: 13px;
+$space-1: 4px;
+$space-2: 2 * $space-1;
+$space-4: 2 * $space-2;
+$space-8: 2 * $space-4;
 $color--black-deep: #000000;
 $color--black: #0e0e18;
 $color--black-opacity: rgba(14, 14, 24, .7);
