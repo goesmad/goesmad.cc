@@ -6,7 +6,7 @@ export default () => {
             <div className="container narrow">
                 <div className="row align-h-space align-v-center  lh1-6">
                     <div className="col">
-                        <p>GoesMad.cc &copy; 2024</p>
+                        <p>GoesMad.cc &copy; {new Date().getFullYear()}</p>
                     </div>
                 </div>
                 <div className="row align-h-space align-v-center  margin-top-1 lh1-6">

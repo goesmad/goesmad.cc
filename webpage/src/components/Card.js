@@ -47,11 +47,13 @@ export default (props) => {
 
                 {(url) ? (
                     <div className="buttons-group">
-                        <Button type="primary" url={props.googlePlayUrl} blank text="Get it on Google Play" />
                         <Button type="secondary" url={url} blank text="Play in browser" />
                     </div>
                 ) : null}
             </div>
+            {props.date && (
+                <time className="card--date" dateTime={props.date}>{props.date}</time>
+            )}
         </div>
     );
 }

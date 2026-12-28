@@ -33,14 +33,15 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/artdashpuzzles.mp4"
                                     title="ArtDashPuzzles"
+                                    date="2024-05-11"
                                     labels={['Godot 4']}
                                     url={true}
-                                    googlePlayUrl="https://play.google.com/store/apps/details?id=com.goesmad.artdashpuzzles.artdashpuzzles"
                                     desc="This game combines simple puzzle mechanics with visually appealing artwork, all set in a&nbsp;laid-back atmosphere. Get comfortable, but keep an eye on the clock!"
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl.mp4"
                                     title="Elishkarl"
+                                    date="2024-06-09"
                                     labels={['Godot 4']}
                                     url={false}
                                     desc="Help Karl on&nbsp;his journey to&nbsp;find his sister Eleni. Through the dark and&nbsp;mystery, Karl is&nbsp;seeking answers and his identity. But something weird is&nbsp;happening there..."
@@ -48,7 +49,8 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
                                     title="SpaceGoesMad"
-                                    labels={['Experiments', 'Node.js', 'Socket.IO']}
+                                    date="2022-11-17"
+                                    labels={['Node.js', 'Socket.IO']}
                                     url={false}
                                     desc="An attempt to make a&nbsp;2D online multiplayer space shooter based on NodeJS/Socket.IO with custom game engine/mechanics. This project is on hold at the moment."
                                 />
