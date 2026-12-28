@@ -537,7 +537,13 @@ footer * {
         overflow: hidden;
         border: 1px solid $color--black-accent;
         border-radius: 1rem;
-        transition: all $transition--ms-quick ease;
+        transition: border-color $transition--ms-quick ease;
+
+        @media (hover: hover) {
+            &:hover {
+                border-color: $color--gray-dark;
+            }
+        }
 
         @media (max-width: 1279px) {
             flex-basis: calc((100% - (2 * 2 * .75rem)) / 2);

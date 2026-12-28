@@ -4,6 +4,8 @@ import Image  from '../components/Image.js';
 import Label  from '../components/Label.js';
 import Icon from './Icon.js';
 
+const monthAndYear = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 export default (props) => {
     const slug = props.title.toLowerCase();
     const url = props.url;
@@ -48,13 +50,13 @@ export default (props) => {
             {(props.date || props.repositoryUrl) && (
                 <div className="card--meta">
                     {props.repositoryUrl && (
-                        <a className="brand-link card--source" href={props.repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`GitHub source for ${props.title}`}>
+                        <a className="brand-link card--source" href={props.repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`See on GitHub: ${props.title}`}>
                             <Icon type="github" />
-                            GitHub
+                            See on GitHub
                         </a>
                     )}
                     {props.repositoryUrl && props.date && <span aria-hidden="true">·</span>}
-                    {props.date && <time dateTime={props.date}>{props.date}</time>}
+                    {props.date && <time dateTime={props.date}>{monthAndYear.format(new Date(props.date))}</time>}
                 </div>
             )}
         </div>
