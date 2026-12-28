@@ -3,6 +3,7 @@ import ReactPlayer from 'react-player/lazy'
 import Image  from '../components/Image.js';
 import Label  from '../components/Label.js';
 import Button from '../components/Button.js';
+import Icon from './Icon.js';
 
 export default (props) => {
     let classes = 'card';
@@ -51,8 +52,15 @@ export default (props) => {
                     </div>
                 ) : null}
             </div>
-            {props.date && (
-                <time className="card--date" dateTime={props.date}>{props.date}</time>
+            {(props.date || props.repositoryUrl) && (
+                <div className="card--meta">
+                    {props.repositoryUrl && (
+                        <a className="brand-link" href={props.repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`${props.title} source on GitHub`} title="View source on GitHub">
+                            <Icon type="github" />
+                        </a>
+                    )}
+                    {props.date && <time dateTime={props.date}>{props.date}</time>}
+                </div>
             )}
         </div>
     );

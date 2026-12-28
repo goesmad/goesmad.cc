@@ -1,17 +1,14 @@
 import React from 'react';
+import github from '../icons/github.svg';
+import steam from '../icons/steam.svg';
+import googlePlay from '../icons/google-play.svg';
+import twitter from '../icons/x-twitter.svg';
+import tiktok from '../icons/tiktok.svg';
 
-export default (props) => {
-    if (!props.type) return;
+const icons = { github, steam, googlePlay, twitter, tiktok };
 
-    let classes = `icon icon--${props.type}`;
-    let html;
-
-    switch (props.type) {
-        case 'icon': html = ( <svg></svg> ); break;
-        default: return;
-    }
-
+export default ({ type }) => {
     return (
-        <span className={classes}>{html}</span>
+        <span className="brand-icon" style={{ maskImage: `url("${icons[type]}")` }} aria-hidden="true" />
     );
 }

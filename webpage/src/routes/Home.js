@@ -33,6 +33,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/artdashpuzzles.mp4"
                                     title="ArtDashPuzzles"
+                                    repositoryUrl="https://github.com/goesmad/artdashpuzzles"
                                     date="2024-05-11"
                                     labels={['Godot 4']}
                                     url={true}
@@ -49,6 +50,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
                                     title="SpaceGoesMad"
+                                    repositoryUrl="https://github.com/goesmad/spacegoesmad"
                                     date="2022-11-17"
                                     labels={['Node.js', 'Socket.IO']}
                                     url={false}
