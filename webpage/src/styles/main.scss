@@ -429,17 +429,30 @@ footer {
         margin: 6rem 0 3rem;
     }
 
-    .icons-group a {
-        white-space: nowrap;
-
-        & + a {
-            margin-left: 1rem;
-        }
+    .icons-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1rem;
 
         @media (max-width: 799px) {
-            display: block;
-            margin-left: 0 !important;
+            flex-direction: column;
+            align-items: flex-start;
         }
+
+        a {
+            white-space: nowrap;
+
+            &:focus-visible {
+                outline: 1px solid currentColor;
+                outline-offset: 3px;
+            }
+        }
+    }
+
+    .footer--steam {
+        display: inline-flex;
+        align-items: center;
+        gap: .35rem;
     }
 
     a:hover,
