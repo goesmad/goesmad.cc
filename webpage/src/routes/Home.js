@@ -60,7 +60,7 @@ export default () => {
                                     thumbnail="../../public/media/games/elishkarl-v5-loop.mp4"
                                     title="Elishkarl"
                                     date="2026-12-28"
-                                    labels={['Codex', 'Unity', 'Blender']}
+                                    labels={['Unity', 'Blender']}
                                     desc="Follow Eleni's trail through a stormy cemetery and solve the bell puzzle in Karl's two forms."
                                 />
                                 <Card
