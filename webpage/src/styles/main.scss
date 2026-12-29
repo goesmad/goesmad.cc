@@ -519,18 +519,22 @@ footer * {
 
 
 .cards {
+    --card-columns: 4;
+
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr));
     align-items: start;
     gap: 1.5rem;
 
     @media (max-width: 1279px) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        --card-columns: 2;
+
         margin-inline: -.75rem;
     }
 
     @media (max-width: 799px) {
-        grid-template-columns: minmax(0, 1fr);
+        --card-columns: 1;
+
         margin-inline: 0;
     }
 

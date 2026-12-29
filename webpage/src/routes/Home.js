@@ -16,10 +16,13 @@ export default () => {
         const grid = cardsRef.current;
         const cards = [...grid.children];
         const placeCards = () => {
-            const gap = parseFloat(getComputedStyle(grid).columnGap);
+            const gridStyle = getComputedStyle(grid);
+            const columns = Number(gridStyle.getPropertyValue('--card-columns'));
+            const gap = parseFloat(gridStyle.columnGap);
             // Reserve a gap below each card so columns can pack independently.
             const spans = cards.map(card => Math.ceil(card.getBoundingClientRect().height + gap));
             cards.forEach((card, index) => {
+                card.style.gridColumnStart = String(index % columns + 1);
                 card.style.gridRowEnd = `span ${spans[index]}`;
             });
         };
@@ -64,7 +67,7 @@ export default () => {
                                     thumbnail="../../public/media/games/whatif-preview.mp4"
                                     title="WhatIf"
                                     date="2025-08-09"
-                                    labels={['Javascript', 'React', 'Matter.js']}
+                                    labels={['Javascript', 'React', 'matter.js']}
                                     url="/whatif/"
                                     desc="Fast-forward an evolution simulation and see how species populations change."
                                 />
