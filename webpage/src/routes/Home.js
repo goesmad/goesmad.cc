@@ -58,25 +58,16 @@ export default () => {
                             <div className="cards margin-top" ref={cardsRef}>
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl-v5-loop.mp4"
-                                    title="Elishkarl v5"
+                                    title="ElishkarlV5"
                                     date="2026-12-28"
                                     labels={['Codex', 'Unity', 'Blender']}
                                     desc="Follow Eleni's trail through a stormy cemetery and solve the bell puzzle in Karl's two forms."
                                 />
                                 <Card
-                                    thumbnail="../../public/media/games/breakwater-preview.mp4"
-                                    title="Breakwater"
-                                    repositoryUrl="https://github.com/goesmad/breakwater"
-                                    archiveMonth="2026-06"
-                                    labels={['JavaScript', 'Canvas']}
-                                    url="/breakwater/"
-                                    desc="Tow a drifting boat through three harbors without snagging it on a pier."
-                                />
-                                <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
-                                    title="Low Orbit"
+                                    title="LowOrbit"
                                     repositoryUrl="https://github.com/goesmad/low-orbit"
-                                    archiveMonth="2025-12"
+                                    date="2025-12"
                                     labels={['JavaScript', 'Canvas']}
                                     url="/low-orbit/"
                                     desc="Use a planet’s gravity to swing a probe into a docking ring."
@@ -92,34 +83,25 @@ export default () => {
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/paper-peaks-preview.mp4"
-                                    title="Paper Peaks"
+                                    title="PaperPeaks"
                                     repositoryUrl="https://github.com/goesmad/paper-peaks"
-                                    archiveMonth="2025-06"
+                                    date="2025-06"
                                     labels={['JavaScript', 'Canvas']}
                                     url="/paper-peaks/"
                                     desc="Thread twenty gates on a downhill ski run. One tree ends it."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/soft-signal-preview.mp4"
-                                    title="Soft Signal"
+                                    title="SoftSignal"
                                     repositoryUrl="https://github.com/goesmad/soft-signal"
-                                    archiveMonth="2025-03"
+                                    date="2025-03"
                                     labels={['JavaScript', 'Web Audio']}
                                     url="/soft-signal/"
                                     desc="Listen to a short synth riff and play it back. Each round adds a note."
                                 />
                                 <Card
-                                    thumbnail="../../public/media/games/burrow-preview.mp4"
-                                    title="Burrow"
-                                    repositoryUrl="https://github.com/goesmad/burrow"
-                                    archiveMonth="2024-09"
-                                    labels={['JavaScript', 'Canvas']}
-                                    url="/burrow/"
-                                    desc="Dig out the gems and find the ladder before the rocks close off your route."
-                                />
-                                <Card
                                     thumbnail="../../public/media/games/elishkarl.mp4"
-                                    title="Elishkarl v4"
+                                    title="ElishkarlV4"
                                     date="2024-06-09"
                                     labels={['Godot']}
                                     desc="Help Karl find his missing sister Eleni. As strange things happen around him, he tries to piece together who he is."

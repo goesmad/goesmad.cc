@@ -5,12 +5,10 @@ import Label  from '../components/Label.js';
 import Icon from './Icon.js';
 
 const monthAndYear = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const archiveDate = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 export default (props) => {
     const slug = props.title.toLowerCase();
     const url = props.url;
-    const date = props.archiveMonth || props.date;
 
     const thumbnail_type = (props.thumbnail && props.thumbnail.indexOf('mp4') > -1) ? 'video' : 'image';
     const thumbnail = thumbnail_type === 'video' ? (
@@ -49,21 +47,16 @@ export default (props) => {
 
                 <p className="card--desc gray-light">{props.desc}</p>
             </div>
-            {(date || props.repositoryUrl) && (
+            {(props.date || props.repositoryUrl) && (
                 <div className="card--meta">
                     {props.repositoryUrl && (
                         <a className="brand-link card--source" href={props.repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`See on GitHub: ${props.title}`}>
                             <Icon type="github" />
-                            {props.archiveMonth ? 'GitHub' : 'See on GitHub'}
+                            See on GitHub
                         </a>
                     )}
-                    {props.repositoryUrl && date && <span aria-hidden="true">·</span>}
-                    {date && (
-                        <time dateTime={date} title={props.archiveMonth ? 'Retrospective archive month' : undefined}>
-                            {props.archiveMonth && 'Archive '}
-                            {(props.archiveMonth ? archiveDate : monthAndYear).format(new Date(date))}
-                        </time>
-                    )}
+                    {props.repositoryUrl && props.date && <span aria-hidden="true">·</span>}
+                    {props.date && <time dateTime={props.date}>{monthAndYear.format(new Date(props.date))}</time>}
                 </div>
             )}
         </div>
