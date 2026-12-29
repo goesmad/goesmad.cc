@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Breakwater</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #0a4954;
+      color: #fff4d8;
+      font:
+        600 clamp(14px, 1.35vw, 20px) system-ui,
+        sans-serif;
+    }
+    main {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+    canvas {
+      position: absolute;
+      touch-action: none;
+      cursor: crosshair;
+      transform-origin: top left;
+    }
+    header,
+    footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      padding: 8px 3vw;
+      pointer-events: none;
+      text-shadow: 0 1px 4px #062635;
+    }
+    header {
+      top: 0;
+      justify-content: space-between;
+      background: linear-gradient(#001e2dba, transparent);
+    }
+    footer {
+      bottom: 0;
+      padding: 16px 3vw;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(transparent, #001e2daa);
+      font-size: 0.92em;
+    }
+    button {
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      pointer-events: auto;
+      min-height: 44px;
+    }
+    button:hover {
+      color: #ffd75a;
+    }
+    button:active {
+      opacity: 0.7;
+    }
+    button:focus-visible {
+      outline: 2px solid currentColor;
+    }
+    #reset {
+      font: 30px Arial;
+      width: 44px;
+      text-shadow: 0 1px 4px #062635;
+    }
+    #hull {
+      color: #fff3be;
+    }
+    aside {
+      position: absolute;
+      inset: 0;
+      background: #032a3280;
+      display: grid;
+      place-content: center;
+      text-align: center;
+    }
+    [hidden] {
+      display: none;
+    }
+    h2 {
+      font-size: clamp(28px, 5vw, 58px);
+      margin: 0 0 16px;
+    }
+    #again {
+      padding: 10px 24px;
+      color: #112f39;
+      background: #ffd75a;
+    }
+    #again:hover {
+      background: #ffebb4;
+    }
+    @media (max-height: 460px) {
+      header,
+      footer {
+        padding-block: 0;
+      }
+    }
+  </style>
+  <body>
+    <main>
+      <canvas
+        width="2160"
+        height="1296"
+        aria-label="Steer the tug with arrow keys or hold a point on the water. Tow the yellow boat into the striped berth."
+      ></canvas>
+      <header>
+        <span id="hull" aria-live="polite"></span
+        ><button id="reset" title="Restart this tow (R)" aria-label="Restart">↻</button>
+      </header>
+      <footer>Tow the yellow boat into the striped berth. Hold to steer or use the arrows.</footer>
+      <aside hidden>
+        <div>
+          <h2></h2>
+          <button id="again"></button>
+        </div>
+      </aside>
+    </main>
+    <script>
+      'use strict';
+      const $ = (q) => document.querySelector(q),
+        canvas = $('canvas'),
+        W = 1080,
+        H = 648,
+        tau = Math.PI * 2;
+      const backdrop = canvas.cloneNode(),
+        screenCtx = canvas.getContext('2d');
+      let c = backdrop.getContext('2d');
+      c.scale(2, 2);
+      screenCtx.scale(2, 2);
+      const navy = '#163846',
+        cream = '#fff5d4',
+        orange = '#f06335',
+        yellow = '#ffd24a';
+      let seed = 47;
+      const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+      function rect(x, y, w, h, color) {
+        c.fillStyle = color;
+        c.fillRect(x, y, w, h);
+      }
+      function oval(x, y, r, s, color) {
+        c.beginPath();
+        c.ellipse(x, y, r, s, 0, 0, tau);
+        c.fillStyle = color;
+        c.fill();
+      }
+      function path(p, color, w = 0) {
+        c.beginPath();
+        c.moveTo(...p[0]);
+        for (const a of p.slice(1)) c.lineTo(...a);
+        if (w) {
+          c.lineWidth = w;
+          c.strokeStyle = color;
+          c.stroke();
+        } else {
+          c.closePath();
+          c.fillStyle = color;
+          c.fill();
+        }
+      }
+      function local(x, y, a = 0) {
+        c.save();
+        c.translate(x, y);
+        c.rotate(a);
+      }
+      function label(str, x, y, size, color) {
+        c.fillStyle = color;
+        c.textAlign = 'center';
+        c.font = '900 ' + size + 'px "Arial Black",Arial';
+        c.fillText(str, x, y);
+      }
+      function rock(x, y, r) {
+        local(x, y);
+        for (const [dx, dy, s] of [
+          [0, 0, 0.79],
+          [-0.56, 0.35, 0.46],
+          [0.49, -0.41, 0.51],
+          [0.62, 0.45, 0.32],
+          [-0.45, -0.58, 0.29],
+        ]) {
+          local(dx * r, dy * r, rand() * 0.65);
+          const a = s * r;
+          c.scale(a, a);
+          const p = [
+            [-1, 0.1],
+            [-0.52, -0.88],
+            [0.34, -1],
+            [0.92, -0.27],
+            [0.78, 0.53],
+            [0.08, 0.97],
+            [-0.74, 0.65],
+          ];
+          local(0.11, 0.23);
+          path(p, '#003c47aa');
+          c.restore();
+          path(p, '#324d53');
+          path(p.slice(0, 5).concat([[-0.4, 0.35]]), '#788486');
+          path([p[0], p[1], p[2], [0.54, -0.54], [-0.48, 0.02]], '#b2b1a1');
+          path([p[1], p[2], [-0.4, -0.66]], '#e3d6af');
+          c.restore();
+        }
+        c.restore();
+      }
+      function pier(x, y, w, h) {
+        rect(x + 7, y + 11, w, h, '#03394588');
+        rect(x - 3, y - 3, w + 6, h + 6, '#482f29');
+        for (let j = 0; j < h; j += 13) {
+          rect(x, y + j, w, 12, rand() > 0.5 ? '#b8784e' : '#c68959');
+          rect(x, y + j, w, 2, '#edb279');
+          for (let k = 0; k < 4; k++)
+            rect(x + rand() * (w - 27), y + j + rand() * 12, 26, 1, '#77423055');
+        }
+        for (let i of [x + 4, x + w - 10]) {
+          rect(i, y, 6, h, '#714733');
+          for (let j = y + 8; j < y + h; j += 46) {
+            oval(i + 5, j + 4, 9, 10, '#392c26');
+            oval(i + 3, j, 8, 8, '#976440');
+            oval(i + 2, j - 1, 6, 6, '#e1aa6c');
+          }
+        }
+        for (let j = y + 23; j < y + h - 18; j += 63) {
+          local(x + w / 2, j, rand() * 0.4 - 0.2);
+          rect(-18, -18, 36, 36, '#653c29');
+          rect(-17, -18, 32, 32, '#d9974d');
+          rect(-13, -14, 24, 24, '#a86636');
+          path(
+            [
+              [-14, -15],
+              [12, 11],
+            ],
+            '#ffd087',
+            4,
+          );
+          path(
+            [
+              [12, -15],
+              [-14, 11],
+            ],
+            '#f6bb6a',
+            4,
+          );
+          c.restore();
+        }
+      }
+      const maps = [
+        [
+          [330, 0, 84, 260],
+          [647, 396, 80, 252],
+          [495, 475, 48],
+          [740, 164, 50],
+          [230, 584, 37],
+          [573, 85, 32],
+        ],
+        [
+          [290, 270, 82, 378],
+          [603, 0, 84, 335],
+          [499, 165, 48],
+          [796, 510, 42],
+          [164, 75, 38],
+          [475, 559, 31],
+        ],
+        [
+          [277, 0, 75, 358],
+          [523, 300, 75, 348],
+          [742, 0, 76, 293],
+          [420, 133, 35],
+          [680, 478, 34],
+          [202, 552, 39],
+        ],
+      ];
+      let level = 0,
+        tug,
+        boat,
+        life,
+        hurt,
+        ended,
+        pointer,
+        time = 0,
+        wake = [],
+        keys = new Set(),
+        goalY,
+        blocks;
+      function harbor() {
+        c = backdrop.getContext('2d');
+        seed = 35 + level;
+        const g = c.createLinearGradient(0, 0, 330, H);
+        g.addColorStop(0, '#31c7b4');
+        g.addColorStop(0.52, '#097c8c');
+        g.addColorStop(1, '#1db299');
+        rect(0, 0, W, H, g);
+        for (const [x, y, r, h] of blocks) {
+          let a = h ? x + r / 2 : x,
+            b = h ? y + h / 2 : y;
+          for (let i = 4; i > 0; i--)
+            oval(a, b, r * (h ? 0.6 : 1) + i * 14, (h ? h / 2 : r) + i * 13, '#83ffe629');
+        }
+        for (let i = 0; i < 8000; i++) {
+          const x = rand() * W,
+            y = rand() * H;
+          oval(x, y, rand() * 22 + 3, rand() * 6 + 0.6, rand() > 0.52 ? '#04556610' : '#defddf10');
+        }
+        for (let i = 0; i < 1750; i++) {
+          const x = rand() * W,
+            y = rand() * H,
+            s = rand() * 10;
+          path(
+            [
+              [x, y],
+              [x + s, y - 1.6],
+              [x + s * 1.6, y],
+            ],
+            rand() > 0.4 ? '#b0ffe344' : '#003b532b',
+            rand() * 1.8 + 0.4,
+          );
+        }
+        for (const [x, y, r, h] of blocks) {
+          if (h) pier(x, y, r, h);
+          else {
+            for (let j = 0; j < 90; j++) {
+              const a = rand() * tau,
+                d = r * (1 + rand() * 0.25);
+              oval(x + d * Math.cos(a), y + d * Math.sin(a), rand() * 6, rand() * 3, '#ecfff9a6');
+            }
+            rock(x, y, r);
+          }
+        }
+        for (let x = 0; x <= W; x += 29) for (let y of [0, H]) rock(x, y, rand() * 17 + 17);
+        for (let y = 0; y < H; y += 29) for (let x of [0, W]) rock(x, y, rand() * 17 + 17);
+        c = screenCtx;
+      }
+      let vertical = false,
+        zoom = 1,
+        offsetX = 0,
+        offsetY = 0;
+      function fit() {
+        vertical = innerHeight > innerWidth;
+        zoom = Math.max(innerWidth / (vertical ? H : W), innerHeight / (vertical ? W : H));
+        canvas.style.width = W * zoom + 'px';
+        canvas.style.height = H * zoom + 'px';
+      }
+      function follow() {
+        const centerX = vertical ? tug.y : tug.x;
+        const centerY = vertical ? W - tug.x : tug.y;
+        offsetX = clamp(innerWidth / 2 - centerX * zoom, innerWidth - (vertical ? H : W) * zoom, 0);
+        offsetY = clamp(innerHeight / 2 - centerY * zoom, innerHeight - (vertical ? W : H) * zoom, 0);
+        canvas.style.transform = vertical
+          ? 'translate(' + offsetX + 'px,' + (offsetY + W * zoom) + 'px) rotate(-90deg)'
+          : 'translate(' + offsetX + 'px,' + offsetY + 'px)';
+      }
+      fit();
+      window.onresize = fit;
+      function reset() {
+        $('footer').hidden = false;
+        keys.clear();
+        pointer = null;
+        wake = [];
+        ended = false;
+        hurt = 0;
+        life = 3;
+        $('aside').hidden = true;
+        goalY = [285, 235, 425][level];
+        tug = { x: 200, y: 354, vx: 0, vy: 0, a: 0 };
+        boat = { ...tug, x: 92 };
+        blocks = maps[level].concat([
+          [835, goalY - 126, 245, 39],
+          [835, goalY + 87, 245, 39],
+        ]);
+        harbor();
+        statusText();
+      }
+      function statusText() {
+        $('#hull').textContent = 'Hull ' + life + '/3';
+      }
+      function finish(win) {
+        ended = true;
+        $('h2').textContent = win ? (level === 2 ? 'Harbor clear!' : 'Boat docked!') : 'Hull breached';
+        $('#again').textContent = win ? (level === 2 ? 'Play again' : 'Next tow') : 'Retry';
+        $('#again').onclick = () => {
+          if (win) level = (level + 1) % 3;
+          reset();
+        };
+        $('aside').hidden = false;
+        $('#again').focus({ preventScroll: true });
+      }
+      $('#reset').onclick = reset;
+      window.onkeydown = (e) => {
+        let k = e.key.toLowerCase();
+        if (k === 'r' && !e.repeat) reset();
+        if (['arrowup', 'arrowdown', 'arrowright', 'arrowleft', 'w', 'a', 's', 'd'].includes(k)) {
+          e.preventDefault();
+          keys.add(k);
+        }
+      };
+      window.onkeyup = (e) => keys.delete(e.key.toLowerCase());
+      window.onblur = () => {
+        keys.clear();
+        pointer = null;
+      };
+      function aim(e) {
+        pointer = { x: e.clientX, y: e.clientY };
+      }
+      canvas.onpointerdown = (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        aim(e);
+      };
+      canvas.onpointermove = (e) => {
+        if (canvas.hasPointerCapture(e.pointerId)) aim(e);
+      };
+      canvas.onlostpointercapture = canvas.onpointercancel = canvas.onpointerup = () => (pointer = null);
+      const clamp = (v, l, h) => Math.max(l, Math.min(v, h));
+      function collide(b) {
+        function bump(dx, dy, r) {
+          const n = Math.hypot(dx, dy);
+          if (n >= r || !n) return;
+          dx /= n;
+          dy /= n;
+          b.x += dx * (r - n);
+          b.y += dy * (r - n);
+          let impact = Math.min(0, b.vx * dx + b.vy * dy);
+          b.vx -= impact * dx * 1.65;
+          b.vy -= impact * dy * 1.65;
+          if (!hurt && impact < -35) {
+            hurt = 1.35;
+            life--;
+            statusText();
+            if (life === 0) finish(false);
+          }
+        }
+        for (const [x, y, w, h] of blocks) {
+          if (h) bump(b.x - clamp(b.x, x, x + w), b.y - clamp(b.y, y, y + h), 22);
+          else bump(b.x - x, b.y - y, w + 20);
+        }
+        bump(b.x, 0, 46);
+        bump(b.x - W, 0, 46);
+        bump(0, b.y, 46);
+        bump(0, b.y - H, 46);
+      }
+      function step(dt) {
+        if (ended) return;
+        hurt = Math.max(0, hurt - dt);
+        const pressed = (a, b) => Number(keys.has(a) || keys.has(b));
+        let dx = pressed('d', 'arrowright') - pressed('a', 'arrowleft'),
+          dy = pressed('s', 'arrowdown') - pressed('w', 'arrowup');
+        if (vertical) [dx, dy] = [-dy, dx];
+        if (pointer) {
+          const u = (pointer.x - offsetX) / zoom,
+            v = (pointer.y - offsetY) / zoom;
+          dx = (vertical ? W - v : u) - tug.x;
+          dy = (vertical ? u : v) - tug.y;
+        }
+        if (dx || dy) $('footer').hidden = true;
+        const scale = 172 / Math.max(pointer ? 72 : 1, Math.hypot(dx, dy));
+        tug.vx += (dx * scale - tug.vx) * dt * 5;
+        tug.vy += (dy * scale - tug.vy) * dt * 5;
+        let x = tug.x - boat.x,
+          y = tug.y - boat.y,
+          d = Math.hypot(x, y) || 1;
+        const pull = clamp((d - 89) * 28, 0, 900);
+        boat.vx += ((pull * x) / d - 3 * boat.vx) * dt;
+        boat.vy += ((pull * y) / d - 3 * boat.vy) * dt;
+        if (d < 62) {
+          boat.x -= (x / d) * (62 - d);
+          boat.y -= (y / d) * (62 - d);
+        }
+        if (d > 118) {
+          tug.x -= (x / d) * (d - 118);
+          tug.y -= (y / d) * (d - 118);
+        }
+        for (const b of [tug, boat]) {
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          collide(b);
+          const speed = Math.hypot(b.vx, b.vy);
+          const a = b === boat ? Math.atan2(y, x) : speed > 15 ? Math.atan2(b.vy, b.vx) : b.a;
+          b.a += Math.atan2(Math.sin(a - b.a), Math.cos(a - b.a)) * dt * 9;
+          if (speed > 20 && Math.random() < dt * 50) {
+            const side = Math.random() > 0.5 ? 1 : -1;
+            wake.push({
+              x: b.x - side * 15 * Math.sin(b.a),
+              y: b.y + side * 15 * Math.cos(b.a),
+              a: b.a,
+              side,
+              t: 1,
+            });
+          }
+        }
+        if (!ended && boat.x >= 855 && Math.abs(boat.y - goalY) < 65) finish(true);
+      }
+      function vessel(b, isTug) {
+        local(b.x, b.y + Math.sin(time * 3 + b.x * 0.012), b.a);
+        const paint = isTug ? orange : yellow;
+        if (hurt > 0 && Math.floor(hurt * 7) % 2) c.globalAlpha = 0.55;
+        const hull = [
+          [-30, -14],
+          [-22, -20],
+          [14, -20],
+          [28, -13],
+          [36, 0],
+          [28, 13],
+          [14, 20],
+          [-22, 20],
+          [-30, 14],
+        ];
+        local(3, 6);
+        path(hull, '#00354299');
+        c.restore();
+        path(hull, navy);
+        local(0, 0);
+        c.scale(0.91, 0.84);
+        path(hull, paint);
+        c.restore();
+        path(
+          [
+            [17, -12],
+            [25, -8],
+            [30, 0],
+            [25, 8],
+            [17, 12],
+          ],
+          cream,
+        );
+        oval(24, 0, 3, 3, navy);
+        rect(-23, -11, 15, 22, isTug ? '#9c3926' : '#b2742b');
+        for (let i = -8; i <= 8; i += 4) rect(-22, i, 13, 1, '#ffffff60');
+        for (let side of [-1, 1]) {
+          for (let i of [-17, 12]) {
+            oval(i, side * 18, 6, 5, '#122c36');
+            oval(i, side * 18, 2, 2, '#6a7c74');
+          }
+        }
+        rect(-10, -13, 28, 26, navy);
+        rect(-10, -12, 26, 24, cream);
+        rect(8, -10, 6, 20, '#295468');
+        rect(-7, -8, 14, 16, isTug ? orange : yellow);
+        rect(-7, -8, 14, 2, '#fff5ce80');
+        if (isTug) {
+          oval(-15, 0, 7, 7, navy);
+          oval(-15, 0, 5, 5, orange);
+          oval(-15, 0, 3, 3, '#222b35');
+          rect(-1, -5, 2, 10, navy);
+          oval(0, 0, 3, 3, cream);
+        } else {
+          oval(-16, 0, 7, 7, cream);
+          oval(-16, 0, 4, 4, orange);
+          rect(-18, -3, 4, 6, navy);
+        }
+        c.restore();
+      }
+      function draw() {
+        follow();
+        c.drawImage(backdrop, 0, 0, W, H);
+        for (let i = 0; i < 220; i++) {
+          const x = (i * 173.7 + time * 8) % W,
+            y = (i * 79.42) % H;
+          oval(x, y, Math.max(0.1, Math.sin(time * 2 + i) * 6), 1, '#e1fff6a6');
+        }
+        local(847, goalY - 70);
+        rect(0, 0, 183, 140, '#d7f86336');
+        c.save();
+        c.beginPath();
+        c.rect(0, 0, 183, 140);
+        c.clip();
+        for (let x = -140; x < 185; x += 24)
+          path(
+            [
+              [x, 140],
+              [x + 140, 0],
+            ],
+            '#efffbf45',
+            9,
+          );
+        c.restore();
+        c.setLineDash([14, 7]);
+        c.strokeStyle = '#ffffba';
+        c.lineWidth = 4;
+        c.strokeRect(0, 0, 183, 140);
+        c.setLineDash([]);
+        local(92, 70, vertical ? Math.PI / 2 : 0);
+        c.scale(vertical ? 0.86 : 1, vertical ? 0.86 : 1);
+        c.translate(-92, -70);
+        rect(19, 46, 145, 44, '#11494a');
+        label('BERTH 0' + (level + 1), 92, 76, 23, '#fff3a7');
+        c.restore();
+        for (let y of [0, 140]) {
+          oval(0, y + 3, 11, 11, navy);
+          oval(0, y, 10, 10, cream);
+          oval(0, y, 7, 7, orange);
+          oval(-2, y - 2, 3, 3, cream);
+        }
+        c.restore();
+        for (const p of wake) {
+          local(p.x, p.y, p.a);
+          c.globalAlpha = p.t * 0.8;
+          oval(0, p.side * (1 - p.t) * 24, 3 + 6 * p.t, 2, cream);
+          c.restore();
+        }
+        let cord = [
+          [tug.x, tug.y],
+          [boat.x, boat.y],
+        ];
+        path(cord, navy, 6);
+        path(cord, '#ffe6b0', 3);
+        c.setLineDash([3, 5]);
+        path(cord, '#c38c4b', 2);
+        c.setLineDash([]);
+        vessel(boat, false);
+        vessel(tug, true);
+        if (hurt > 1.05) rect(0, 0, W, H, '#ff43292a');
+      }
+      let last = performance.now();
+      function frame(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        time += dt;
+        for (let n = 0; n < 4; n++) step(dt / 4);
+        wake = wake.filter((p) => (p.t -= dt * 1.3) > 0);
+        draw();
+        requestAnimationFrame(frame);
+      }
+      reset();
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>

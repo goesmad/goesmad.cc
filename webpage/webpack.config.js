@@ -69,6 +69,8 @@ module.exports = {
                     }
                 },
                 { from: 'public/whatif', to: 'whatif' },
+                // Keep each standalone game readable in View Source.
+                { from: 'games', to: '.', info: { minimized: true } },
                 { from : '.htaccess', to: '.' }
             ],
         })
