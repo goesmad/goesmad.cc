@@ -65,9 +65,10 @@ module.exports = {
                 {
                     from : 'public', to: 'public',
                     globOptions: {
-                        ignore: ['**/.htaccess']
+                        ignore: ['**/.htaccess', '**/whatif/**']
                     }
                 },
+                { from: 'public/whatif', to: 'whatif' },
                 { from : '.htaccess', to: '.' }
             ],
         })

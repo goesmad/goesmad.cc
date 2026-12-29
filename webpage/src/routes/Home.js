@@ -65,7 +65,7 @@ export default () => {
                                     title="WhatIf"
                                     date="2025-08-09"
                                     labels={['Javascript', 'React', 'Matter.js']}
-                                    url="https://whatif.goesmad.cc/"
+                                    url="/whatif/"
                                     desc="Fast-forward an evolution simulation and see how species populations change."
                                 />
                                 <Card
