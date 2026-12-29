@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import Logo  from '../components/Logo.js';
 import Image from '../components/Image.js';
 import Card  from '../components/Card.js';
@@ -8,6 +8,29 @@ export default () => {
     document.title = `${route.title}`;
 
     const slug = 'home';
+    const cardsRef = useRef(null);
+
+    useLayoutEffect(() => {
+        if (typeof ResizeObserver === 'undefined') return;
+
+        const grid = cardsRef.current;
+        const cards = [...grid.children];
+        const placeCards = () => {
+            const gap = parseFloat(getComputedStyle(grid).columnGap);
+            // Reserve a gap below each card so columns can pack independently.
+            const spans = cards.map(card => Math.ceil(card.getBoundingClientRect().height + gap));
+            cards.forEach((card, index) => {
+                card.style.gridRowEnd = `span ${spans[index]}`;
+            });
+        };
+
+        placeCards();
+        grid.classList.add('cards--masonry');
+
+        const observer = new ResizeObserver(placeCards);
+        cards.forEach(card => observer.observe(card));
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <div className="route" data-slug={slug}>
@@ -29,13 +52,13 @@ export default () => {
                 <div className="container">
                     <div className="row row--cards">
                         <div className="col">
-                            <div className="cards margin-top">
+                            <div className="cards margin-top" ref={cardsRef}>
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl-v5.mp4"
                                     title="Elishkarl v5"
                                     date="2026-12-28"
                                     labels={['Codex', 'Unity', 'Blender']}
-                                    desc="Follow Eleni's trail through a stormy cemetery. Find the bear and use Karl's two forms to solve the bell puzzle."
+                                    desc="Follow Eleni's trail through a stormy cemetery and solve the bell puzzle in Karl's two forms."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/artdashpuzzles.mp4"
@@ -44,14 +67,14 @@ export default () => {
                                     date="2024-05-11"
                                     labels={['Godot']}
                                     url="/artdashpuzzles/"
-                                    desc="This game combines simple puzzle mechanics with visually appealing artwork, all set in a&nbsp;laid-back atmosphere. Get comfortable, but keep an eye on the clock!"
+                                    desc="Piece together artwork in a laid-back puzzle game with a ticking clock."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl.mp4"
                                     title="Elishkarl v4"
                                     date="2024-06-09"
                                     labels={['Godot']}
-                                    desc="Help Karl on&nbsp;his journey to&nbsp;find his sister Eleni. Through the dark and&nbsp;mystery, Karl is&nbsp;seeking answers and his identity. But something weird is&nbsp;happening there..."
+                                    desc="Help Karl find his missing sister Eleni. As strange things happen around him, he tries to piece together who he is."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
@@ -59,7 +82,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/spacegoesmad"
                                     date="2022-11-17"
                                     labels={['Javascript', 'node.js', 'socket.io']}
-                                    desc="An attempt to make a&nbsp;2D online multiplayer space shooter based on NodeJS/Socket.IO with custom game engine/mechanics. This project is on hold at the moment."
+                                    desc="A 2D online multiplayer space shooter prototype with a custom engine. On hold."
                                 />
                             </div>
                         </div>
