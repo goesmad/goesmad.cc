@@ -35,23 +35,29 @@ export default () => {
                                     title="ArtDashPuzzles"
                                     repositoryUrl="https://github.com/goesmad/artdashpuzzles"
                                     date="2024-05-11"
-                                    labels={['Godot 4']}
+                                    labels={['Godot']}
                                     url="/artdashpuzzles/"
                                     desc="This game combines simple puzzle mechanics with visually appealing artwork, all set in a&nbsp;laid-back atmosphere. Get comfortable, but keep an eye on the clock!"
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl.mp4"
-                                    title="Elishkarl"
+                                    title="Elishkarl v4"
                                     date="2024-06-09"
-                                    labels={['Godot 4']}
+                                    labels={['Godot']}
                                     desc="Help Karl on&nbsp;his journey to&nbsp;find his sister Eleni. Through the dark and&nbsp;mystery, Karl is&nbsp;seeking answers and his identity. But something weird is&nbsp;happening there..."
+                                />
+                                <Card
+                                    thumbnail="../../public/media/games/elishkarl-v5.png"
+                                    title="Elishkarl v5"
+                                    labels={['Codex', 'Unity', 'Blender']}
+                                    desc="Follow Eleni's trail through a stormy cemetery. Find the bear and use Karl's two forms to solve the bell puzzle."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
                                     title="SpaceGoesMad"
                                     repositoryUrl="https://github.com/goesmad/spacegoesmad"
                                     date="2022-11-17"
-                                    labels={['Node.js', 'Socket.IO']}
+                                    labels={['Javascript', 'node.js', 'socket.io']}
                                     desc="An attempt to make a&nbsp;2D online multiplayer space shooter based on NodeJS/Socket.IO with custom game engine/mechanics. This project is on hold at the moment."
                                 />
                             </div>
