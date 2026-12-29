@@ -8,4 +8,4 @@ Deploy completed goesmad.cc site changes to production as part of the task. Afte
 
 ## Project cards
 
-Add new project cards at the start of the grid. Give each card a date and a square 640 by 640 looping MP4 thumbnail like the existing cards.
+List project cards by date, newest first. Give each card a square 640 by 640 looping MP4 thumbnail. Keep the HUD out of preview recordings. In-game dialogue can stay.

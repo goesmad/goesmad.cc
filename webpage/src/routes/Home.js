@@ -54,20 +54,11 @@ export default () => {
                         <div className="col">
                             <div className="cards margin-top" ref={cardsRef}>
                                 <Card
-                                    thumbnail="../../public/media/games/elishkarl-v5.mp4"
+                                    thumbnail="../../public/media/games/elishkarl-v5-preview.mp4"
                                     title="Elishkarl v5"
                                     date="2026-12-28"
                                     labels={['Codex', 'Unity', 'Blender']}
                                     desc="Follow Eleni's trail through a stormy cemetery and solve the bell puzzle in Karl's two forms."
-                                />
-                                <Card
-                                    thumbnail="../../public/media/games/artdashpuzzles.mp4"
-                                    title="ArtDashPuzzles"
-                                    repositoryUrl="https://github.com/goesmad/artdashpuzzles"
-                                    date="2024-05-11"
-                                    labels={['Godot']}
-                                    url="/artdashpuzzles/"
-                                    desc="Piece together artwork in a laid-back puzzle game with a ticking clock."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl.mp4"
@@ -75,6 +66,15 @@ export default () => {
                                     date="2024-06-09"
                                     labels={['Godot']}
                                     desc="Help Karl find his missing sister Eleni. As strange things happen around him, he tries to piece together who he is."
+                                />
+                                <Card
+                                    thumbnail="../../public/media/games/artdashpuzzles-preview.mp4"
+                                    title="ArtDashPuzzles"
+                                    repositoryUrl="https://github.com/goesmad/artdashpuzzles"
+                                    date="2024-05-11"
+                                    labels={['Godot']}
+                                    url="/artdashpuzzles/"
+                                    desc="Piece together artwork in a laid-back puzzle game with a ticking clock."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
