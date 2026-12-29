@@ -66,6 +66,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/whatif-preview.mp4"
                                     title="WhatIf"
+                                    repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/whatif"
                                     date="2025-08-09"
                                     labels={['Javascript', 'React', 'matter.js']}
                                     url="/whatif/"
