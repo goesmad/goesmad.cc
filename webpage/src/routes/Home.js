@@ -31,6 +31,13 @@ export default () => {
                         <div className="col">
                             <div className="cards margin-top">
                                 <Card
+                                    thumbnail="../../public/media/games/elishkarl-v5.mp4"
+                                    title="Elishkarl v5"
+                                    date="2026-12-28"
+                                    labels={['Codex', 'Unity', 'Blender']}
+                                    desc="Follow Eleni's trail through a stormy cemetery. Find the bear and use Karl's two forms to solve the bell puzzle."
+                                />
+                                <Card
                                     thumbnail="../../public/media/games/artdashpuzzles.mp4"
                                     title="ArtDashPuzzles"
                                     repositoryUrl="https://github.com/goesmad/artdashpuzzles"
@@ -45,12 +52,6 @@ export default () => {
                                     date="2024-06-09"
                                     labels={['Godot']}
                                     desc="Help Karl on&nbsp;his journey to&nbsp;find his sister Eleni. Through the dark and&nbsp;mystery, Karl is&nbsp;seeking answers and his identity. But something weird is&nbsp;happening there..."
-                                />
-                                <Card
-                                    thumbnail="../../public/media/games/elishkarl-v5.png"
-                                    title="Elishkarl v5"
-                                    labels={['Codex', 'Unity', 'Blender']}
-                                    desc="Follow Eleni's trail through a stormy cemetery. Find the bear and use Karl's two forms to solve the bell puzzle."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
