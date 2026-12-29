@@ -35,7 +35,7 @@ export default (props) => {
                 )}
             </div>
             <div className="card--content">
-                <h3 className="card--title fs1-25 white">
+                <h3 className="card--title white">
                     {url ? <a className="card--project-link" href={url} target="_blank" rel="noopener noreferrer">{props.title}</a> : props.title}
                 </h3>
 

@@ -10,7 +10,7 @@ export default class CookieConsent {
             <div class="cookie-notice hidden">
                 <div class="cookie-notice-inner">
                     <div class="cn--text">
-                        <div class="cn--heading fs1-25">Cookie Preferences</div>
+                        <h2 class="cn--heading">Cookie Preferences</h2>
                         <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. Read our <a href="/privacy/">Privacy & Cookie Policy</a>.</p>
                     </div>
 
@@ -39,9 +39,9 @@ export default class CookieConsent {
                     </div>
 
                     <div class="buttons-group">
-                        <span class="btn cn--deny-all">Deny optional</span>
-                        <span class="btn cn--save-preferences">Save choices</span>
-                        <span class="btn btn--primary cn--accept-all">Accept All</span>
+                        <button class="btn cn--deny-all" type="button">Deny optional</button>
+                        <button class="btn cn--save-preferences" type="button">Save choices</button>
+                        <button class="btn btn--primary cn--accept-all" type="button">Accept All</button>
                     </div>
                 </div>
                 <div class="cookie-notice-overlay"></div>

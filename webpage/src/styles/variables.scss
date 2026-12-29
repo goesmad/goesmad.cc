@@ -1,10 +1,33 @@
-$font-size--smallest: 13px;
-$font-size--base: 17px;
-$font-size--mobile: 13px;
+$font-family--body: 'Roboto Flex', system-ui, sans-serif;
+$font-weight--heading: 600;
+$line-height--body: 1.5;
+$line-height--heading: 1.25;
+
 $space-1: 4px;
 $space-2: 2 * $space-1;
-$space-4: 2 * $space-2;
-$space-8: 2 * $space-4;
+$space-3: 3 * $space-1;
+$space-4: 4 * $space-1;
+$space-6: 6 * $space-1;
+$space-8: 8 * $space-1;
+$space-12: 12 * $space-1;
+
+:root {
+    --type-caption: .6875rem;
+    --type-detail: .8125rem;
+    --type-body: .9375rem;
+    --type-heading: 1.0625rem;
+    --type-display: 1.25rem;
+    --page-gutter: 1.5rem;
+
+    @media (max-width: 799px) {
+        --type-detail: .75rem;
+        --type-body: .8125rem;
+        --type-heading: .9375rem;
+        --type-display: 1.0625rem;
+        --page-gutter: 1rem;
+    }
+}
+
 $color--black-deep: #000000;
 $color--black: #0e0e18;
 $color--black-opacity: rgba(14, 14, 24, .7);
@@ -17,5 +40,5 @@ $color--white: #ffffff;
 $color--primary: #c0ff30;
 $color--secondary: #4433ff;
 $radius--round: 9999px;
-$radius--base: 1rem;
+$radius--base: .75rem;
 $transition--ms-quick: 200ms;
