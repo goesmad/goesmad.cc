@@ -8,4 +8,4 @@ Deploy completed goesmad.cc site changes to production as part of the task. Afte
 
 ## Project cards
 
-List project cards by date, newest first. Give each card a square 640 by 640 looping MP4 thumbnail. Keep the HUD out of preview recordings. In-game dialogue can stay.
+List project cards by date, newest first. Give each card a square 640 by 640 looping MP4 thumbnail. Keep the HUD out of preview recordings and avoid adding zoom effects. In-game dialogue can stay.

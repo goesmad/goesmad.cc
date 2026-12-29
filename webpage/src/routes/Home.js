@@ -54,11 +54,19 @@ export default () => {
                         <div className="col">
                             <div className="cards margin-top" ref={cardsRef}>
                                 <Card
-                                    thumbnail="../../public/media/games/elishkarl-v5-preview.mp4"
+                                    thumbnail="../../public/media/games/elishkarl-v5-loop.mp4"
                                     title="Elishkarl v5"
                                     date="2026-12-28"
                                     labels={['Codex', 'Unity', 'Blender']}
                                     desc="Follow Eleni's trail through a stormy cemetery and solve the bell puzzle in Karl's two forms."
+                                />
+                                <Card
+                                    thumbnail="../../public/media/games/whatif-preview.mp4"
+                                    title="WhatIf"
+                                    date="2025-08-09"
+                                    labels={['Javascript', 'React', 'Matter.js']}
+                                    url="https://whatif.goesmad.cc/"
+                                    desc="Fast-forward an evolution simulation and see how species populations change."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl.mp4"
@@ -75,6 +83,13 @@ export default () => {
                                     labels={['Godot']}
                                     url="/artdashpuzzles/"
                                     desc="Piece together artwork in a laid-back puzzle game with a ticking clock."
+                                />
+                                <Card
+                                    thumbnail="../../public/media/games/crowsgoesmad-preview.mp4"
+                                    title="CrowsGoesMad"
+                                    date="2024-01-27"
+                                    labels={['Godot']}
+                                    desc="Aim the scarecrow at diving crows and watch the crops grow."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
