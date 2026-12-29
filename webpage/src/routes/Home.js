@@ -90,6 +90,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/crowsgoesmad-preview.mp4"
                                     title="CrowsGoesMad"
+                                    repositoryUrl="https://github.com/goesmad/crowsgoesmad"
                                     date="2024-01-27"
                                     labels={['Godot']}
                                     desc="Aim the scarecrow at diving crows and watch the crops grow."
