@@ -70,7 +70,7 @@ export default () => {
                                     date="2025-12"
                                     labels={['JavaScript']}
                                     url="/low-orbit/"
-                                    desc="Slingshot a probe past planets and through numbered rings across 12 flights."
+                                    desc="Slingshot a probe through 15 flights. Collect stars to unlock five more with black holes and wormholes."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/whatif-preview.mp4"

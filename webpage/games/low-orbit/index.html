@@ -4,21 +4,25 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>LowOrbit</title>
+    <meta name="theme-color" content="#090c1a" />
+    <meta name="description" content="Slingshot a probe through 15 flights. Collect stars to unlock five more with black holes and wormholes." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23090c1a' stroke='%2348e6ff'/%3E%3Cellipse cx='16' cy='16' rx='16' ry='4' transform='rotate(-28 16 16)' fill='none' stroke='%23ff6397' stroke-width='2'/%3E%3C/svg%3E" />
     <style>
       :root {
         color-scheme: dark;
-        --signal: #adf5cc;
+        font: 16px/1.3 "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+        background: var(--sky);
+        color: var(--ink);
+        --sky: #090c1a;
+        --ink: #d3faff;
+        --mint: #48e6ff;
+        --dim: #87cbdc;
+        --amber: #ff6397;
+        --danger: #ff8960;
+        --gift: #f5ff89;
       }
-      body {
-        margin: 0;
-        background: #091522;
-        color: #fff0cc;
-        font:
-          500 clamp(14px, 1.3vw, 19px) system-ui,
-          sans-serif;
-      }
-      main,
-      canvas {
+      body { margin: 0; }
+      main, canvas {
         position: fixed;
         inset: 0;
         width: 100%;
@@ -28,206 +32,408 @@
         touch-action: none;
         cursor: crosshair;
       }
-      header,
-      footer {
+      [hidden] { display: none !important; }
+      .hud {
         position: absolute;
-        left: 3vw;
-        right: 3vw;
+        inset: 0;
+        margin: auto;
+        width: min(100%, 56.25dvh);
+        height: min(100%, 177.77778vw);
+        pointer-events: none;
+        container-type: size;
+      }
+      header, footer {
+        position: absolute;
+        inset-inline: 3%;
         display: flex;
         align-items: center;
-        gap: 14px;
-        pointer-events: none;
+        gap: 7px;
       }
-      header {
-        top: max(8px, env(safe-area-inset-top));
+      header { top: max(1.4%, env(safe-area-inset-top)); }
+      footer {
+        bottom: max(2%, env(safe-area-inset-bottom));
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 12px;
       }
-      #fuel {
-        display: flex;
-        gap: 4px;
-      }
-      #fuel i {
-        height: 13px;
-        width: 7px;
-        background: var(--signal);
-        transform: skew(-12deg);
-      }
-      #fuel .spent {
-        background: #374451;
-      }
-      select,
-      button,
-      input {
+      button, select, input {
         pointer-events: auto;
         font: inherit;
         cursor: pointer;
-        background: none;
         color: inherit;
+        background: none;
         border: 0;
+        margin: 0;
+        padding: 0;
         min-height: 44px;
+        touch-action: manipulation;
       }
-      select { max-width: 62vw; background: #091522; }
-      select:hover, button:enabled:hover {
-        color: white;
+      :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+      button:enabled:hover, select:hover { color: white; }
+      button:enabled:active { opacity: .7; }
+      :disabled { opacity: .65; cursor: default; }
+      svg {
+        display: block;
+        width: 21px;
+        height: 21px;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        fill: none;
+        stroke-linejoin: round;
+        stroke-linecap: round;
       }
-      button:enabled:active {
-        opacity: 0.65;
+      #number { color: var(--mint); font-weight: bold; white-space: nowrap; }
+      #total { color: var(--dim); font-size: .85em; font-weight: normal; }
+      #count {
+        appearance: none;
+        flex: 0 1 auto;
+        min-width: 0;
+        font-weight: bold;
+        text-overflow: ellipsis;
       }
-      select:focus-visible,
-      button:focus-visible,
-      input:focus-visible {
-        outline: 2px solid currentColor;
+      optgroup, option { background: var(--sky); font-size: 1rem; }
+      option:disabled { color: var(--dim); }
+      #fuel {
+        display: flex;
+        gap: 4px;
+        margin: 0 4px 0 auto;
       }
-      #reset {
-        margin-left: auto;
-        font: 30px Arial;
-        width: 44px;
+      #fuel i {
+        width: 6px;
+        height: 15px;
+        transform: skew(-15deg);
+        background: var(--mint);
       }
-      footer {
-        bottom: max(12px, env(safe-area-inset-bottom));
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 4px 14px;
+      #fuel .spent { opacity: .25; }
+      nav { display: flex; }
+      nav button { width: clamp(32px, 9.5cqw, 44px); color: var(--mint); }
+      nav svg { margin: auto; }
+      #stars {
+        width: clamp(36px, 10cqw, 48px);
+        appearance: none;
+        color: var(--amber);
+        text-align: center;
+        font-weight: bold;
       }
-      #action {
-        background: var(--signal);
-        color: #091522;
-        font-weight: 650;
-        padding: 0 20px;
-        border-radius: 3px;
-      }
-      #speed {
-        min-width: 4.2em;
-        color: var(--signal);
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-      #action:enabled:hover {
-        background: #fff;
-        color: #091522;
-      }
-      :disabled {
-        opacity: 0.6;
-        cursor: default;
-      }
+      #extra { color: var(--mint); padding: 0 8px; }
+      footer.docked > :not(#message, #extra, #action) { display: none; }
+      #sound[aria-pressed="true"] .mute, #sound[aria-pressed="false"] .waves { display: none; }
       #message {
-        font-size: 0.92em;
+        color: var(--ink);
         text-align: center;
         margin: 0;
+        min-height: 1.3em;
         width: 100%;
-        text-shadow: 0 1px 5px #091522;
+        text-shadow: 0 1px 3px var(--sky);
+      }
+      #message[data-state="lock"] { color: var(--amber); }
+      #message[data-state="miss"] { color: var(--danger); }
+      #speed {
+        color: var(--mint);
+        min-width: 7ch;
+        text-decoration: underline dashed;
+        text-underline-offset: .35em;
       }
       #degrees {
-        font-variant-numeric: tabular-nums;
         width: 4ch;
+        color: var(--mint);
+        font-size: 1.18rem;
         text-align: right;
       }
-      input {
-        width: clamp(65px, 22vw, 280px);
-        margin: 0;
-        accent-color: var(--signal);
+      #angle {
+        flex: 1;
+        min-width: 62px;
+        appearance: none;
+        border: 0;
+        border-radius: 0;
+        background:
+          linear-gradient(var(--mint), var(--mint)) center / 2px 21px no-repeat,
+          repeating-linear-gradient(to right, var(--dim) 0 1px, transparent 1px calc(100% / 12)) center / calc(100% - 14px) 13px no-repeat,
+          repeating-linear-gradient(to right, var(--dim) 0 1px, transparent 1px calc(100% / 60)) center / calc(100% - 14px) 6px no-repeat,
+          linear-gradient(var(--dim), var(--dim)) center / calc(100% - 14px) 1px no-repeat;
       }
-      @media (max-width: 460px) {
-        footer { gap: 3px 6px; }
-        #action { padding: 0 10px; }
-        input { flex: 1; }
+      #angle::-webkit-slider-thumb {
+        appearance: none;
+        width: 12px;
+        height: 26px;
+        background: var(--mint);
+        clip-path: polygon(0 0,100% 0,100% 80%,50% 100%,0 80%);
       }
-      @media (max-height: 500px) {
-        footer {
-          bottom: 2px;
-        }
-        header {
-          top: 0;
-        }
-        #message {
-          max-width: 32vw;
-          width: auto;
-        }
+      #angle::-moz-range-thumb { width: 10px; height: 25px; border: 0; background: var(--mint); }
+      #angle:hover { filter: brightness(1.22); }
+      .fine { display: none; }
+      #action {
+        background: var(--amber);
+        color: var(--sky);
+        font-weight: bold;
+        padding: 0 26px;
+        min-width: 8.2rem;
+        border-radius: 2px;
+      }
+      #action:enabled:hover { background: var(--ink); color: var(--sky); }
+      #action:focus-visible { outline-color: white; }
+      footer.flying > :not(#message) { display: none; }
+      footer.flying #message { width: auto; margin-bottom: 10px; }
+      #pause[aria-pressed="true"] { color: var(--amber); }
+      @container (max-width: 554px) {
+        header, footer { font-size: 14px; gap: 4px 6px; }
+        #total { display: none; }
+        #action { padding: 0 12px; min-width: 6.6em; }
+        #speed { min-width: 6ch; }
+        svg { width: 19px; height: 19px; }
+      }
+      @container (max-width: 416px) {
+        #angle { display: none; }
+        .fine { display: block; font-size: 21px; width: 38px; color: var(--mint); }
+        #degrees { text-align: center; font-size: 16px; }
+        #message { font-size: 13px; }
+      }
+      @container (max-width: 355px) {
+        header, footer { font-size: 13px; column-gap: 3px; }
+        header { row-gap: 0; top: 0; flex-wrap: wrap; }
+        footer { bottom: 1%; }
+        nav { width: 100%; justify-content: space-between; }
+        nav button { flex: 1; }
+        button, select { min-height: 34px; }
+        #fuel { margin-right: 3px; }
+        #count { margin-left: 6px; }
+        #total { display: inline; }
+        .fine { width: 30px; }
+        #action { min-width: 5.5em; padding: 0 6px; }
+      }
+      @container (max-width: 267px) {
+        header, footer, #message { font-size: 11px; }
+        header { row-gap: 0; }
+        #total { display: none; }
+        #message:empty { display: none; }
+        footer { row-gap: 0; }
+        #degrees { font-size: 13px; }
+        button, select { min-height: 28px; }
+        #action { width: 100%; }
+        nav button { min-width: 0; }
+        svg { width: 16px; height: 16px; }
       }
     </style>
   </head>
   <body>
     <main>
-      <canvas aria-label="Drag to bend the dotted path toward the green ring."></canvas>
+      <canvas aria-label="Drag to aim the probe at the station."></canvas>
+      <div class="hud">
       <header>
+        <span id="number"><b id="current"></b><span id="total"></span></span>
         <select id="count" aria-label="Choose flight"></select>
         <div id="fuel" role="img"><i></i><i></i><i></i></div>
-        <button id="reset" title="Restart flight (R)" aria-label="Restart flight">↻</button>
+        <nav aria-label="Flight controls">
+          <select id="stars" title="Bonus flights" aria-label="Bonus flights"></select>
+          <button id="pause" title="Pause (P)" aria-label="Pause" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+          </button>
+          <button id="sound" title="Sound (M)" aria-label="Sound" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+              <path class="mute" d="m16 10 5 5m0-5-5 5"/>
+              <path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+            </svg>
+          </button>
+          <button id="reset" title="Restart flight (R)" aria-label="Restart flight">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.9 7.6M4 4v6h6"/></svg>
+          </button>
+          <button id="screen" title="Fullscreen (F)" aria-label="Fullscreen" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+          </button>
+        </nav>
       </header>
       <footer>
         <p id="message" aria-live="polite"></p>
         <button id="speed" hidden title="Change launch speed (S)"></button>
+        <button class="fine" id="minus" aria-label="Decrease angle by one degree">−</button>
         <output id="degrees" for="angle"></output>
+        <button class="fine" id="plus" aria-label="Increase angle by one degree">+</button>
         <input type="range" min="-60" max="60" step="1" id="angle" aria-label="Launch angle" />
+        <button id="extra" hidden></button>
         <button id="action">Launch</button>
       </footer>
+      </div>
     </main>
     <script>
       'use strict';
-      // Each planet has a center, surface radius and gravity strength.
+      // Planets use [x, y, radius, gravity]. Motion adds [x radius, y radius, phase in turns].
+      // Laser endpoints run top to bottom or left to right, then come the center tick and half the open time.
+      // Mines use [x, y, maximum radius, tick at minimum radius].
       const levels = [
-        { name: 'First light', dock: 172, aim: -39,
+        { name: 'First light', star: [648,144], dock: 172, aim: -39,
           planets: [[500,332,135,820], [700,477,37,85]] },
-        { name: 'Underside', dock: 515, aim: 25,
-          planets: [[412,252,95,590], [659,405,115,660]] },
-        { name: 'Three moons', dock: 152, aim: -40,
-          planets: [[345,428,73,340], [577,300,116,860], [756,152,44,130]] },
-        { name: 'First relay', dock: 350, aim: 28, speed: 4,
-          planets: [[653,371,104,832], [391,239,94,658]], gates: [[536,520]] },
-        { name: 'North pass', dock: 237, aim: -42, speed: 4,
+        { name: 'Underside', star: [760,541], dock: 515, aim: 25,
+          planets: [[412,252,95,590], [659,405,115,660]], gates: [[456,526]] },
+        { name: 'Three moons', star: [664,76], dock: 152, aim: -40,
+          planets: [[345,428,73,340], [577,300,116,860], [756,152,44,130]], gates: [[417,151]] },
+        { name: 'Long arc', star: [672,538], cell: [269,469], dock: 350, aim: 28, speed: 4,
+          planets: [[653,371,104,832], [391,239,94,658]], gates: [[536,520]],
+          rocks: [[410,506,26,[0,61,.05]]] },
+        { name: 'North pass', star: [647,133], dock: 237, aim: -42, speed: 4,
           planets: [[385,254,60,420], [562,505,66,462], [594,264,55,275]],
-          gates: [[360,157]], rocks: [[492,207,21], [526,212,10], [471,182,8]] },
-        { name: 'Crosswind', dock: 171, aim: -24, speed: 4,
-          planets: [[547,91,64,256], [583,306,69,483]],
-          gates: [[321,400], [676,350]], rocks: [[373,249,27], [408,275,13], [351,210,10]] },
-        { name: 'Slow burn', dock: 176, aim: 55, variable: true,
-          planets: [[647,169,91,546], [275,344,106,636]], gates: [[560,475]] },
-        { name: 'High road', dock: 227, aim: -49, variable: true, speed: 4,
-          planets: [[682,442,101,808], [420,346,108,972]],
-          gates: [[287,233], [620,175]], rocks: [[536,118,20], [558,90,9], [503,108,12]] },
-        { name: 'The hook', dock: 163, aim: 36, variable: true,
-          planets: [[723,452,50,400], [312,172,66,660]],
+          gates: [[360,157], [717,184]], rocks: [[498,136,28,[22,83,.36]], [521,274,10], [409,114,10]] },
+        { name: 'Crosswind', star: [783,310], cell: [227,389], laser: [445,345,445,489,8,79], dock: 171, aim: -14, speed: 4,
+          planets: [[547,91,64,256], [583,306,69,483,[17,48,.15]]],
+          gates: [[321,400], [709,316]], rocks: [[373,249,27], [408,275,13], [351,210,10]] },
+        { name: 'Slow burn', star: [757,409], dock: 176, aim: 47, variable: true,
+          planets: [[647,169,91,546], [275,344,106,636]], gates: [[419,500],[560,475]],
+          moon: [1,158,20,44,.12] },
+        { name: 'High road', star: [735,158], laser: [382,104,382,201,2,68], dock: 227, aim: -49, variable: true, speed: 4,
+          planets: [[682,442,101,808], [420,346,108,972,[0,34,.08]]],
+          gates: [[287,233], [620,175]], rocks: [[528,166,26,[23,85,.22]], [599,88,10]] },
+        { name: 'The hook', star: [515,562], cell: [221,458], mine: [320,547,50,32], dock: 163, aim: 36, variable: true,
+          planets: [[723,452,50,400], [312,172,66,660]], moon: [0,91,16,40,.35],
           gates: [[444,537], [840,384]], rocks: [[490,405,34], [535,431,14], [455,356,18]] },
-        { name: 'Needle eye', dock: 332, aim: -49, variable: true,
-          planets: [[712,427,47,235], [260,463,89,356], [467,336,95,760]],
-          gates: [[299,200], [656,181]], rocks: [[499,102,25], [541,89,14], [420,204,16]] },
-        { name: 'Far side', dock: 125, aim: 54, variable: true,
-          planets: [[422,286,65,845], [758,291,95,665]],
-          gates: [[329,512], [633,509], [884,283]], rocks: [[584,408,32], [548,446,12], [612,373,9]] },
-        { name: 'Switchback', dock: 377, aim: 38, variable: true,
-          planets: [[740,202,68,816], [270,264,103,1236]],
-          gates: [[310,434], [571,232], [895,212]], rocks: [[523,197,18], [501,169,10], [631,362,31], [669,393,12]] },
+        { name: 'Needle eye', star: [379,170], laser: [754,147,754,287,26,58], dock: 332, aim: -49, variable: true,
+          planets: [[712,437,42,235], [260,463,89,356], [467,351,90,760,[28,39,.2]]],
+          gates: [[299,200], [656,181]], rocks: [[490,123,24,[23,69,.7]], [562,87,14], [360,245,16]] },
+        { name: 'Far side', star: [773,435], cell: [224,467], mine: [465,515,58,102], dock: 125, aim: 54, variable: true,
+          planets: [[422,286,65,845,[32,15,.3]], [758,291,95,665]], moon: [0,132,22,63,.38],
+          gates: [[329,512], [633,509], [884,283]], rocks: [[565,500,24,[0,68,.15]], [625,393,12], [612,373,9]] },
+        { name: 'Switchback', star: [897,290], laser: [430,325,430,460,208,50], dock: 377, aim: 38, variable: true,
+          planets: [[740,202,68,816], [270,264,103,1236]], moon: [0,103,16,40,.66],
+          gates: [[310,434], [571,232], [895,212]], rocks: [[491,197,18], [501,169,10], [631,362,31], [669,393,12]] },
+        { name: 'First pass', star: [755,128], cell: [231,272], laser: [349,133,349,245,102,46], mine: [574,92,55,90], dock: 495, track: 124, aim: -45,
+          planets: [[455,312,115,740], [675,432,60,350]], gates: [[462,164]],
+          rocks: [[692,143,23,[0,77,.53]]] },
+        { name: 'Downlink', star: [247,402], laser: [439,304,439,380,42,24], dock: 90, track: 494, aim: 10, variable: true, speed: 4,
+          planets: [[371,192,107,710], [552,445,93,584,[26,28,.05]], [729,183,42,235]],
+          gates: [[322,378], [694,326]], rocks: [[773,367,22,[24,81,.5]], [700,440,13], [604,265,22,[0,46,.6]]] },
+        { name: 'Last signal', star: [813,201], laser: [547,330,547,417,144,33], mine: [715,322,51,145], dock: 114, track: 455, aim: 45, variable: true,
+          planets: [[319,376,98,735], [603,175,79,715,[25,19,.16]], [694,454,76,635]],
+          moon: [0,137,18,40,.17], gates: [[505,411], [608,344], [763,250]],
+          rocks: [[501,249,21], [523,299,9], [574,453,14]] },
       ];
+      const campaignLength = levels.length;
+      const bonuses = [
+        { name: 'Redshift', cost: 3, dock: 62, track: 452, aim: 35, variable: true,
+          hint: 'Skim the black hole. Avoid its core.',
+          planets: [[599,318,74,980]], holes: [[320,374,35,2030]],
+          gates: [[304,460],[534,231],[738,113]], laser: [452,278,452,447,73,25] },
+        { name: 'Return', cost: 6, dock: 397, aim: 29, variable: true,
+          hint: 'Enter A where the arrows point in.',
+          planets: [[335,295,67,753]], holes: [[622,267,36,2150]],
+          gates: [[854,324],[591,197],[706,440]], laser: [730,82,730,215,80,20],
+          tunnels: [[424,472,733,377,0]], rocks: [[217,361,24,[0,88,0.94]]] },
+        { name: 'Binary', cost: 9, dock: 120, track: 513, aim: 48, variable: true,
+          hint: 'Loop around both black holes.',
+          planets: [], holes: [[307,191,33,2820],[643,289,32,2840]],
+          gates: [[624,434],[540,137],[301,337],[767,477]], laser: [475,55,475,190,213,21],
+          rocks: [[389,440,24,[0,84,0.05]]] },
+        { name: 'Dogleg', cost: 12, dock: 90, track: 509, aim: -40, variable: true,
+          hint: 'A turns right. B turns left.',
+          planets: [[368,354,67,733]], holes: [[651,349,36,2040]],
+          gates: [[731,249],[560,474],[566,338],[794,442]], laser: [281,130,281,300,167,20],
+          tunnels: [[399,163,691,81,90],[428,504,546,196,-90]], mine: [785,315,49,224] },
+        { name: 'Eventide', cost: 15, dock: 116, track: 499, aim: 34, variable: true,
+          hint: 'A reverses you. B turns right.',
+          planets: [], holes: [[354,345,37,1500],[652,253,36,2210]],
+          gates: [[289,477],[270,214],[616,186],[768,434]], laser: [209,203,209,353,230,19],
+          tunnels: [[459,478,437,145,180],[132,519,778,151,90]], mine: [676,445,52,80] },
+      ];
+      levels.push(...bonuses);
       const speeds = [3.2, 4, 5.1];
       let level = 0, speed = 5.1;
-      function flight(angle, course = levels[level], power = speed) {
-        const { planets, dock, gates = [], rocks = [] } = course;
-        const crossings = [];
-        const finish = result => ({ path, result, crossings });
-        let a = (angle * Math.PI) / 180,
-          x = 105,
-          y = 371,
-          vx = power * Math.cos(a),
-          vy = power * Math.sin(a),
-          path = [];
-        for (let i = 0; i < 380; i++) {
-          path.push([x, y]);
-          const gate = gates[crossings.length];
-          if (gate && Math.hypot(x - gate[0], y - gate[1]) <= 30) crossings.push(i);
-          if (Math.hypot(x - 896, y - dock) <= 46)
-            return finish(crossings.length === gates.length ? 'Docked' : 'Missed relay');
-          for (const [cx, cy, r] of rocks)
-            if (Math.hypot(x - cx, y - cy) < r + 5) return finish('Hit debris');
-          for (let [cx, cy, r, g] of planets) {
-            let d = Math.hypot(cx - x, cy - y);
-            if (d < r + 5) return finish('Impact');
-            vx += ((cx - x) * g * 2) / d ** 3;
-            vy += ((cy - y) * g * 2) / d ** 3;
-          }
-          if (x < 0 || x > 1000 || y < 0 || y > 600) return finish('Off course');
-          x += vx;
-          y += vy;
+      const forecast = [1100, 760, 665, 600, 545, 505, 455, 415, 385, 360, 340, 310, 285, 260, 235, 215, 200, 185, 170, 155];
+      const stepTime = 14, period = 480;
+      const tau = Math.PI * 2;
+      function offset(body, movement, phase) {
+        if (!movement) return body;
+        const [rx, ry, start] = movement;
+        const a = tau * (phase / period + start);
+        return [body[0] + rx * Math.cos(a), body[1] + ry * Math.sin(a), body[2], body[3]];
+      }
+      // Lasers and mines cycle twice per orbit. Their phase marks the safest instant.
+      function pulse(tick, center) {
+        return (tick + period + period / 4 - center) % (period / 2) - period / 4;
+      }
+      function positions(course, phase) {
+        const planets = course.planets.map(body => offset(body, body[4], phase));
+        const rocks = (course.rocks ?? []).map(body => offset(body, body[3], phase));
+        if (course.moon) {
+          const [host, orbit, radius, gravity, start] = course.moon;
+          const [x, y] = planets[host];
+          planets.push(offset([x,y,radius,gravity], [orbit,orbit,start], phase));
         }
-        return finish('Lost contact');
+        if (course.holes) planets.push(...course.holes);
+        const dock = course.track
+          ? course.dock + (course.track - course.dock) * (1 - Math.cos(tau * phase / period)) / 2
+          : course.dock;
+        const laser = course.laser, mine = course.mine;
+        const beam = laser && Math.abs(pulse(phase, laser[4])) >= laser[5];
+        const blast = mine && 12 + (mine[2] - 12) * (1 - Math.cos(2 * tau * (phase - mine[3]) / period)) / 2;
+        return { planets, rocks, dock, beam, blast };
+      }
+      // The forecast and collision checks read the same cycle, including time spent aiming.
+      levels.forEach((course, i) => {
+        course.dockRadius = course.cost ? 31 : i < 7 ? 46 : i < 10 ? 41 : 38;
+        course.relayRadius = course.cost ? 25 : i < 7 ? 32 : 29;
+        course.dynamic = !!(course.moon || course.track || course.laser || course.mine || course.planets.some(p => p[4]) || course.rocks?.some(r => r[3]));
+        course.frames = Array.from({length: course.dynamic ? period : 1}, (_, phase) => positions(course, phase));
+      });
+      function at(course, tick) {
+        return course.frames[tick % course.frames.length];
+      }
+      function launch(angle, speed, phase) {
+        const a = angle * Math.PI / 180;
+        return { x: 105, y: 371, vx: speed * Math.cos(a), vy: speed * Math.sin(a),
+          phase, step: 0, passed: 0, jumps: 0, star: false, cell: false, result: '' };
+      }
+      function advance(ship, course) {
+        for (const [cx, cy, , gravity] of at(course, ship.phase + ship.step).planets) {
+          const dx = cx - ship.x, dy = cy - ship.y;
+          const pull = gravity * 2 / (dx * dx + dy * dy) ** 1.5;
+          ship.vx += dx * pull;
+          ship.vy += dy * pull;
+        }
+        ship.step++;
+        ship.x += ship.vx;
+        ship.y += ship.vy;
+        // A tunnel preserves speed. Its exit turns the incoming velocity and never sends the probe back.
+        const tunnel = course.tunnels?.[ship.jumps];
+        if (tunnel && (ship.x - tunnel[0]) ** 2 + (ship.y - tunnel[1]) ** 2 <= 30 ** 2) {
+          const [, , x, y, turn] = tunnel;
+          const a = turn * Math.PI / 180, { vx, vy } = ship;
+          ship.x = x;
+          ship.y = y;
+          ship.vx = vx * Math.cos(a) - vy * Math.sin(a);
+          ship.vy = vx * Math.sin(a) + vy * Math.cos(a);
+          ship.jumps++;
+        }
+        const { x, y, step } = ship;
+        const { planets, rocks, dock, beam, blast } = at(course, ship.phase + step);
+        if (course.star && !ship.star) ship.star = (x - course.star[0]) ** 2 + (y - course.star[1]) ** 2 <= 21 ** 2;
+        if (course.cell && !ship.cell) ship.cell = (x - course.cell[0]) ** 2 + (y - course.cell[1]) ** 2 <= 21 ** 2;
+        const gate = course.gates?.[ship.passed];
+        if (gate && Math.hypot(x - gate[0], y - gate[1]) <= course.relayRadius) ship.passed++;
+        if (Math.hypot(x - 896, y - dock) <= course.dockRadius)
+          ship.result = ship.jumps < (course.tunnels?.length ?? 0) ? 'Missed wormhole'
+            : ship.passed === (course.gates?.length ?? 0) ? 'Docked' : 'Missed relay';
+        else if (beam && x >= course.laser[0] - 6 && x <= course.laser[2] + 6 &&
+                 y >= course.laser[1] - 6 && y <= course.laser[3] + 6)
+          ship.result = 'Hit laser';
+        else if (blast && (x - course.mine[0]) ** 2 + (y - course.mine[1]) ** 2 < (blast + 5) ** 2)
+          ship.result = 'Hit mine';
+        else if (rocks.some(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 < (r + 5) ** 2))
+          ship.result = 'Hit debris';
+        else if (planets.some(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 < (r + 5) ** 2))
+          ship.result = course.holes?.some(([cx, cy, r]) => (x - cx) ** 2 + (y - cy) ** 2 < (r + 5) ** 2)
+            ? 'Lost to gravity' : 'Impact';
+        else if (x < 0 || x > 1000 || y < 0 || y > 600) ship.result = 'Off course';
+        else if (step >= 380) ship.result = 'Lost contact';
+      }
+      function predict(ship, course, limit) {
+        const copy = { ...ship };
+        const points = [];
+        let distance = 0;
+        while (!copy.result && distance < limit) {
+          advance(copy, course);
+          if (copy.jumps !== ship.jumps) return { points, result: '' };
+          distance += Math.hypot(copy.vx, copy.vy);
+          if (distance <= limit) points.push([copy.x, copy.y, distance]);
+        }
+        return { points, result: distance <= limit ? copy.result : '' };
       }
       const el = (id) => document.getElementById(id);
       const canvas = document.querySelector('canvas'),
@@ -237,11 +443,15 @@
       const angle = el('angle'),
         action = el('action'),
         message = el('message');
-      const tau = Math.PI * 2,
-        cream = '#fff0cc',
-        green = '#a5ffce',
-        dark = '#091522';
-      let scale, portrait, preview, mode, fuel, start, seed;
+      const colors = getComputedStyle(document.documentElement);
+      const [mint, ice, amber, coral, dark, bonus] = ['mint','ink','amber','danger','sky','gift']
+        .map(name => colors.getPropertyValue('--' + name).trim());
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let scale, portrait, pixel, mode, fuel, seed, ship, preview;
+      let trail, lastTrail, lastLaunch, cellUsed, starTime, cellTime;
+      let elapsed = 0, sceneTime = 0, lastTime, paused = false, dockTime, relayTime, jumpTime;
+      const footer = document.querySelector('footer');
+      const pause = el('pause');
       function random() {
         seed = (seed * 16807) % 2147483647;
         return seed / 2147483647;
@@ -266,277 +476,672 @@
         c.strokeStyle = color;
         c.stroke();
       }
+      function arc(c, r, a, b, color, width) {
+        c.beginPath();
+        c.arc(0, 0, r, a, b);
+        c.lineWidth = width;
+        c.strokeStyle = color;
+        c.stroke();
+      }
       function world(c) {
         c.translate(canvas.width / 2, canvas.height / 2);
         c.scale(scale, scale);
         if (portrait) c.rotate(-Math.PI / 2);
         c.translate(-500, -300);
       }
-      function planet(x, y, r, blue) {
+
+      function chart() {
+        const extent = Math.hypot(canvas.width, canvas.height) / (2 * scale) + 360;
+        const [cx, cy] = primary();
         bg.save();
-        bg.translate(x, y);
-        bg.rotate(blue ? 0.35 : -0.31);
-        const glow = bg.createRadialGradient(0, 0, r, 0, 0, r * 1.35);
-        glow.addColorStop(0, blue ? '#8edbd937' : '#ffb05443');
-        glow.addColorStop(1, '#ffb05400');
-        circle(bg, 0, 0, r * 1.35, glow);
-        for (let distance of [1.18, 1.6, 2.38]) circle(bg, 0, 0, r * distance, '#ede5be32', 0.85);
-        const rings = r > 105;
-        function ring(front) {
-          for (let i = 0; i < 100; i++) {
-            let size = r * (1.34 + i * 0.0068);
-            if ((i > 54 && i < 61) || (i > 80 && i < 83)) continue;
-            bg.beginPath();
-            bg.ellipse(0, 0, size, size * 0.202, 0, front ? 0 : Math.PI, front ? Math.PI : tau);
-            bg.strokeStyle =
-              i % 9 === 1 ? '#ffe9b998' : i < 26 ? '#fad19c31' : i > 84 ? '#ffcd8b56' : '#ffdbab92';
-            bg.lineWidth = i % 7 === 0 ? 1.5 : 0.66;
-            bg.stroke();
-          }
-        }
-        if (rings) ring(false);
-        const cols = blue
-          ? ['#adcaca', '#72b5c3', '#528694', '#c6dfdb', '#466886']
-          : ['#ffc26b', '#ed8047', '#ce4a2d', '#ffdc95', '#993438'];
-        circle(bg, 0, 0, r, cols[0]);
-        bg.save();
-        bg.clip();
-        for (let j = -r - 16; j < r + 18; ) {
-          const h = random() ** 3 * r * 0.14 + 0.25;
+        bg.translate(cx, cy);
+        bg.rotate(-.25);
+        for (let r = 64; r < extent * 2.2; r += 36) {
           bg.beginPath();
-          for (let i = -r; i <= r + 2; i += 2) {
-            let u = i / r;
-            bg.lineTo(
-              i,
-              j +
-                (1 - u * u) * r * 0.11 +
-                Math.sin(i * 0.07 + j * 0.11) * r * 0.014 +
-                Math.sin(i * 0.25 + j * 0.031) * 0.55,
-            );
-          }
-          bg.lineWidth = h * 2.1;
-          bg.strokeStyle = cols[Math.floor(random() * cols.length)];
+          bg.ellipse(0, 0, r, r * .46, 0, 0, tau);
+          bg.strokeStyle = mint + (r % 144 === 64 ? '44' : '20');
+          bg.lineWidth = .8 * pixel;
           bg.stroke();
-          j += h;
         }
-        const shadow = bg.createRadialGradient(
-          -r * 0.64,
-          -r * 0.63,
-          r * 0.29,
-          -r * 0.64,
-          -r * 0.63,
-          r * 1.55,
-        );
-        for (let [p, color] of [
-          [0, '#ffeaad4a'],
-          [0.47, '#40162022'],
-          [0.51, '#17192ace'],
-          [0.8, '#0a1422ef'],
-          [1, '#101426fa'],
-        ])
-          shadow.addColorStop(p, color);
-        circle(bg, 0, 0, r, shadow);
         bg.restore();
-        circle(bg, 0, 0, r, blue ? '#c9ffff83' : '#ffcb8c98', 1);
-        if (rings) ring(true);
-        bg.restore();
+        for (let i = 0; i < 680; i++) {
+          const x = 500 + (random() - .5) * 2 * extent, y = 300 + (random() - .5) * 2 * extent;
+          const size = (.4 + random() ** 3) * Math.max(.85, pixel * .7);
+          circle(bg, x, y, size, i % 9 ? mint + '6a' : ice);
+        }
+      }
+
+      function globe(r, t, stroke) {
+        circle(ctx, 0, 0, r, mint, stroke * .68);
+        ctx.rotate(.32);
+        const rows = Math.max(5, Math.round(Math.PI * r / Math.max(11, 6 * pixel)));
+        const dot = Math.min(r / 8, Math.max(2.1, pixel * 1.35));
+        ctx.fillStyle = mint;
+        ctx.beginPath();
+        for (let i = 1; i < rows; i++) {
+          const lat = i * Math.PI / rows;
+          const radius = r * Math.sin(lat), y = r * Math.cos(lat);
+          const count = Math.round(rows * 2 * Math.sin(lat));
+          for (let j = 0; j < count; j++) {
+            const a = j * tau / count + t * .3;
+            if (Math.cos(a) <= 0) continue;
+            const x = radius * Math.sin(a);
+            ctx.moveTo(x + dot, y);
+            ctx.arc(x, y, dot, 0, tau);
+          }
+        }
+        ctx.fill();
+      }
+      function planet([x, y, r], t, ringed) {
+        const stroke = Math.max(1.7, pixel * 1.45);
+        ctx.save();
+        ctx.translate(x, y);
+        if (portrait) ctx.rotate(Math.PI / 2);
+        function ring(front) {
+          if (!ringed) return;
+          const tilt = -.25 + Math.sin(t * .45) * .045;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 1.54, r * .28, tilt, front ? 0 : Math.PI, front ? Math.PI : tau);
+          ctx.lineWidth = stroke * 2.6;
+          ctx.strokeStyle = dark;
+          ctx.stroke();
+          ctx.strokeStyle = amber;
+          ctx.lineWidth = stroke * 1.25;
+          ctx.stroke();
+        }
+        ring(false);
+        circle(ctx, 0, 0, r, dark);
+        ctx.save();
+        globe(r, t, stroke);
+        ctx.restore();
+        ring(true);
+        ctx.restore();
+      }
+      function blackHole([x, y, r], t) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (portrait) ctx.rotate(Math.PI / 2);
+        const stroke = Math.max(1.7, pixel * 1.4);
+        const glow = ctx.createRadialGradient(0, 0, r, 0, 0, r * 2.45);
+        glow.addColorStop(0, '#ff926c99');
+        glow.addColorStop(.28, '#ff418f55');
+        glow.addColorStop(1, '#c136ff00');
+        circle(ctx, 0, 0, r * 2.45, glow);
+        // Tilt the disk away from the nearest relay so its number stays visible.
+        const nearby = levels[level].gates.find(([u,v]) => Math.hypot(u-x,v-y) < 116);
+        if (nearby) {
+          const direction = Math.atan2(nearby[1] - y, nearby[0] - x);
+          ctx.rotate(direction + (portrait ? 0 : Math.PI / 2));
+        } else ctx.rotate(-.29);
+        for (let j = 0; j < 5; j++) {
+          const a = t * (1.7 - j * .25) + j * 2;
+          const radius = r * (1.18 + j * .18);
+          arc(ctx, radius, a, a + 2.9, j % 2 ? '#f470ffa6' : '#ff966eaa', stroke * .72);
+        }
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 2.4, r * .38, 0, 0, tau);
+        ctx.lineWidth = stroke * 1.6;
+        ctx.strokeStyle = amber;
+        ctx.stroke();
+        circle(ctx, 0, 0, r, '#010209');
+        circle(ctx, 0, 0, r, '#ffc696', stroke * 1.6);
+        for (let j = 0; j < 15; j++) {
+          const a = tau * j / 15 + t * 1.7;
+          if (Math.abs(Math.cos(a)) < .44) continue;
+          circle(ctx, r * 2.25 * Math.cos(a), r * .36 * Math.sin(a), stroke, ice);
+        }
+        ctx.restore();
+      }
+      function wormhole([x,y,X,Y], i, t) {
+        const color = i ? '#c29aff' : '#75ffbc';
+        const w = Math.max(1.8, pixel * 1.6);
+        const used = i < ship.jumps;
+        function mouth(cx, cy, exit) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          if (portrait) ctx.rotate(Math.PI / 2);
+          if (used) ctx.globalAlpha = .45;
+          circle(ctx, 0, 0, 30, dark);
+          circle(ctx, 0, 0, 30, color + '85', w * .7);
+          const step = (t * .8) % 1;
+          const radius = 16 + (exit ? step : 1 - step) * 14;
+          circle(ctx, 0, 0, radius, color + '9c', w);
+          ctx.fillStyle = color;
+          ctx.font = 'bold ' + Math.max(17, 12 * pixel) + 'px Consolas, monospace';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(i ? 'B' : 'A', 0, 0);
+          ctx.rotate((exit ? -1 : 1) * t * .42);
+          for (let j = 0; j < 3; j++) {
+            ctx.rotate(tau / 3);
+            arc(ctx, 30, .32, 1.8, color, w);
+            for (const dy of [-7,7]) line(ctx, exit ? 33 : 41, dy, exit ? 41 : 33, 0, color, w);
+          }
+          ctx.restore();
+          if (used && i === ship.jumps - 1) ping(cx, cy, 26, (sceneTime - jumpTime) / 420, color);
+        }
+        mouth(x, y, false);
+        mouth(X, Y, true);
+      }
+      function debris([x, y, r], t, seedX) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(seedX + t * (seedX % 2 ? -.38 : .32));
+        ctx.beginPath();
+        for (const [u,v] of [[-.94,-.44],[-.24,-1],[.66,-.8],[1,.08],[.38,.94],[-.52,.8],[-1,.32]])
+          ctx.lineTo(u * r, v * r);
+        ctx.closePath();
+        ctx.fillStyle = dark;
+        ctx.fill();
+        ctx.lineWidth = Math.max(1.8, pixel * 1.45);
+        ctx.strokeStyle = coral;
+        ctx.stroke();
+        if (r > 14) line(ctx, -.5 * r, .25 * r, .14 * r, -.5 * r, coral, ctx.lineWidth);
+        ctx.restore();
+      }
+      function hazards(course, frame, tick, t) {
+        const w = Math.max(2, 1.65 * pixel);
+        if (course.laser) {
+          const [x,y,X,Y,center,halfOpen] = course.laser;
+          const length = X - x + Y - y;
+          const remaining = halfOpen - pulse(tick, center);
+          ctx.save();
+          ctx.translate(x, y);
+          if (X === x) ctx.rotate(Math.PI / 2);
+          if (frame.beam) {
+            line(ctx, 0, 0, length, 0, coral + '40', w * 5);
+            line(ctx, 0, 0, length, 0, coral, w * 2.4);
+            line(ctx, 0, 0, length, 0, ice, w * .6);
+            const closed = period / 2 - 2 * halfOpen;
+            const span = ((remaining + closed) % (period / 2)) / (2 * closed);
+            for (const pos of [span, 1 - span])
+              line(ctx, length * pos, -7, length * pos, 7, coral, w);
+          } else {
+            // The ticks converge on the middle as the laser is about to fire.
+            ctx.setLineDash([3 * pixel, 5 * pixel]);
+            line(ctx, 0, 0, length, 0, coral + '85', pixel);
+            ctx.setLineDash([]);
+            const gap = length * remaining / (4 * halfOpen);
+            for (const pos of [length / 2 - gap, length / 2 + gap])
+              line(ctx, pos, -6, pos, 6, remaining < 24 ? coral : ice, w);
+          }
+          for (const pos of [0, length]) {
+            line(ctx, pos, -10, pos, 10, dark, w * 4);
+            line(ctx, pos, -10, pos, 10, coral, w * 2);
+          }
+          ctx.restore();
+        }
+        if (course.mine) {
+          const [x, y, radius] = course.mine;
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(t * .6);
+          ctx.setLineDash([3 * pixel, 6 * pixel]);
+          circle(ctx, 0, 0, radius, coral + '90', pixel);
+          ctx.setLineDash([]);
+          circle(ctx, 0, 0, frame.blast, coral + '29');
+          circle(ctx, 0, 0, frame.blast, coral, w);
+          for (let i = 0; i < 8; i++) {
+            ctx.rotate(tau / 8);
+            line(ctx, 5, 0, 12, 0, coral, w);
+          }
+          circle(ctx, 0, 0, 5, coral);
+          ctx.restore();
+        }
+      }
+      function pickup([x,y], isStar, t) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (portrait) ctx.rotate(Math.PI / 2);
+        const size = Math.max(1, Math.min(1.38, pixel * .72));
+        ctx.scale(size, size);
+        const w = Math.max(2, 1.7 * pixel / size);
+        const color = isStar ? amber : bonus;
+        const radius = 22 + Math.sin(t * 4) * 2;
+        circle(ctx, 0, 0, radius, dark);
+        circle(ctx, 0, 0, radius, color + '88', w * .7);
+        if (isStar) {
+          ctx.rotate(Math.sin(t * 2) * .14);
+          ctx.beginPath();
+          for (let j = 0; j < 10; j++) {
+            const a = j * tau / 10, r = j % 2 ? 7 : 16;
+            ctx.lineTo(Math.sin(a) * r, -Math.cos(a) * r);
+          }
+          ctx.closePath();
+          if (stars.has(level)) {
+            ctx.lineWidth = w;
+            ctx.strokeStyle = color;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = color;
+            ctx.fill();
+          }
+        } else {
+          line(ctx, -12, 0, 12, 0, color, w * 2.4);
+          line(ctx, 0, -12, 0, 12, color, w * 2.4);
+        }
+        ctx.restore();
+      }
+      function primary() {
+        return (levels[level].holes ?? levels[level].planets).reduce((a, b) => a[2] > b[2] ? a : b);
       }
       function drawSky() {
         seed = 4589 + level;
         sky.width = canvas.width;
         sky.height = canvas.height;
-        const w = sky.width,
-          h = sky.height;
+        const w = sky.width, h = sky.height;
         bg.fillStyle = dark;
         bg.fillRect(0, 0, w, h);
-        for (let i = 0; i < (w * h) / 1150; i++) {
-          let x = random() * w,
-            y = random() * h,
-            s = random() ** 6 * 2 + 0.45;
-          bg.globalAlpha = random() * 0.7 + 0.26;
-          circle(bg, x, y, s, cream);
-          if (i % 102 === 0) {
-            line(bg, x - 7, y, x + 7, y, cream);
-            line(bg, x, y - 9, x, y + 9, cream);
-          }
-        }
-        bg.globalAlpha = 1;
         bg.save();
         world(bg);
-        for (let [x, y, r] of levels[level].planets) planet(x, y, r, r < 100);
-        for (const [x, y, r] of levels[level].rocks || []) {
-          bg.beginPath();
-          for (let i = 0; i < 10; i++) {
-            const a = i * tau / 10, d = r * (0.83 + random() * 0.17);
-            bg.lineTo(x + d * Math.cos(a), y + d * Math.sin(a));
-          }
-          bg.closePath();
-          bg.fillStyle = '#713a3b';
-          bg.fill();
-          bg.lineWidth = 2;
-          bg.strokeStyle = '#ff9274';
-          bg.stroke();
-          circle(bg, x - r * .24, y - r * .24, r * .29, '#452730');
-          circle(bg, x + r * .35, y + r * .22, r * .15, '#452730');
-        }
+        chart();
         bg.restore();
-        const img = bg.getImageData(0, 0, w, h),
-          pixels = img.data;
-        for (let i = 0; i < pixels.length; i += 4) {
-          let grain = (random() - 0.5) * (pixels[i] > 0.15 * 255 ? 46 : 10);
-          pixels[i] += grain;
-          pixels[i + 1] += grain;
-          pixels[i + 2] += grain;
-        }
-        bg.putImageData(img, 0, 0);
+        const shade = bg.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, Math.hypot(w, h) / 2);
+        shade.addColorStop(0, dark + '00');
+        shade.addColorStop(.52, dark + '00');
+        shade.addColorStop(1, '#0000058c');
+        bg.fillStyle = shade;
+        bg.fillRect(0, 0, w, h);
       }
-      function station() {
+      function drawTracks(course, frame, tick) {
+        function trailFor(group, index, color) {
+          for (let j = 1; j <= 10; j++) {
+            const [x,y] = at(course, tick + period - j * 5)[group][index];
+            circle(ctx, x, y, (3.4 - j * .24) * pixel, color);
+          }
+          if (lastLaunch !== null && mode === 'aim') {
+            const [x,y] = at(course, lastLaunch)[group][index];
+            circle(ctx, x, y, 4 * pixel, ice + '80', 1.4 * pixel);
+          }
+        }
+        function rail(x, y, rx, ry, color) {
+          ctx.beginPath();
+          if (rx && ry) ctx.ellipse(x, y, rx, ry, 0, 0, tau);
+          else {
+            ctx.moveTo(x - rx, y - ry);
+            ctx.lineTo(x + rx, y + ry);
+          }
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 1.2 * pixel;
+          ctx.stroke();
+        }
         ctx.save();
-        ctx.translate(896, levels[level].dock);
-        if (portrait) ctx.rotate(Math.PI / 2);
-        circle(ctx, 0, 0, 46, '#8efec71c');
-        circle(ctx, 0, 0, 46, green, 2);
-        for (let i = 0; i < 4; i++) {
-          ctx.rotate(Math.PI / 2);
-          line(ctx, 0, 40, 0, 53, green, 2);
+        ctx.setLineDash([4 * pixel, 5 * pixel]);
+        course.planets.forEach(([x,y,,,orbit], i) => {
+          if (!orbit) return;
+          rail(x, y, orbit[0], orbit[1], mint + '88');
+          trailFor('planets', i, mint + 'b5');
+          const [cx, cy, r] = frame.planets[i];
+          const [nx, ny] = at(course, tick + 8).planets[i];
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(Math.atan2(ny - cy, nx - cx));
+          ctx.setLineDash([]);
+          for (const dy of [-6, 6]) line(ctx, r + 7, dy, r + 13, 0, mint, 1.6 * pixel);
+          ctx.restore();
+        });
+        if (course.moon) {
+          const [host, radius] = course.moon;
+          const [x,y] = frame.planets[host];
+          rail(x, y, radius, radius, mint + '88');
+          trailFor('planets', course.planets.length, mint + 'cc');
         }
-        ctx.rotate(0.4);
-        line(ctx, -32, 0, 32, 0, cream, 4);
-        for (let x of [-30, 13]) {
-          ctx.fillStyle = '#45747e';
-          ctx.fillRect(x, -15, 17, 30);
-          ctx.strokeStyle = cream;
-          ctx.lineWidth = 1.5;
-          ctx.strokeRect(x, -15, 17, 30);
-          for (let j = -10; j <= 10; j += 5) line(ctx, x, j, x + 17, j, cream, 0.7);
-          line(ctx, x + 8.5, -15, x + 8.5, 15, cream);
-        }
-        ctx.fillStyle = cream;
-        ctx.fillRect(-6, -17, 12, 34);
-        circle(ctx, 0, 0, 9, cream);
-        circle(ctx, 0, 0, 5, dark);
+        course.rocks?.forEach(([x,y,,orbit], i) => {
+          if (!orbit) return;
+          rail(x, y, orbit[0], orbit[1], coral + 'aa');
+          trailFor('rocks', i, coral + 'bc');
+        });
+        if (course.track && lastLaunch !== null && mode === 'aim')
+          circle(ctx, 896, at(course,lastLaunch).dock, 4 * pixel, ice + '80', 1.4 * pixel);
         ctx.restore();
       }
-      function probe(x, y, a, flying) {
+      function station(course, frame, t) {
+        const y = frame.dock;
+        const factor = course.dockRadius / 46;
+        const stroke = Math.max(2, 1.65 * pixel / factor);
+        ctx.save();
+        ctx.translate(896, y);
+        if (course.track) {
+          const end = course.track;
+          const sign = Math.sign(at(course, ship.phase + ship.step + 1).dock - y);
+          ctx.setLineDash([6, 8]);
+          line(ctx, 0, course.dock - y, 0, end - y, amber + '90', pixel);
+          ctx.setLineDash([]);
+          for (const stop of [end, course.dock]) line(ctx, -10, stop - y, 10, stop - y, amber, stroke);
+          for (const x of [-7, 7]) line(ctx, x, sign * 60, 0, sign * 67, amber, stroke);
+        }
+        ctx.scale(factor, factor);
+        circle(ctx, 0, 0, 46, dark);
+        for (let i = 0; i < 4; i++) {
+          ctx.rotate(Math.PI / 2);
+          line(ctx, 45, 45, 45, 22, amber, stroke * 1.3);
+          line(ctx, 45, 45, 22, 45, amber, stroke * 1.3);
+          if (mode === 'dock') arc(ctx, 52, .35, 1.22, amber, stroke * 1.6);
+        }
+        ctx.rotate(.3 + t * .22);
+        line(ctx, -22, 0, 22, 0, mint, stroke);
+        ctx.strokeStyle = mint;
+        ctx.lineWidth = stroke;
+        for (const x of [-29, 15]) {
+          ctx.strokeRect(x, -14, 14, 28);
+          line(ctx, x, 0, x + 14, 0, mint, stroke);
+        }
+        circle(ctx, 0, 0, 8, amber);
+        ctx.restore();
+      }
+      function probe(x, y, a, t) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(a);
-        ctx.scale(1.3, 1.3);
-        if (flying) line(ctx, -9, 0, -28, 0, '#ffad52', 4);
-        ctx.fillStyle = '#ff8842';
-        ctx.fillRect(-12, -9, 6, 18);
+        const size = Math.max(1, Math.min(1.7, pixel * .7));
+        ctx.scale(size, size);
+        const stroke = Math.max(2, 1.6 * pixel / size);
+        if (mode === 'flight') {
+          const flame = 21 + 4 * Math.sin(t * 36);
+          line(ctx, -9, -4, -flame, 0, amber, stroke);
+          line(ctx, -9, 4, -flame, 0, amber, stroke);
+        }
         ctx.beginPath();
-        ctx.moveTo(-9, -7);
-        ctx.lineTo(5, -7);
-        ctx.lineTo(15, 0);
-        ctx.lineTo(5, 7);
-        ctx.lineTo(-9, 7);
+        ctx.moveTo(19, 0);
+        ctx.lineTo(-14, -11);
+        ctx.lineTo(-9, 0);
+        ctx.lineTo(-14, 11);
         ctx.closePath();
-        ctx.fillStyle = cream;
+        ctx.lineJoin = 'round';
+        ctx.fillStyle = dark;
         ctx.fill();
-        circle(ctx, 2, 0, 4, dark);
+        ctx.lineWidth = stroke;
+        ctx.strokeStyle = mint;
+        ctx.stroke();
         ctx.restore();
       }
-      function draw(t = performance.now()) {
+      function bearing(x, y) {
+        ctx.save();
+        ctx.translate(x, y);
+        arc(ctx, 58, -Math.PI / 3, Math.PI / 3, mint + 'aa', pixel);
+        for (let deg = -60; deg <= 60; deg += 5) {
+          ctx.save();
+          ctx.rotate(deg * Math.PI / 180);
+          line(ctx, 58, 0, deg % 15 ? 62 : 68, 0, mint + 'bb', pixel);
+          ctx.restore();
+        }
+        line(ctx, -51, 0, -33, 0, mint, pixel);
+        ctx.rotate(+angle.value * Math.PI / 180);
+        line(ctx, 30, 0, 71, 0, mint, Math.max(1.6, pixel));
+        ctx.restore();
+      }
+
+      function relay([x, y], i, t) {
+        const radius = levels[level].relayRadius;
+        const reached = i < ship.passed;
+        const color = reached ? mint : i === ship.passed ? amber : ice + 'bc';
+        const stroke = Math.max(pixel * 1.6, 2.2);
+        ctx.save();
+        ctx.translate(x, y);
+        if (portrait) ctx.rotate(Math.PI / 2);
+        if (reached) {
+          circle(ctx, 0, 0, radius, color, stroke);
+        } else {
+          ctx.save();
+          ctx.rotate(t * (i === ship.passed ? .48 : .12));
+          ctx.setLineDash([radius / 3, radius * (tau / 12 - 1 / 3)]);
+          circle(ctx, 0, 0, radius, color, stroke);
+          ctx.restore();
+        }
+        const label = Math.max(16, 12 * pixel);
+        const top = -radius - 1 - label / 2;
+        circle(ctx, 0, top, label * .7, dark);
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.font = 'bold ' + label + 'px Consolas, monospace';
+        ctx.fillText(reached ? '✓' : i + 1, 0, top + label * .34);
+        ctx.restore();
+      }
+      function ping(x, y, radius, age, color) {
+        if (age < 0 || age > 1 || reduceMotion.matches) return;
+        ctx.save();
+        ctx.globalAlpha = (1 - age) ** 2;
+        circle(ctx, x, y, radius + age * 64, color, 2 * pixel);
+        ctx.restore();
+      }
+      function sweep(progress, intensity) {
+        const [cx, cy] = primary();
+        const extent = Math.hypot(canvas.width, canvas.height) / scale;
+        ctx.save();
+        ctx.globalAlpha = intensity;
+        ctx.translate(cx, cy);
+        ctx.rotate(progress * tau - Math.PI);
+        const beam = ctx.createConicGradient(0, 0, 0);
+        beam.addColorStop(.87, mint + '00');
+        beam.addColorStop(1, mint + '34');
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, extent, -.8, 0);
+        ctx.fillStyle = beam;
+        ctx.fill();
+        line(ctx, 0, 0, extent, 0, mint + '92', 1.1 * pixel);
+        ctx.restore();
+      }
+      function scan(progress) {
+        const [cx, cy] = primary();
+        const course = levels[level];
+        sweep(progress, .8);
+        if (course.dynamic && lastLaunch !== null) {
+          ctx.save();
+          ctx.translate(cx,cy);
+          ctx.rotate(lastLaunch / period * tau - Math.PI);
+          line(ctx, 260, 0, 291, 0, ice, 2 * pixel);
+          ctx.restore();
+        }
+        const contacts = [[896, at(course, ship.phase).dock, course.dockRadius], ...(course.gates || [])];
+        for (const [x, y, radius = course.relayRadius] of contacts) {
+          const contact = Math.atan2(y - cy, x - cx) / tau + .5;
+          ping(x, y, radius, ((progress - contact + 1) % 1) * 5, amber);
+        }
+      }
+      function trace(points, color, width) {
+        if (!points.length) return;
+        ctx.beginPath();
+        for (const [x, y, jump] of points) {
+          if (jump) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+      }
+      function route() {
+        if (mode === 'aim') trace(lastTrail, ice + '70', pixel * 1.4);
+        else trace(trail, mode === 'dock' ? amber : ice, Math.max(1.9, pixel * 1.5));
+        if (mode !== 'aim' && mode !== 'flight') return;
+        const radius = Math.max(2.5, 1.7 * pixel);
+        const limit = forecast[level];
+        let last = mode === 'aim' ? 65 : 28;
+        ctx.save();
+        for (const [x, y, distance] of preview.points) {
+          if (distance - last < Math.max(13, 7 * pixel)) continue;
+          last = distance;
+          ctx.globalAlpha = Math.min(1, (limit - distance) / (limit * .22) + .08);
+          ctx.fillStyle = amber;
+          ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
+        ctx.restore();
+        if (preview.result === 'Impact' || preview.result === 'Lost to gravity' || preview.result.startsWith('Hit ')) {
+          const [x, y] = preview.points.at(-1), d = Math.max(7, 5 * pixel);
+          circle(ctx, x, y, d * 1.5, dark);
+          line(ctx, x - d, y - d, x + d, y + d, coral, 2.5 * pixel);
+          line(ctx, x + d, y - d, x - d, y + d, coral, 2.5 * pixel);
+        }
+      }
+      function draw() {
+        const course = levels[level];
+        const moving = !reduceMotion.matches;
+        const t = moving ? sceneTime / 1000 : 0;
+        const fraction = mode === 'flight' ? elapsed / stepTime - ship.step : 0;
+        const [nx, ny] = preview.points[0] ?? [ship.x, ship.y];
+        const x = ship.x + (nx - ship.x) * fraction;
+        const y = ship.y + (ny - ship.y) * fraction;
         ctx.drawImage(sky, 0, 0);
         ctx.save();
         world(ctx);
-        const { path, result } = preview;
-        const index =
-          mode === 'flight'
-            ? Math.max(0, Math.min(path.length - 1, Math.floor((t - start) / 11)))
-            : mode === 'aim'
-              ? 0
-              : path.length - 1;
-        const [x, y] = path[index],
-          next = path[index + 1] || path[index - 1];
-        station();
-        (levels[level].gates || []).forEach(([gx, gy], i) => {
-          const reached = preview.crossings[i] <= (mode === 'aim' ? Infinity : index);
-          const color = reached ? green : '#ffcc66';
-          ctx.save();
-          ctx.translate(gx, gy);
-          if (portrait) ctx.rotate(Math.PI / 2);
-          ctx.setLineDash([10, 6]);
-          circle(ctx, 0, 0, 30, color, 3);
-          ctx.setLineDash([]);
-          const label = Math.max(18, 12 * Math.min(2, devicePixelRatio) / scale);
-          const top = -30 - label / 2;
-          circle(ctx, 0, top, label * .68, dark);
-          ctx.fillStyle = color;
-          ctx.textAlign = 'center';
-          ctx.font = 'bold ' + label + 'px system-ui';
-          ctx.fillText(i + 1, 0, top + label * .34);
-          ctx.restore();
-        });
-        if (mode === 'aim') {
-          circle(ctx, x, y, 32, '#fff0ccaa', 1);
-          for (let i = 8; i < path.length; i += 3) {
-            circle(ctx, ...path[i], portrait ? 4.5 : 3.8, dark);
-            circle(ctx, ...path[i], portrait ? 3 : 2.4, result === 'Docked' ? green : cream);
-          }
-          if (result === 'Impact' || result === 'Hit debris') {
-            const [ex, ey] = path.at(-1);
-            line(ctx, ex - 7, ey - 7, ex + 7, ey + 7, cream, 3);
-            line(ctx, ex + 7, ey - 7, ex - 7, ey + 7, cream, 3);
-          }
-        } else {
-          ctx.beginPath();
-          for (let i = 0; i <= index; i++) ctx.lineTo(...path[i]);
-          ctx.strokeStyle = green;
-          ctx.lineWidth = 2;
-          ctx.stroke();
+        if (moving && mode === 'aim') scan(course.dynamic ? ship.phase / period : (t / 5) % 1);
+        if (moving && mode === 'flight') {
+          const [cx, cy] = primary();
+          sweep(Math.atan2(y - cy, x - cx) / tau + .5, .6);
         }
-        if (next)
-          probe(
-            x,
-            y,
-            Math.atan2(next[1] - y, next[0] - x) + (index === path.length - 1 ? Math.PI : 0),
-            mode === 'flight',
-          );
+        const tick = ship.phase + ship.step;
+        const frame = fraction ? positions(course, tick + fraction) : at(course, tick);
+        if (course.dynamic) drawTracks(course, frame, tick);
+        const main = course.planets.indexOf(primary());
+        const rings = !course.moon && !(portrait && course.laser);
+        frame.planets.forEach((body, i) => {
+          if (course.holes?.includes(body)) blackHole(body, t);
+          else planet(body, t, i === main && rings);
+        });
+        frame.rocks.forEach((rock, i) => debris(rock, t, course.rocks[i][0]));
+        hazards(course, frame, tick, t);
+        station(course, frame, t);
+        if (mode === 'aim') bearing(x, y);
+        route();
+        course.tunnels?.forEach((tunnel, i) => wormhole(tunnel, i, t));
+        if (course.star) {
+          if (!ship.star) pickup(course.star, true, t);
+          else if (!stars.has(level)) ping(...course.star, 18, (sceneTime - starTime) / 550, amber);
+        }
+        if (course.cell) {
+          if (!cellUsed) pickup(course.cell, false, t);
+          else ping(...course.cell, 18, (sceneTime - cellTime) / 550, bonus);
+        }
+        (course.gates ?? []).forEach((gate, i) => {
+          relay(gate, i, t);
+          if (i === ship.passed - 1) ping(...gate, course.relayRadius, (sceneTime - relayTime) / 550, mint);
+        });
+        if (mode === 'dock') ping(896, frame.dock, course.dockRadius, (sceneTime - dockTime) / 650, amber);
+        probe(x, y, Math.atan2(ship.vy, ship.vx), t);
         ctx.restore();
       }
       function updateFuel() {
-        for (let [i, bar] of Array.from(el('fuel').children).entries())
+        for (let [i, bar] of el('fuel').querySelectorAll('i').entries())
           bar.className = i < fuel ? '' : 'spent';
         el('fuel').setAttribute('aria-label', fuel + ' launches left');
       }
       const picker = el('count'), throttle = el('speed');
+      const minus = el('minus'), plus = el('plus'), sound = el('sound');
+      let audio;
+      function tone(from, to, duration, delay = 0) {
+        if (!audio || document.hidden) return;
+        const at = audio.currentTime + delay;
+        const oscillator = audio.createOscillator(), envelope = audio.createGain();
+        oscillator.frequency.setValueAtTime(from, at);
+        oscillator.frequency.exponentialRampToValueAtTime(to, at + duration);
+        envelope.gain.setValueAtTime(0, at);
+        envelope.gain.linearRampToValueAtTime(.068, at + .012);
+        envelope.gain.exponentialRampToValueAtTime(.0001, at + duration);
+        oscillator.connect(envelope).connect(audio.destination);
+        oscillator.start(at);
+        oscillator.stop(at + duration);
+      }
+      sound.hidden = !window.AudioContext;
+      sound.onclick = () => {
+        if (audio) {
+          audio.close();
+          audio = null;
+        } else {
+          audio = new AudioContext();
+          audio.resume();
+          tone(880, 880, .28);
+        }
+        sound.setAttribute('aria-pressed', !!audio);
+      };
       const saveKey = 'loworbit.completed.v1';
-      let completed = 0;
+      const starKey = 'loworbit.stars.v1';
+      const bonusKey = 'loworbit.bonuses.v1';
+      const starMenu = el('stars'), extra = el('extra');
+      let completed = 0, nextFlight = 0;
+      function savedIds(key, count) {
+        try {
+          const ids = JSON.parse(localStorage.getItem(key));
+          if (Array.isArray(ids)) return new Set(ids.filter(i => Number.isInteger(i) && i >= 0 && i < count));
+        } catch {}
+        return new Set();
+      }
       try {
         const saved = Number(localStorage.getItem(saveKey));
-        if (Number.isInteger(saved) && saved > 0 && saved <= levels.length) completed = saved;
+        if (Number.isInteger(saved) && saved > 0 && saved <= campaignLength) completed = saved;
       } catch {}
-      level = Math.min(completed, levels.length - 1);
+      const stars = savedIds(starKey, completed);
+      const cleared = savedIds(bonusKey, bonuses.length);
+      level = Math.min(completed, campaignLength - 1);
       function refreshFlights() {
+        const bonusIndex = level - campaignLength;
+        el('current').textContent = bonusIndex >= 0 ? 'B' + (bonusIndex + 1) : String(level + 1).padStart(2, '0');
+        el('total').textContent = ' / ' + (bonusIndex >= 0 ? bonuses.length : campaignLength);
         picker.replaceChildren();
-        levels.forEach(({ name }, i) => {
-          const option = new Option((i + 1) + '. ' + name + (i < completed ? ' ✓' : ''), i);
-          option.disabled = i > completed;
-          picker.add(option);
+        const tally = new Option('★' + stars.size, '');
+        tally.hidden = true;
+        starMenu.replaceChildren(tally);
+        starMenu.setAttribute('aria-label', stars.size + ' stars. Choose a bonus flight');
+        const group = document.createElement('optgroup');
+        group.label = 'Bonus flights';
+        const bonusGroup = group.cloneNode();
+        starMenu.append(bonusGroup);
+        levels.forEach(({ name, cost }, i) => {
+          if (cost) {
+            const locked = stars.size < cost;
+            const done = cleared.has(i - campaignLength);
+            const option = new Option(name + (locked ? ' · ' + cost + ' ★' : done ? ' ✓' : ' ▾'), i);
+            option.disabled = locked;
+            group.append(option);
+            bonusGroup.append(option.cloneNode(true));
+          } else {
+            const option = new Option(name + (stars.has(i) ? ' ★' : i < completed ? ' ✓' : ' ▾'), i);
+            option.disabled = i > completed;
+            picker.add(option);
+          }
         });
+        picker.append(group);
         picker.value = level;
+        starMenu.value = '';
+        picker.style.width = 'calc(' + picker.selectedOptions[0].text.length + 'ch + 4px)';
+      }
+      function forecastPath() {
+        preview = predict(ship, levels[level], forecast[level]);
       }
       function aim() {
         mode = 'aim';
+        footer.classList.remove('flying', 'docked');
+        extra.hidden = true;
         action.disabled = angle.disabled = throttle.disabled = false;
+        plus.disabled = angle.value === angle.max;
+        minus.disabled = angle.value === angle.min;
         throttle.textContent = ['Slow', 'Cruise', 'Fast'][speeds.indexOf(speed)];
         throttle.setAttribute('aria-label', 'Change speed, currently ' + throttle.textContent);
-        preview = flight(+angle.value);
         el('degrees').value = angle.value + '°';
         action.textContent = 'Launch';
         const course = levels[level];
-        if (preview.result === 'Docked') message.textContent = 'On target.';
-        else if (course.variable) message.textContent = 'Tap the speed to change your path.';
-        else if (course.rocks) message.textContent = 'Fly through the numbered rings. Avoid debris.';
-        else if (course.gates) message.textContent = 'Pass through the gold ring before docking.';
-        else message.textContent = 'Drag to aim for the green ring.';
+        ship = launch(+angle.value, speed, Math.floor(sceneTime / stepTime) % period);
+        forecastPath();
+        message.dataset.state = '';
+        if (course.cost) message.textContent = course.hint;
+        else if (!level) message.textContent = 'Drag to aim for the station.';
+        else if (level < 3) message.textContent = 'Cross ring 1. Stars unlock bonuses.';
+        else if (level === 3) message.textContent = 'Fly through + for an extra launch.';
+        else if (level === 5) message.textContent = 'Cross while the laser is dashed.';
+        else if (level === 8) message.textContent = 'Pass the mine as it shrinks.';
+        else if (course.track) message.textContent = 'Lead the moving station.';
+        else if (level === 6) message.textContent = 'Tap the speed to change your arc.';
+        else if (course.moon) message.textContent = 'Watch the moon’s orbit.';
+        else if (course.laser) message.textContent = 'Cross the laser when it’s dashed.';
+        else message.textContent = 'Wait for a gap in the debris.';
         draw();
       }
       function reset() {
-        cancelAnimationFrame(animation);
+        setPaused(false);
         fuel = 3;
+        cellUsed = false;
+        lastTrail = [];
+        lastLaunch = null;
+        sceneTime = 0;
         updateFuel();
         refreshFlights();
         const course = levels[level];
@@ -546,59 +1151,165 @@
         drawSky();
         aim();
       }
-      let animation;
-      function animate(t) {
-        if (mode !== 'flight') return;
-        draw(Math.max(start, t));
-        if (t - start < (preview.path.length - 1) * 11) {
-          animation = requestAnimationFrame(animate);
-          return;
-        }
+      function setPaused(value) {
+        paused = value;
+        lastTime = performance.now();
+        pause.setAttribute('aria-pressed', value);
+        pause.title = value ? 'Resume (P)' : 'Pause (P)';
+        pause.setAttribute('aria-label', value ? 'Resume' : 'Pause');
+        pause.querySelector('path').setAttribute('d', value ? 'M7 5l11 7-11 7Z' : 'M8 5v14m8-14v14');
+        if (mode === 'flight') message.textContent = value ? 'Paused'
+          : ship.star && !stars.has(level) ? '★ Dock to keep it.' : ship.refunded ? '+1 launch' : '';
+      }
+      function land() {
+        footer.classList.remove('flying');
         action.disabled = false;
-        if (preview.result === 'Docked') {
+        if (ship.result === 'Docked') {
           mode = 'dock';
-          completed = Math.max(completed, level + 1);
-          try { localStorage.setItem(saveKey, completed); } catch {}
+          dockTime = sceneTime;
+          tone(523, 523, .35);
+          tone(784, 784, .46, .1);
+          tone(1047, 1047, .6, .2);
+          footer.classList.add('docked');
+          const inBonus = level >= campaignLength;
+          const before = stars.size;
+          if (inBonus) cleared.add(level - campaignLength);
+          else {
+            completed = Math.max(completed, level + 1);
+            if (ship.star) stars.add(level);
+          }
+          try {
+            localStorage.setItem(saveKey, completed);
+            localStorage.setItem(starKey, JSON.stringify([...stars]));
+            localStorage.setItem(bonusKey, JSON.stringify([...cleared]));
+          } catch {}
           refreshFlights();
-          const last = level === levels.length - 1;
-          message.textContent = last ? 'All ' + levels.length + ' stations reached.' : 'Docked. Fuel tanks refilled.';
-          action.textContent = last ? 'Play again' : 'Next flight';
-        } else if (!fuel) {
-          mode = 'empty';
-          message.textContent = preview.result + '. Out of fuel.';
-          action.textContent = 'Retry';
+          const unlocked = bonuses.find(b => b.cost > before && b.cost <= stars.size);
+          const pending = bonuses.find((b,i) => b.cost <= stars.size && !cleared.has(i));
+          const target = unlocked ?? pending;
+          const next = bonuses.find(b => b.cost > stars.size);
+          const finished = cleared.size === bonuses.length && stars.size === campaignLength;
+          message.dataset.state = 'lock';
+          if (finished) message.textContent = 'All 20 flights complete. ★ 15/15';
+          else if (unlocked) message.textContent = unlocked.name + ' unlocked! ★ ' + stars.size;
+          else if (inBonus) message.textContent = 'Docked. Bonuses ' + cleared.size + '/' + bonuses.length;
+          else if (level === campaignLength - 1) message.textContent = 'All 15 stations reached. ★ ' + stars.size + '/15';
+          else if (next) message.textContent = 'Docked. ★ ' + stars.size + '/' + next.cost + ' for ' + next.name;
+          else message.textContent = 'Docked. ★ 15/15';
+
+          const missing = levels.findIndex((c,i) => c.star && !stars.has(i));
+          nextFlight = inBonus ? (completed < campaignLength ? completed : Math.max(0, missing))
+            : (level + 1) % campaignLength;
+          action.textContent = inBonus ? 'Main flights' : level === campaignLength - 1 ? 'Play again' : 'Next flight';
+          extra.hidden = !target;
+          if (target) {
+            extra.textContent = 'Play ' + target.name;
+            extra.onclick = () => {
+              level = levels.indexOf(target);
+              reset();
+            };
+          }
         } else {
-          aim();
-          message.textContent = preview.result + '. Adjust your angle.';
+          const reason = ship.result;
+          const refund = ship.refunded;
+          lastTrail = trail;
+          if (!fuel) {
+            mode = 'empty';
+            action.textContent = 'Retry';
+          } else aim();
+          tone(210, 65, .48);
+          message.dataset.state = 'miss';
+          message.textContent = reason + (refund ? '. Launch refunded.' : fuel ? '.' : '. Out of launches.');
         }
+      }
+      function fly(dt) {
+        elapsed += dt;
+        const before = ship.step;
+        while (ship.step < Math.floor(elapsed / stepTime)) {
+          const passed = ship.passed, hadStar = ship.star, jumps = ship.jumps;
+          advance(ship, levels[level]);
+          const jumped = jumps !== ship.jumps;
+          trail.push([ship.x, ship.y, jumped]);
+          if (jumped) {
+            jumpTime = sceneTime;
+            tone(1200, 120, .16);
+            tone(190, 1150, .24, .12);
+          }
+          if (ship.star && !hadStar && !stars.has(level)) {
+            starTime = sceneTime;
+            tone(880, 1320, .28);
+            tone(1320, 1760, .28, .09);
+            message.textContent = '★ Dock to keep it.';
+          }
+          if (ship.cell && !cellUsed) {
+            cellUsed = true;
+            ship.refunded = true;
+            cellTime = sceneTime;
+            fuel++;
+            updateFuel();
+            tone(430, 860, .35);
+            message.textContent = '+1 launch';
+          }
+          if (ship.passed !== passed) {
+            relayTime = sceneTime;
+            tone(550 + ship.passed * 110, 770 + ship.passed * 110, .26);
+          }
+          if (ship.result) {
+            land();
+            return;
+          }
+        }
+        if (ship.step !== before) forecastPath();
+      }
+      function animate(now) {
+        requestAnimationFrame(animate);
+        if (paused || document.hidden) return;
+        const dt = Math.max(0, Math.min(100, now - lastTime));
+        const live = mode === 'aim' && levels[level].dynamic;
+        if (mode !== 'flight' && !live && (reduceMotion.matches || dt < 1000 / 30)) return;
+        lastTime = now;
+        sceneTime += dt;
+        if (live) {
+          ship.phase = Math.floor(sceneTime / stepTime) % period;
+          forecastPath();
+        }
+        if (mode === 'flight') fly(dt);
         draw();
       }
       action.onclick = () => {
         if (mode === 'dock') {
-          level = (level + 1) % levels.length;
+          level = nextFlight;
           reset();
           return;
         }
         if (mode === 'empty') {
-          reset();
+          fuel = 3;
+          cellUsed = false;
+          updateFuel();
+          aim();
           return;
         }
         if (mode !== 'aim') return;
+        setPaused(false);
         fuel--;
         updateFuel();
+        elapsed = 0;
+        lastLaunch = ship.phase;
+        trail = [[ship.x, ship.y]];
         mode = 'flight';
-        action.disabled = angle.disabled = throttle.disabled = true;
-        action.textContent = 'Flying';
+        footer.classList.add('flying');
+        action.disabled = angle.disabled = throttle.disabled = plus.disabled = minus.disabled = true;
+        message.dataset.state = '';
         message.textContent = '';
-        start = performance.now();
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches)
-          animate(start + preview.path.length * 11);
-        else animation = requestAnimationFrame(animate);
+        tone(135, 480, .42);
+        draw();
       };
-      picker.onchange = () => {
-        level = Number(picker.value);
+      picker.onchange = starMenu.onchange = (event) => {
+        const menu = event.target;
+        if (menu.value === '' || menu.selectedOptions[0].disabled) return;
+        level = Number(menu.value);
         reset();
-        picker.blur();
+        menu.blur();
       };
       throttle.onclick = () => {
         speed = speeds[(speeds.indexOf(speed) + 1) % speeds.length];
@@ -606,30 +1317,58 @@
         throttle.blur();
       };
       el('reset').onclick = reset;
+      function nudge(delta) {
+        angle.value = Number(angle.value) + delta;
+        aim();
+      }
+      minus.onclick = () => nudge(-1);
+      plus.onclick = () => nudge(1);
+      const screenButton = el('screen');
+      screenButton.hidden = !document.fullscreenEnabled;
+      screenButton.onclick = () => {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+      };
+      document.querySelector('nav').addEventListener('click', e => {
+        if (e.detail) e.target.closest('button')?.blur();
+      });
+      document.onfullscreenchange = () => {
+        screenButton.setAttribute('aria-pressed', !!document.fullscreenElement);
+        screenButton.querySelector('path').setAttribute('d', document.fullscreenElement
+          ? 'M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6'
+          : 'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6');
+      };
       angle.oninput = aim;
+      pause.onclick = () => setPaused(!paused);
+      window.addEventListener('blur', () => {
+        if (mode === 'flight') setPaused(true);
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && mode === 'flight') setPaused(true);
+        lastTime = performance.now();
+      });
       window.addEventListener('keydown', (e) => {
         if (e.ctrlKey || e.altKey || e.metaKey || (e.repeat && e.key === ' ')) return;
-        if (e.target === picker) return;
+        if (e.target === picker || e.target === starMenu) return;
+        if (e.code === 'KeyP' && !e.repeat) setPaused(!paused);
+        if (e.key.toLowerCase() === 'm' && !sound.hidden && !e.repeat) sound.click();
         if (e.key.toLowerCase() === 's' && !throttle.hidden) throttle.click();
-        if (e.key.toLowerCase() === 'f' && document.fullscreenEnabled && !e.repeat) {
-          if (document.fullscreenElement) document.exitFullscreen();
-          else document.documentElement.requestFullscreen();
-        }
+        if (e.key.toLowerCase() === 'f' && document.fullscreenEnabled && !e.repeat) screenButton.click();
         if (e.key.toLowerCase() === 'r') {
           reset();
           return;
         }
         if (e.key === ' ' && e.target.tagName !== 'BUTTON') {
           e.preventDefault();
-          action.click();
+          if (mode === 'flight') setPaused(!paused);
+          else action.click();
         }
         if (mode === 'aim' && e.key.startsWith('Arrow')) {
           e.preventDefault();
-          angle.value = Number(angle.value) + (['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 1);
-          aim();
+          nudge(['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 1);
         }
       });
-      function steer(e) {
+      function point(e) {
         if (mode !== 'aim') return;
         const b = canvas.getBoundingClientRect();
         const dx = (((e.clientX - b.left) / b.width - 0.5) * canvas.width) / scale;
@@ -642,20 +1381,21 @@
       }
       canvas.onpointerdown = (e) => {
         canvas.setPointerCapture(e.pointerId);
-        steer(e);
+        point(e);
       };
       canvas.onpointermove = (e) => {
-        if (canvas.hasPointerCapture(e.pointerId)) steer(e);
+        if (canvas.hasPointerCapture(e.pointerId)) point(e);
       };
       function resize() {
         let ratio = Math.min(2, window.devicePixelRatio);
         canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
         canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
         portrait = canvas.height > canvas.width * 1.12;
-        scale = Math.min(
+        scale = Math.max(.12, Math.min(
           canvas.width / (portrait ? 600 : 1000),
-          Math.max(1, canvas.height - 100 * ratio) / (portrait ? 1000 : 600),
-        );
+          Math.max(1, Math.min(canvas.height, canvas.width * 16 / 9) - (innerHeight <= 400 ? 140 : 154) * ratio) / (portrait ? 1000 : 600),
+        ));
+        pixel = ratio / scale;
         if (preview) {
           drawSky();
           draw();
@@ -663,6 +1403,7 @@
       }
       resize();
       reset();
+      requestAnimationFrame(animate);
       new ResizeObserver(resize).observe(canvas);
     </script>
   </body>
