@@ -70,7 +70,7 @@ export default () => {
                                     date="2025-12"
                                     labels={['JavaScript', 'Canvas']}
                                     url="/low-orbit/"
-                                    desc="Use a planet’s gravity to swing a probe into a docking ring."
+                                    desc="Slingshot a probe past planets and through numbered rings across 12 flights."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/whatif-preview.mp4"
@@ -88,7 +88,7 @@ export default () => {
                                     date="2025-06"
                                     labels={['JavaScript', 'Canvas']}
                                     url="/paper-peaks/"
-                                    desc="Thread twenty gates on a downhill ski run. One tree ends it."
+                                    desc="Ski through the gates to unlock three slopes, from Sun Bowl to Knife Edge."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/soft-signal-preview.mp4"
