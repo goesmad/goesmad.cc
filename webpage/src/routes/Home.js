@@ -58,7 +58,7 @@ export default () => {
                             <div className="cards margin-top" ref={cardsRef}>
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl-v5-loop.mp4"
-                                    title="ElishkarlV5"
+                                    title="Elishkarl"
                                     date="2026-12-28"
                                     labels={['Codex', 'Unity', 'Blender']}
                                     desc="Follow Eleni's trail through a stormy cemetery and solve the bell puzzle in Karl's two forms."
@@ -68,7 +68,7 @@ export default () => {
                                     title="LowOrbit"
                                     repositoryUrl="https://github.com/goesmad/low-orbit"
                                     date="2025-12"
-                                    labels={['JavaScript', 'Canvas']}
+                                    labels={['JavaScript']}
                                     url="/low-orbit/"
                                     desc="Slingshot a probe past planets and through numbered rings across 12 flights."
                                 />
@@ -86,7 +86,7 @@ export default () => {
                                     title="PaperPeaks"
                                     repositoryUrl="https://github.com/goesmad/paper-peaks"
                                     date="2025-06"
-                                    labels={['JavaScript', 'Canvas']}
+                                    labels={['JavaScript']}
                                     url="/paper-peaks/"
                                     desc="Ski through the gates to unlock three slopes, from Sun Bowl to Knife Edge."
                                 />
@@ -95,13 +95,13 @@ export default () => {
                                     title="SoftSignal"
                                     repositoryUrl="https://github.com/goesmad/soft-signal"
                                     date="2025-03"
-                                    labels={['JavaScript', 'Web Audio']}
+                                    labels={['JavaScript', 'WebAudioAPI']}
                                     url="/soft-signal/"
                                     desc="Listen to a short synth riff and play it back. Each round adds a note."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl.mp4"
-                                    title="ElishkarlV4"
+                                    title="Elishkarl"
                                     date="2024-06-09"
                                     labels={['Godot']}
                                     desc="Help Karl find his missing sister Eleni. As strange things happen around him, he tries to piece together who he is."
