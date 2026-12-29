@@ -24,14 +24,12 @@
     }
 
     .cookie-notice-inner {
-        width: calc(100% - 2 * var(--page-gutter));
-        max-width: 38rem;
-        max-height: calc(100% - 2 * var(--page-gutter));
-        padding: clamp(1rem, 3vw, 2rem);
+        width: calc(100% - 3rem);
+        max-width: 800px;
+        padding: 3rem;
         position: relative;
         z-index: 1;
-        overflow: auto;
-        background: $color--black;
+        background: $color--black-opacity;
         border: 1px solid $color--black-accent;
         border-radius: $radius--base;
 
@@ -40,7 +38,7 @@
         }
 
         .cn--heading {
-            margin-bottom: $space-2;
+            margin-bottom: .75rem;
             color: $color--white;
         }
 
@@ -54,36 +52,26 @@
         }
 
         .cn--options {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: $space-3;
-            margin: $space-4 0 $space-6;
-
-            @media (max-width: 519px) {
-                grid-template-columns: minmax(0, 1fr);
-                gap: $space-2;
-                margin-bottom: $space-4;
-            }
+            display: flex;
+            margin: 1rem 0 3rem;
 
             .cn--cookie-option {
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: $space-1;
-                font-size: var(--type-detail);
+                flex: 1;
 
-                @media (max-width: 519px) {
-                    flex-direction: row;
-                    align-items: center;
-                    justify-content: space-between;
+                > * {
+                    flex: 1;
+                }
+
+                .cn--switch--label {
+                    display: block;
+                    margin-bottom: .5rem;
                 }
 
                 .cn--switch {
                     position: relative;
                     display: inline-block;
-                    flex: 0 0 auto;
-                    width: 44px;
-                    height: 26px;
+                    width: 60px;
+                    height: 34px;
 
                     input {
                         opacity: 0;
@@ -105,8 +93,8 @@
                         &.cn--round:before {
                             content: '';
                             position: absolute;
-                            height: 18px;
-                            width: 18px;
+                            height: 26px;
+                            width: 26px;
                             left: 4px;
                             bottom: 4px;
                             background-color: $color--white;
@@ -120,12 +108,7 @@
                     }
 
                     input:checked + .cn--slider.cn--round:before {
-                        transform: translateX(18px);
-                    }
-
-                    input:focus-visible + .cn--slider {
-                        outline: 2px solid $color--primary;
-                        outline-offset: 2px;
+                        transform: translateX(26px);
                     }
                 }
             }

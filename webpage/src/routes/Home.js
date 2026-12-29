@@ -52,7 +52,7 @@ export default () => {
                 <div className="container">
                     <div className="row row--cards">
                         <div className="col">
-                            <div className="cards" ref={cardsRef}>
+                            <div className="cards margin-top" ref={cardsRef}>
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl-v5-loop.mp4"
                                     title="Elishkarl v5"
@@ -110,7 +110,17 @@ export default () => {
                     <div className="row row--heading">
                         <div className="col gray">
                             {/* /ɡeɪmz ɡoʊz mæd/ */}
-                            <div className="quote"><h1>Games Goes Mad</h1> /geimz gouz mæd/, <em>noun</em>. A&nbsp;phenomenon in the gaming industry marked by a&nbsp;rapid increase in excitement, pioneering innovations, and&nbsp;heightened gamer engagement. As the digital realms expand, whispers of a&nbsp;hidden, virtual world begin to surface — a&nbsp;shadowy dimension where the games seem almost too alive, blurring the lines between simulation and&nbsp;reality.</div>
+                            <div className="margin-top quote"><h1 className="fs1 inline">Games Goes Mad</h1> /geimz gouz mæd/, <em>noun</em>. A&nbsp;phenomenon in the gaming industry marked by a&nbsp;rapid increase in excitement, pioneering innovations, and&nbsp;heightened gamer engagement. As the digital realms expand, whispers of a&nbsp;hidden, virtual world begin to surface — a&nbsp;shadowy dimension where the games seem almost too alive, blurring the lines between simulation and&nbsp;reality.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section className="about spacing">
+                <div className="container narrow">
+                    <div className="row row--heading">
+                        <div className="col center quote gray">
+                            <p>...</p>
                         </div>
                     </div>
                 </div>
@@ -120,9 +130,9 @@ export default () => {
                 <div className="container narrow">
                     <div className="row row--heading">
                         <div className="col gray">
-                            <h2>GamesGoesMad is a&nbsp;final destination for me having fun creating games, apps and&nbsp;lots of experiments with web technologies like #python #c++ #js #php #html #css #blender #vscode #godot #arduino #ai.</h2>
-                            <p>I'm passionate about creation, both in the digital world and&nbsp;beyond. My life revolves around design and&nbsp;web development. I've been immersed in game development for as long as I can remember, engaging in everything from playing and&nbsp;designing to programming and&nbsp;experimenting. I have a&nbsp;deep appreciation for pixel art, simplicity, retro aesthetics, and&nbsp;both 2D and&nbsp;3D games. This space represents my aspiration to one day make a&nbsp;significant impact with something truly meaningful — perhaps a&nbsp;game, an app, or&nbsp;something entirely different.</p>
-                            <p>Thank you for visiting,<br />M</p>
+                            <h2 className="margin-top fs1">GamesGoesMad is a&nbsp;final destination for me having fun creating games, apps and&nbsp;lots of experiments with web technologies like #python #c++ #js #php #html #css #blender #vscode #godot #arduino #ai.</h2>
+                            <p className="margin-top">I'm passionate about creation, both in the digital world and&nbsp;beyond. My life revolves around design and&nbsp;web development. I've been immersed in game development for as long as I can remember, engaging in everything from playing and&nbsp;designing to programming and&nbsp;experimenting. I have a&nbsp;deep appreciation for pixel art, simplicity, retro aesthetics, and&nbsp;both 2D and&nbsp;3D games. This space represents my aspiration to one day make a&nbsp;significant impact with something truly meaningful — perhaps a&nbsp;game, an app, or&nbsp;something entirely different.</p>
+                            <p className="margin-top">Thank you for visiting,<br />M</p>
                         </div>
                     </div>
                 </div>
