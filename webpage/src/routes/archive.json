@@ -8,8 +8,21 @@
     ],
     "desc": "A survival prototype for testing enemy sight lines, shooting and collisions.",
     "thumbnail": "/public/media/archive/bloodmelt.mp4",
-    "url": "/archive/bloodmelt/",
+    "url": "/bloodmelt/",
     "repositoryUrl": "https://github.com/goesmad/bloodmelt"
+  },
+  {
+    "title": "Bloodmelt 2016",
+    "category": "game",
+    "date": "2016-07-12",
+    "labels": [
+      "Java",
+      "libGDX"
+    ],
+    "desc": "An early side-scrolling version. I drew the tiles and built the first level in Tiled.",
+    "thumbnail": "/public/media/archive/elishkarl-2016.mp4",
+    "url": "/bloodmelt-2016/",
+    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elishkarl-2016"
   },
   {
     "title": "TiltSensor",
@@ -20,7 +33,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/three-a0.mp4",
-    "url": "/archive/three-a0/",
+    "url": "/three-a0/",
     "repositoryUrl": "https://github.com/goesmad/three-a0"
   },
   {
@@ -31,7 +44,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/karlgoesmad-2019.mp4",
-    "url": "/archive/karlgoesmad-2019/",
+    "url": "/karlgoesmad-2019/",
     "repositoryUrl": "https://github.com/goesmad/karlgoesmad-2019"
   },
   {
@@ -42,7 +55,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/crowsgoesmad-2019.mp4",
-    "url": "/archive/crowsgoesmad-2019/",
+    "url": "/crowsgoesmad-2019/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/crowsgoesmad-2019"
   },
   {
@@ -53,7 +66,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/luika.mp4",
-    "url": "/archive/luika/",
+    "url": "/luika/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/luika"
   },
   {
@@ -64,7 +77,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/elematics.mp4",
-    "url": "/archive/elematics/",
+    "url": "/elematics/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elematics"
   },
   {
@@ -76,7 +89,7 @@
     ],
     "desc": "An arcade shooter with enemy formations and ship upgrades.",
     "thumbnail": "/public/media/archive/spacegoesmad-2018.mp4",
-    "url": "/archive/spacegoesmad-2018/",
+    "url": "/spacegoesmad-2018/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/spacegoesmad-2018"
   },
   {
@@ -87,7 +100,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/my-little-bars.mp4",
-    "url": "/archive/my-little-bars/",
+    "url": "/my-little-bars/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/my-little-bars",
     "showOnHome": true
   },
@@ -99,7 +112,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/hands-off.mp4",
-    "url": "/archive/hands-off/",
+    "url": "/hands-off/",
     "repositoryUrl": "https://github.com/goesmad/hands-off"
   },
   {
@@ -110,7 +123,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/quick-math.mp4",
-    "url": "/archive/quick-math/",
+    "url": "/quick-math/",
     "repositoryUrl": "https://github.com/goesmad/quick-math"
   },
   {
@@ -121,7 +134,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/bumpy.mp4",
-    "url": "/archive/bumpy/",
+    "url": "/bumpy/",
     "repositoryUrl": "https://github.com/goesmad/bumpy"
   },
   {
@@ -132,7 +145,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/webth.mp4",
-    "url": "/archive/webth/",
+    "url": "/webth/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/webth"
   },
   {
@@ -143,7 +156,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/bubbles.mp4",
-    "url": "/archive/bubbles/",
+    "url": "/bubbles/",
     "repositoryUrl": "https://github.com/goesmad/bubbles"
   },
   {
@@ -154,7 +167,7 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/css-animated-backgrounds.mp4",
-    "url": "/archive/css-animated-backgrounds/",
+    "url": "/css-animated-backgrounds/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/css-animated-backgrounds"
   },
   {
@@ -166,7 +179,7 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/speedrun-one.mp4",
-    "url": "/archive/speedrun-one/",
+    "url": "/speedrun-one/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-one",
     "showOnHome": true
   },
@@ -179,7 +192,7 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/speedrun-two.mp4",
-    "url": "/archive/speedrun-two/",
+    "url": "/speedrun-two/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-two",
     "showOnHome": true
   },
@@ -191,7 +204,7 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/web-elements.mp4",
-    "url": "/archive/web-elements/",
+    "url": "/web-elements/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/web-elements",
     "showOnHome": true
   },
@@ -203,7 +216,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/colde.mp4",
-    "url": "/archive/colde/",
+    "url": "/colde/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/colde"
   },
   {
@@ -226,7 +239,7 @@
       "WebGL"
     ],
     "thumbnail": "/public/media/archive/mebbie-webgl.mp4",
-    "url": "/archive/mebbie-webgl/",
+    "url": "/mebbie-webgl/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/mebbie-webgl"
   },
   {
@@ -237,7 +250,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/note-sound.mp4",
-    "url": "/archive/note-sound/",
+    "url": "/note-sound/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/note-sound"
   },
   {
@@ -248,7 +261,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/bomberman.mp4",
-    "url": "/archive/bomberman/",
+    "url": "/bomberman/",
     "repositoryUrl": "https://github.com/goesmad/bomberman"
   },
   {
@@ -259,7 +272,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/comems.mp4",
-    "url": "/archive/comems/",
+    "url": "/comems/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/comems"
   },
   {
@@ -271,7 +284,7 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/loui.mp4",
-    "url": "/archive/loui/",
+    "url": "/loui/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/loui"
   },
   {
@@ -282,7 +295,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/messness.mp4",
-    "url": "/archive/messness/",
+    "url": "/messness/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/messness"
   },
   {
@@ -294,21 +307,8 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/framey.mp4",
-    "url": "/archive/framey/",
+    "url": "/framey/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/framey"
-  },
-  {
-    "title": "Bloodmelt 2016",
-    "category": "game",
-    "date": "2016-07-12",
-    "labels": [
-      "Java",
-      "libGDX"
-    ],
-    "desc": "An early side-scrolling version. I drew the tiles and built the first level in Tiled.",
-    "thumbnail": "/public/media/archive/elishkarl-2016.mp4",
-    "url": "/archive/bloodmelt/",
-    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elishkarl-2016"
   },
   {
     "title": "Calculator",
@@ -318,7 +318,7 @@
       "JavaScript"
     ],
     "thumbnail": "/public/media/archive/guidelines-calculator.mp4",
-    "url": "/archive/guidelines-calculator/",
+    "url": "/guidelines-calculator/",
     "repositoryUrl": "https://github.com/goesmad/guidelines-calculator"
   },
   {

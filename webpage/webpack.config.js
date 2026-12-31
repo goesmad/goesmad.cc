@@ -1,5 +1,8 @@
 const path = require('path');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
+const archive = require('./src/routes/archive.json');
+
+const archiveRoot = path.resolve(__dirname, '../archive');
 
 function addConsentAssets(content, filename) {
     if (path.extname(filename).toLowerCase() !== '.html') return content;
@@ -86,14 +89,32 @@ module.exports = {
                 { from: 'public/whatif', to: 'whatif', transform: addConsentAssets },
                 // Keep each standalone game readable in View Source.
                 {
-                    from: '../archive', to: 'archive', info: { minimized: true },
+                    from: archiveRoot, to: 'archive', info: { minimized: true },
                     transform: addConsentAssets,
                     filter: file => {
-                        const rel = path.relative(path.resolve(__dirname, '../archive'), file);
+                        const rel = path.relative(archiveRoot, file);
                         const project = rel.split(path.sep)[0];
                         return !['elishkarl-2016', 'mebbie-ue4'].includes(project) && !rel.endsWith('.md');
                     }
                 },
+                ...archive
+                    .map(project => /^\/([a-z0-9-]+)\/$/.exec(project.url)?.[1])
+                    .filter(slug => slug && slug !== 'bloodmelt-2016')
+                    .map(slug => ({
+                        from: path.join(archiveRoot, slug),
+                        to: slug,
+                        info: { minimized: true },
+                        transform: (content, file) => {
+                            if (path.extname(file) === '.js') {
+                                return content.toString().replaceAll("'music/", "'/archive/" + slug + "/music/");
+                            }
+                            return addConsentAssets(content, file);
+                        },
+                        filter: file => {
+                            const relative = path.relative(path.join(archiveRoot, slug), file);
+                            return !relative.startsWith('music' + path.sep) && !file.endsWith('.md');
+                        },
+                    })),
                 { from: 'games', to: '.', info: { minimized: true }, transform: addConsentAssets },
                 { from : '.htaccess', to: '.' }
             ],

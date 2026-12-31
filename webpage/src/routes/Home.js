@@ -4,8 +4,16 @@ import Logo  from '../components/Logo.js';
 import Image from '../components/Image.js';
 import Card  from '../components/Card.js';
 
-const projects = archive.filter(({ category, showOnHome }) =>
-    showOnHome ?? (category === 'app' || category === 'game')
+const archiveByTitle = new Map(archive.map(project => [project.title, project]));
+const promotedTitles = new Set([
+    'Elishkarl 2019',
+    'EngineGoesDirt 2015',
+    'NoteSound 2017',
+    'CrowsGoesMad 2019',
+    'SpaceGoesMad 2018',
+]);
+const projects = archive.filter(({ title, category, showOnHome }) =>
+    !promotedTitles.has(title) && (showOnHome ?? (category === 'app' || category === 'game'))
 );
 
 export default () => {
@@ -69,12 +77,12 @@ export default () => {
                                     desc="Karl follows his missing sister’s trail through the Silent Woods."
                                 />
                                 <Card
-                                    thumbnail="../../public/media/games/engine-goes-dirt-2026-race.mp4"
-                                    title="EngineGoesDirt 2026"
-                                    date="2026-12-31"
-                                    labels={['Unity', 'Blender']}
-                                    desc="Race through Red Mesa, Pine Hollow and Snowline in the Unity remake."
+                                    thumbnail="../../public/media/games/elishkarl.mp4"
+                                    title="Elishkarl 2024"
+                                    date="2024-06-09"
+                                    labels={['Godot']}
                                 />
+                                <Card {...archiveByTitle.get('Elishkarl 2019')} />
                                 <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
                                     title="LowOrbit"
@@ -84,6 +92,14 @@ export default () => {
                                     url="/low-orbit/"
                                     desc="An orbital flight game about steering a probe with gravity."
                                 />
+                                <Card
+                                    thumbnail="../../public/media/games/engine-goes-dirt-2026-race.mp4"
+                                    title="EngineGoesDirt 2026"
+                                    date="2026-12-31"
+                                    labels={['Unity', 'Blender']}
+                                    desc="Race through Red Mesa, Pine Hollow and Snowline in the Unity remake."
+                                />
+                                <Card {...archiveByTitle.get('EngineGoesDirt 2015')} />
                                 <Card
                                     thumbnail="../../public/media/games/cloud-dog-preview.mp4"
                                     title="CloudDog"
@@ -110,6 +126,7 @@ export default () => {
                                     url="/soft-signal/"
                                     desc="A musical memory game. Each round adds one note to a short synth melody."
                                 />
+                                <Card {...archiveByTitle.get('NoteSound 2017')} />
                                 <Card
                                     thumbnail="../../public/media/games/whatif-preview.mp4"
                                     title="WhatIf"
@@ -118,12 +135,6 @@ export default () => {
                                     labels={['Javascript', 'React', 'matter.js']}
                                     url="/whatif/"
                                     desc="An evolution simulation that tracks changes in species populations over time."
-                                />
-                                <Card
-                                    thumbnail="../../public/media/games/elishkarl.mp4"
-                                    title="Elishkarl 2024"
-                                    date="2024-06-09"
-                                    labels={['Godot']}
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/artdashpuzzles-preview.mp4"
@@ -140,11 +151,7 @@ export default () => {
                                     date="2024-01-27"
                                     labels={['Godot']}
                                 />
-                                <Card
-                                    thumbnail="../../public/media/archive/karlgoesmad-0-1-06.mp4"
-                                    title="Elishkarl 2023"
-                                    date="2023-01-08"
-                                />
+                                <Card {...archiveByTitle.get('CrowsGoesMad 2019')} />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
                                     title="SpaceGoesMad 2022"
@@ -153,6 +160,7 @@ export default () => {
                                     labels={['Javascript', 'node.js', 'socket.io']}
                                     desc="I built this version to experiment with synchronizing ships and projectiles over a network."
                                 />
+                                <Card {...archiveByTitle.get('SpaceGoesMad 2018')} />
                                 {projects.map(project => <Card key={project.thumbnail} {...project} />)}
                             </div>
                         </div>
