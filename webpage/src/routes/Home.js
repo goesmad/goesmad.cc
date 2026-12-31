@@ -161,6 +161,15 @@ export default () => {
                                     desc="I built this version to experiment with synchronizing ships and projectiles over a network."
                                 />
                                 <Card {...archiveByTitle.get('SpaceGoesMad 2018')} />
+                                <Card
+                                    thumbnail="../../public/media/games/keys-lost-preview.mp4"
+                                    title="Keys Lost"
+                                    repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/keys-lost"
+                                    date="2021-01-20"
+                                    labels={['JavaScript']}
+                                    url="/keys-lost/"
+                                    desc="Jump over hazards and find the keys to your spaceship. Use A and D to move and Space to jump."
+                                />
                                 {projects.map(project => <Card key={project.thumbnail} {...project} />)}
                             </div>
                         </div>

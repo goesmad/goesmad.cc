@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <title>Keys Lost</title>
+        <meta name="description" content="A 2021 pixel-art platformer about an astronaut searching for the keys to their ship.">
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+        <link rel="icon" sizes="256x256" href="./assets/favicon.png" type="image/x-icon">
+        <link rel="stylesheet" href="./libs/app.css">
+        <link rel="preconnect" href="https://fonts.gstatic.com">
+        <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    </head>
+    <body>
+
+        <div class="app">
+
+            <div class="debug">
+                <span><span class="jsValue-fpsCalculated"></span></span>
+                <!--
+                <span>PLAYER.X = <span class="jsValue-playerX"></span></span>
+                <span>PLAYER.Y = <span class="jsValue-playerY"></span></span>
+                -->
+            </div>
+
+            <div class="footer">
+                <span>KEYS LOST</span>
+                <span><span class="jsValue-appVersion"></span></span>
+            </div>
+
+            <div class="views-holder">
+                <div class="view view-loading"></div>
+                <div class="view view-menu view-active">
+                    <ul>
+                        <li>Play</li>
+                        <li>Options</li>
+                        <li>Credits</li>
+                        <li>Quit</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="hud">
+                <div class="hud-level">LEVEL <span class="jsValue-gameLevel"></span></div>
+            </div>
+
+            <div class="canvas-holder">
+                <canvas aria-label="Use A and D or the arrow keys to move. Press Space to jump."></canvas>
+            </div>
+
+        </div>
+
+        <script src="./libs/app.js" defer></script>
+
+    </body>
+</html>
