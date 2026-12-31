@@ -1,5 +1,38 @@
 [
   {
+    "title": "Crystal Cave Study",
+    "category": "design",
+    "date": "2020-06",
+    "labels": [
+      "Design",
+      "Blender"
+    ],
+    "thumbnail": "/public/media/archive/crystal-cave-study.mp4",
+    "showOnHome": true
+  },
+  {
+    "title": "Cabin Light Study",
+    "category": "design",
+    "date": "2020-06",
+    "labels": [
+      "Design",
+      "Blender"
+    ],
+    "thumbnail": "/public/media/archive/cabin-light-study.mp4",
+    "showOnHome": true
+  },
+  {
+    "title": "Ravine Light Study",
+    "category": "design",
+    "date": "2020-06",
+    "labels": [
+      "Design",
+      "Blender"
+    ],
+    "thumbnail": "/public/media/archive/ravine-light-study.mp4",
+    "showOnHome": true
+  },
+  {
     "title": "Bloodmelt 2020",
     "category": "game",
     "date": "2020-04-03",
