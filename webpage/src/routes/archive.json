@@ -1,6 +1,6 @@
 [
   {
-    "title": "Crystal Cave Study",
+    "title": "CrystalCave",
     "category": "design",
     "date": "2020-06",
     "labels": [
@@ -11,25 +11,25 @@
     "showOnHome": true
   },
   {
-    "title": "Cabin Light Study",
+    "title": "CabinExperiment",
     "category": "design",
     "date": "2020-06",
     "labels": [
       "Design",
       "Blender"
     ],
-    "thumbnail": "/public/media/archive/cabin-light-study.mp4",
+    "thumbnail": "/public/media/archive/cabin-scenery-experiment.mp4",
     "showOnHome": true
   },
   {
-    "title": "Ravine Light Study",
+    "title": "RavineExperiment",
     "category": "design",
     "date": "2020-06",
     "labels": [
       "Design",
       "Blender"
     ],
-    "thumbnail": "/public/media/archive/ravine-light-study.mp4",
+    "thumbnail": "/public/media/archive/ravine-scenery-experiment.mp4",
     "showOnHome": true
   },
   {
