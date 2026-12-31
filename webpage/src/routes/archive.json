@@ -88,7 +88,8 @@
     ],
     "thumbnail": "/public/media/archive/my-little-bars.mp4",
     "url": "/archive/my-little-bars/",
-    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/my-little-bars"
+    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/my-little-bars",
+    "showOnHome": true
   },
   {
     "title": "DragMap",
@@ -166,7 +167,8 @@
     ],
     "thumbnail": "/public/media/archive/speedrun-one.mp4",
     "url": "/archive/speedrun-one/",
-    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-one"
+    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-one",
+    "showOnHome": true
   },
   {
     "title": "HTML Speedrun Two",
@@ -178,7 +180,8 @@
     ],
     "thumbnail": "/public/media/archive/speedrun-two.mp4",
     "url": "/archive/speedrun-two/",
-    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-two"
+    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-two",
+    "showOnHome": true
   },
   {
     "title": "RadialLines",
@@ -189,7 +192,8 @@
     ],
     "thumbnail": "/public/media/archive/web-elements.mp4",
     "url": "/archive/web-elements/",
-    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/web-elements"
+    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/web-elements",
+    "showOnHome": true
   },
   {
     "title": "LiveCodeEditor",
@@ -314,8 +318,7 @@
     ],
     "thumbnail": "/public/media/archive/guidelines-calculator.mp4",
     "url": "/archive/guidelines-calculator/",
-    "repositoryUrl": "https://github.com/goesmad/guidelines-calculator",
-    "showOnHome": false
+    "repositoryUrl": "https://github.com/goesmad/guidelines-calculator"
   },
   {
     "title": "EngineGoesDirt 2015",
