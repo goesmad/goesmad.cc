@@ -13,7 +13,7 @@ export default () => {
                 <div className="row align-h-space align-v-center  margin-top-1 lh1-6">
                     <div className="col">
                         <a href="/privacy/">Privacy & Cookie Policy</a>
-                        <p className="cn--reset pointer">Change cookie settings</p>
+                        <button className="cookie-settings" type="button">Change cookie settings</button>
                     </div>
                 </div>
                 <div className="row align-h-space align-v-center  margin-top-1 lh1-6">

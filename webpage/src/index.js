@@ -13,5 +13,3 @@ root.render(
         <App />
     </Router>
 );
-
-goesmad.init();

@@ -1,5 +1,4 @@
 @import "variables.scss";
-@import "cookie-notice.scss";
 
 ::-webkit-scrollbar {
     width: 4px;
@@ -102,6 +101,26 @@ p {
 
 a {
     text-decoration: none;
+}
+
+.cookie-settings {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: underline;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color--primary;
+        outline-offset: 3px;
+    }
 }
 
 img {

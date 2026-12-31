@@ -1,0 +1,96 @@
+.cookie-notice {
+    box-sizing: border-box;
+    width: min(38rem, calc(100% - 1.5rem));
+    max-height: calc(100% - 1.5rem);
+    padding: clamp(1rem, 5vw, 2rem);
+    border: 1px solid #3c4868;
+    border-radius: 1rem;
+    background: #0e0e18;
+    color: #fff;
+    font: 400 15px/1.5 'Roboto Flex', system-ui, sans-serif;
+    text-align: left;
+    letter-spacing: normal;
+}
+
+.cookie-notice::backdrop {
+    background: rgb(14 14 24 / 70%);
+}
+
+.cookie-notice[open]:not(:modal) {
+    position: fixed;
+    inset: auto 0 0.75rem;
+    z-index: 1000;
+}
+
+.cookie-notice h2 {
+    margin: 0 0 0.5rem;
+    color: inherit;
+    font: 600 1.25em/1.3 'Roboto Flex', system-ui, sans-serif;
+}
+
+.cookie-notice p {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+}
+
+.cookie-notice a {
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.cookie-notice .cookie-options,
+.cookie-notice .cookie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-top: 1rem;
+}
+
+.cookie-notice label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    cursor: pointer;
+}
+
+.cookie-notice input {
+    width: 1.15em;
+    height: 1.15em;
+    margin: 0;
+    accent-color: #c0ff30;
+    cursor: pointer;
+}
+
+.cookie-notice label:has(input:disabled),
+.cookie-notice input:disabled {
+    color: #b8c2e0;
+    cursor: not-allowed;
+}
+
+.cookie-notice button {
+    min-height: 44px;
+    padding: 0.4em 0.9em;
+    border: 1px solid #8c96b4;
+    border-radius: 9999px;
+    background: #0e0e18;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.cookie-notice button:hover,
+.cookie-notice a:hover {
+    text-decoration: underline;
+}
+
+.cookie-notice button:active {
+    background: #3c4868;
+}
+
+.cookie-notice :focus-visible {
+    outline: 2px solid #c0ff30;
+    outline-offset: 3px;
+}
