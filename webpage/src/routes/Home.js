@@ -62,14 +62,14 @@ export default () => {
                                     title="EngineGoesDirt 2026"
                                     date="2026-12-31"
                                     labels={['Unity', 'Blender']}
-                                    desc="A Unity racing sketch built from my original Adreana track and car models. Six cars race for three laps."
+                                    desc="I brought the original cars and Adreana track into Unity for a three-lap race."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl-v5-loop.mp4"
                                     title="Elishkarl 2026"
                                     date="2026-12-28"
                                     labels={['Unity', 'Blender']}
-                                    desc="The Unity version of Karl’s search for Eleni. His route through the Silent Woods passes lanterns, camps and a cemetery."
+                                    desc="Karl follows his missing sister’s trail through the Silent Woods."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
@@ -78,7 +78,7 @@ export default () => {
                                     date="2025-12"
                                     labels={['JavaScript']}
                                     url="/low-orbit/"
-                                    desc="An orbital flight game about using gravity to steer a probe. Later routes introduce black holes and wormholes."
+                                    desc="An orbital flight game about steering a probe with gravity."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/whatif-preview.mp4"
@@ -96,7 +96,6 @@ export default () => {
                                     date="2025-06"
                                     labels={['JavaScript']}
                                     url="/paper-peaks/"
-                                    desc="A downhill skiing game with three slopes. I experimented with perspective and the spacing of the gates."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/soft-signal-preview.mp4"
@@ -112,7 +111,6 @@ export default () => {
                                     title="Elishkarl 2024"
                                     date="2024-06-09"
                                     labels={['Godot']}
-                                    desc="A Godot prototype about Karl looking for his missing sister, Eleni. The story follows his growing doubts about who he is."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/artdashpuzzles-preview.mp4"
@@ -121,7 +119,6 @@ export default () => {
                                     date="2024-05-11"
                                     labels={['Godot']}
                                     url="/artdashpuzzles/"
-                                    desc="A timed picture puzzle in Godot. Each board starts with a painting split into shuffled pieces."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/crowsgoesmad-preview.mp4"
@@ -129,7 +126,6 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/crowsgoesmad"
                                     date="2024-01-27"
                                     labels={['Godot']}
-                                    desc="I rebuilt the scarecrow game in Godot. The scarecrow guards a field while crows dive toward the crops."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
@@ -137,7 +133,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/spacegoesmad"
                                     date="2022-11-17"
                                     labels={['Javascript', 'node.js', 'socket.io']}
-                                    desc="A multiplayer space shooter I built to experiment with synchronizing ships and projectiles over a network."
+                                    desc="I built this version to experiment with synchronizing ships and projectiles over a network."
                                 />
                                 {archive.map(project => <Card key={project.thumbnail} {...project} />)}
                             </div>

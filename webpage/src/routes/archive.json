@@ -5,7 +5,7 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A top-down survival prototype. I used simple shapes to work out enemy sight lines, shooting and collisions.",
+    "desc": "A survival prototype for testing enemy sight lines, shooting and collisions.",
     "thumbnail": "/public/media/archive/bloodmelt.mp4",
     "url": "/archive/bloodmelt/",
     "repositoryUrl": "https://github.com/goesmad/bloodmelt"
@@ -17,7 +17,6 @@
       "Android",
       "JavaScript"
     ],
-    "desc": "An Android WebView experiment. The square rotates with the phone, or with the pointer in a desktop browser.",
     "thumbnail": "/public/media/archive/three-a0.mp4",
     "url": "/archive/three-a0/",
     "repositoryUrl": "https://github.com/goesmad/three-a0"
@@ -28,7 +27,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A torchlit dungeon I built to experiment with movement and collisions on a tile map.",
     "thumbnail": "/public/media/archive/karlgoesmad-2019.mp4",
     "url": "/archive/karlgoesmad-2019/",
     "repositoryUrl": "https://github.com/goesmad/karlgoesmad-2019"
@@ -39,7 +37,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "The browser version of my scarecrow game. Crows swoop down in waves as the crops grow.",
     "thumbnail": "/public/media/archive/crowsgoesmad-2019.mp4",
     "url": "/archive/crowsgoesmad-2019/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/crowsgoesmad-2019"
@@ -50,7 +47,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A small rule-based chatbot. I experimented with matching words and their endings to a set of replies.",
     "thumbnail": "/public/media/archive/luika.mp4",
     "url": "/archive/luika/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/luika"
@@ -61,7 +57,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "An early interface for a page builder, with a toolbox alongside the canvas.",
     "thumbnail": "/public/media/archive/elematics.mp4",
     "url": "/archive/elematics/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elematics"
@@ -72,7 +67,7 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "An arcade shooter with enemy formations and ship upgrades. This browser version predates the online multiplayer experiment.",
+    "desc": "An arcade shooter with enemy formations and ship upgrades.",
     "thumbnail": "/public/media/archive/spacegoesmad-2018.mp4",
     "url": "/archive/spacegoesmad-2018/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/spacegoesmad-2018"
@@ -83,7 +78,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "Six variations on a draggable control, including rings and horizontal and vertical sliders.",
     "thumbnail": "/public/media/archive/my-little-bars.mp4",
     "url": "/archive/my-little-bars/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/my-little-bars"
@@ -94,7 +88,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "An experiment with dragging a map by mouse or touch and tracking its coordinates.",
     "thumbnail": "/public/media/archive/hands-off.mp4",
     "url": "/archive/hands-off/",
     "repositoryUrl": "https://github.com/goesmad/hands-off"
@@ -105,7 +98,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A JavaScript exercise that generates arithmetic problems and checks the answers.",
     "thumbnail": "/public/media/archive/quick-math.mp4",
     "url": "/archive/quick-math/",
     "repositoryUrl": "https://github.com/goesmad/quick-math"
@@ -116,7 +108,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A small control experiment. Each click turns the opening in the center by a quarter turn.",
     "thumbnail": "/public/media/archive/bumpy.mp4",
     "url": "/archive/bumpy/",
     "repositoryUrl": "https://github.com/goesmad/bumpy"
@@ -127,7 +118,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A four-screen layout that uses depth and directional transitions to move between pages.",
     "thumbnail": "/public/media/archive/webth.mp4",
     "url": "/archive/webth/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/webth"
@@ -138,7 +128,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "Two layers of bubbles move at different speeds over a gradient. I used this to study animation timing.",
     "thumbnail": "/public/media/archive/bubbles.mp4",
     "url": "/archive/bubbles/",
     "repositoryUrl": "https://github.com/goesmad/bubbles"
@@ -149,7 +138,6 @@
     "labels": [
       "CSS"
     ],
-    "desc": "A study in CSS keyframes. Thin lines grow and shrink at different rates as the whole pattern rotates.",
     "thumbnail": "/public/media/archive/css-animated-backgrounds.mp4",
     "url": "/archive/css-animated-backgrounds/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/css-animated-backgrounds"
@@ -161,7 +149,6 @@
       "HTML",
       "CSS"
     ],
-    "desc": "A 40-minute layout exercise. Four vertical panels change width as the pointer moves between them.",
     "thumbnail": "/public/media/archive/speedrun-one.mp4",
     "url": "/archive/speedrun-one/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-one"
@@ -173,7 +160,6 @@
       "HTML",
       "CSS"
     ],
-    "desc": "A second timed layout study, this time with vintage lettering and contrasting button styles.",
     "thumbnail": "/public/media/archive/speedrun-two.mp4",
     "url": "/archive/speedrun-two/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-two"
@@ -184,7 +170,6 @@
     "labels": [
       "CSS"
     ],
-    "desc": "A CSS experiment with 120 lines rotating around a shared center.",
     "thumbnail": "/public/media/archive/web-elements.mp4",
     "url": "/archive/web-elements/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/web-elements"
@@ -195,7 +180,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A browser editor with separate panes for HTML, CSS and JavaScript. The fourth pane shows the result as the code changes.",
     "thumbnail": "/public/media/archive/colde.mp4",
     "url": "/archive/colde/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/colde"
@@ -207,7 +191,6 @@
       "Blender",
       "Unreal Engine 4"
     ],
-    "desc": "An early first-person level study using Blender and the Unreal Engine 4 template.",
     "thumbnail": "/public/media/archive/mebbie-ue4.mp4",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/mebbie-ue4"
   },
@@ -217,7 +200,6 @@
     "labels": [
       "WebGL"
     ],
-    "desc": "A WebGL study in texture mapping. A single wooden crate rotates around its vertical axis.",
     "thumbnail": "/public/media/archive/mebbie-webgl.mp4",
     "url": "/archive/mebbie-webgl/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/mebbie-webgl"
@@ -228,7 +210,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A browser piano experiment. Each key plays a separate recording.",
     "thumbnail": "/public/media/archive/note-sound.mp4",
     "url": "/archive/note-sound/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/note-sound"
@@ -239,7 +220,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A grid movement exercise with timed bombs, breakable walls and enemies that patrol the maze.",
     "thumbnail": "/public/media/archive/bomberman.mp4",
     "url": "/archive/bomberman/",
     "repositoryUrl": "https://github.com/goesmad/bomberman"
@@ -250,7 +230,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A memory game I made while learning JavaScript. Eight colors appear twice on a shuffled board.",
     "thumbnail": "/public/media/archive/comems.mp4",
     "url": "/archive/comems/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/comems"
@@ -262,7 +241,6 @@
       "HTML",
       "CSS"
     ],
-    "desc": "A design for a vocabulary quiz built around a definition and a missing word.",
     "thumbnail": "/public/media/archive/loui.mp4",
     "url": "/archive/loui/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/loui"
@@ -273,7 +251,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A collection of icons and loading animations I put together while learning CSS.",
     "thumbnail": "/public/media/archive/messness.mp4",
     "url": "/archive/messness/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/messness"
@@ -285,7 +262,6 @@
       "HTML",
       "CSS"
     ],
-    "desc": "A CSS study in how light and dark backgrounds change the appearance of a colored border.",
     "thumbnail": "/public/media/archive/framey.mp4",
     "url": "/archive/framey/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/framey"
@@ -297,7 +273,7 @@
       "Java",
       "libGDX"
     ],
-    "desc": "An early side-scrolling version of Elishkarl. I drew the tiles and laid out the first level in Tiled.",
+    "desc": "An early side-scrolling version. I drew the tiles and built the first level in Tiled.",
     "thumbnail": "/public/media/archive/elishkarl-2016.mp4",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elishkarl-2016"
   },
@@ -307,7 +283,6 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A study in keypad layout and arithmetic with nested parentheses.",
     "thumbnail": "/public/media/archive/guidelines-calculator.mp4",
     "url": "/archive/guidelines-calculator/",
     "repositoryUrl": "https://github.com/goesmad/guidelines-calculator"
@@ -319,7 +294,7 @@
       "Design",
       "Blender"
     ],
-    "desc": "My diploma project. I designed two cars, three tracks and the race interface, then built the scenes in Blender.",
+    "desc": "My diploma project. I designed two cars, three tracks and the race interface.",
     "thumbnail": "/public/media/archive/engine-goes-dirt.mp4"
   },
   {
@@ -328,7 +303,6 @@
     "labels": [
       "After Effects"
     ],
-    "desc": "A kinetic typography exercise. The words change size and break across the frame in time with a speech.",
     "thumbnail": "/public/media/archive/world-is-yours.mp4"
   },
   {
@@ -337,7 +311,6 @@
     "labels": [
       "After Effects"
     ],
-    "desc": "A short animation about weight and timing. A little green box tumbles across the floor.",
     "thumbnail": "/public/media/archive/funnybox.mp4"
   },
   {
@@ -346,7 +319,6 @@
     "labels": [
       "After Effects"
     ],
-    "desc": "A night drive through a miniature city. I built the street and tunnel as separate After Effects compositions.",
     "thumbnail": "/public/media/archive/shame.mp4"
   },
   {
@@ -355,7 +327,6 @@
     "labels": [
       "After Effects"
     ],
-    "desc": "An experiment with moving type, headlights and a passing car.",
     "thumbnail": "/public/media/archive/loremeo.mp4"
   }
 ]

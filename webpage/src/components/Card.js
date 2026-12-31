@@ -79,7 +79,7 @@ export default (props) => {
                     ))}
                 </div>
 
-                <p className="card--desc gray-light">{props.desc}</p>
+                {props.desc && <p className="card--desc gray-light">{props.desc}</p>}
             </div>
             {(props.date || props.repositoryUrl) && (
                 <div className="card--meta">
