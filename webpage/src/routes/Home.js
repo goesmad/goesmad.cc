@@ -128,6 +128,11 @@ export default () => {
                                     labels={['Godot']}
                                 />
                                 <Card
+                                    thumbnail="../../public/media/archive/karlgoesmad-0-1-06.mp4"
+                                    title="KarlGoesMad 0.1.06"
+                                    date="2023-01-08"
+                                />
+                                <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
                                     title="SpaceGoesMad 2022"
                                     repositoryUrl="https://github.com/goesmad/spacegoesmad"
