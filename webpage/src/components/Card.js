@@ -73,11 +73,13 @@ export default (props) => {
                     {url ? <a className="card--project-link" href={url} target="_blank" rel="noopener noreferrer">{props.title}</a> : props.title}
                 </h3>
 
-                <div className="labels-group">
-                    {props.labels.map(label => (
-                        <Label key={label} type={label} />
-                    ))}
-                </div>
+                {props.labels?.length > 0 && (
+                    <div className="labels-group">
+                        {props.labels.map(label => (
+                            <Label key={label} type={label} />
+                        ))}
+                    </div>
+                )}
 
                 {props.desc && <p className="card--desc gray-light">{props.desc}</p>}
             </div>
