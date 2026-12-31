@@ -5,129 +5,129 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "Dodge enemies, pick up loot and see how long you can survive in build 0.0.07.",
+    "desc": "A top-down survival prototype. I used simple shapes to work out enemy sight lines, shooting and collisions.",
     "thumbnail": "/public/media/archive/bloodmelt.mp4",
     "url": "/archive/bloodmelt/",
     "repositoryUrl": "https://github.com/goesmad/bloodmelt"
   },
   {
-    "title": "THREE",
+    "title": "TiltSensor",
     "date": "2019-10-20",
     "labels": [
       "Android",
       "JavaScript"
     ],
-    "desc": "Tilt a phone or move the pointer to rotate a square in three dimensions.",
+    "desc": "An Android WebView experiment. The square rotates with the phone, or with the pointer in a desktop browser.",
     "thumbnail": "/public/media/archive/three-a0.mp4",
     "url": "/archive/three-a0/",
     "repositoryUrl": "https://github.com/goesmad/three-a0"
   },
   {
-    "title": "Karl Goes Mad",
+    "title": "KarlGoesMad",
     "date": "2019-07-02",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Explore a torchlit dungeon as Karl in browser build 0.0.12.",
+    "desc": "A torchlit dungeon I built to experiment with movement and collisions on a tile map.",
     "thumbnail": "/public/media/archive/karlgoesmad-2019.mp4",
     "url": "/archive/karlgoesmad-2019/",
     "repositoryUrl": "https://github.com/goesmad/karlgoesmad-2019"
   },
   {
-    "title": "Crows Goes Mad (2019)",
+    "title": "CrowsGoesMad 2019",
     "date": "2019-03-03",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Protect the field from waves of crows in the original browser game.",
+    "desc": "The browser version of my scarecrow game. Crows swoop down in waves as the crops grow.",
     "thumbnail": "/public/media/archive/crowsgoesmad-2019.mp4",
     "url": "/archive/crowsgoesmad-2019/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/crowsgoesmad-2019"
   },
   {
-    "title": "Luika",
+    "title": "KeywordChatbot",
     "date": "2018-11-02",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Send a message to a little chatbot that replies right in the browser.",
+    "desc": "A small rule-based chatbot. I experimented with matching words and their endings to a set of replies.",
     "thumbnail": "/public/media/archive/luika.mp4",
     "url": "/archive/luika/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/luika"
   },
   {
-    "title": "Elematics",
+    "title": "PageLayoutEditor",
     "date": "2018-10-28",
     "labels": [
       "JavaScript"
     ],
-    "desc": "An early page layout editor with a toolbox and an empty canvas.",
+    "desc": "An early interface for a page builder, with a toolbox alongside the canvas.",
     "thumbnail": "/public/media/archive/elematics.mp4",
     "url": "/archive/elematics/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elematics"
   },
   {
-    "title": "Space Goes Mad (0.8.2)",
+    "title": "SpaceGoesMad 2018",
     "date": "2018-03",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Dodge fire, shoot through waves and upgrade your ship in the 0.8.2 arcade game.",
+    "desc": "An arcade shooter with enemy formations and ship upgrades. This browser version predates the online multiplayer experiment.",
     "thumbnail": "/public/media/archive/spacegoesmad-2018.mp4",
     "url": "/archive/spacegoesmad-2018/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/spacegoesmad-2018"
   },
   {
-    "title": "My Little Bars",
+    "title": "MyLittleBars",
     "date": "2017-11-30",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Animated progress indicators, from a filling ring to a vertical meter.",
+    "desc": "Six variations on a draggable control, including rings and horizontal and vertical sliders.",
     "thumbnail": "/public/media/archive/my-little-bars.mp4",
     "url": "/archive/my-little-bars/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/my-little-bars"
   },
   {
-    "title": "Hands Off",
+    "title": "DragMap",
     "date": "2017-09-10",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Drag the map and watch the coordinates change.",
+    "desc": "An experiment with dragging a map by mouse or touch and tracking its coordinates.",
     "thumbnail": "/public/media/archive/hands-off.mp4",
     "url": "/archive/hands-off/",
     "repositoryUrl": "https://github.com/goesmad/hands-off"
   },
   {
-    "title": "Quick Math Game",
+    "title": "QuickMath",
     "date": "2017-07-01",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Solve a string of arithmetic problems and check each answer.",
+    "desc": "A JavaScript exercise that generates arithmetic problems and checks the answers.",
     "thumbnail": "/public/media/archive/quick-math.mp4",
     "url": "/archive/quick-math/",
     "repositoryUrl": "https://github.com/goesmad/quick-math"
   },
   {
-    "title": "Bumpy",
+    "title": "RotatingGate",
     "date": "2017-06-24",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Click the center to rotate the opening toward one of four cannons.",
+    "desc": "A small control experiment. Each click turns the opening in the center by a quarter turn.",
     "thumbnail": "/public/media/archive/bumpy.mp4",
     "url": "/archive/bumpy/",
     "repositoryUrl": "https://github.com/goesmad/bumpy"
   },
   {
-    "title": "Webth",
+    "title": "DepthNavigation",
     "date": "2017-06-13",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Move between screens in an experiment with depth and navigation.",
+    "desc": "A four-screen layout that uses depth and directional transitions to move between pages.",
     "thumbnail": "/public/media/archive/webth.mp4",
     "url": "/archive/webth/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/webth"
@@ -138,7 +138,7 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "Two layers of bubbles drift across a changing gradient.",
+    "desc": "Two layers of bubbles move at different speeds over a gradient. I used this to study animation timing.",
     "thumbnail": "/public/media/archive/bubbles.mp4",
     "url": "/archive/bubbles/",
     "repositoryUrl": "https://github.com/goesmad/bubbles"
@@ -149,7 +149,7 @@
     "labels": [
       "CSS"
     ],
-    "desc": "A rotating field of animated lines and dots drawn with CSS.",
+    "desc": "A study in CSS keyframes. Thin lines grow and shrink at different rates as the whole pattern rotates.",
     "thumbnail": "/public/media/archive/css-animated-backgrounds.mp4",
     "url": "/archive/css-animated-backgrounds/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/css-animated-backgrounds"
@@ -161,7 +161,7 @@
       "HTML",
       "CSS"
     ],
-    "desc": "A four-column layout that shifts as you move across it. A 40-minute design exercise.",
+    "desc": "A 40-minute layout exercise. Four vertical panels change width as the pointer moves between them.",
     "thumbnail": "/public/media/archive/speedrun-one.mp4",
     "url": "/archive/speedrun-one/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-one"
@@ -173,62 +173,62 @@
       "HTML",
       "CSS"
     ],
-    "desc": "A second timed design exercise, this time with vintage type and buttons.",
+    "desc": "A second timed layout study, this time with vintage lettering and contrasting button styles.",
     "thumbnail": "/public/media/archive/speedrun-two.mp4",
     "url": "/archive/speedrun-two/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-two"
   },
   {
-    "title": "Web Elements",
+    "title": "RadialLines",
     "date": "2017-05-27",
     "labels": [
       "CSS"
     ],
-    "desc": "A radial animation assembled from the stripe styles in the original stylesheet.",
+    "desc": "A CSS experiment with 120 lines rotating around a shared center.",
     "thumbnail": "/public/media/archive/web-elements.mp4",
     "url": "/archive/web-elements/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/web-elements"
   },
   {
-    "title": "Colde",
+    "title": "LiveCodeEditor",
     "date": "2017-05-18",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Edit HTML, CSS and JavaScript side by side and see the result as you type.",
+    "desc": "A browser editor with separate panes for HTML, CSS and JavaScript. The fourth pane shows the result as the code changes.",
     "thumbnail": "/public/media/archive/colde.mp4",
     "url": "/archive/colde/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/colde"
   },
   {
-    "title": "MEBBIE UE4",
+    "title": "FirstPersonBlockout",
     "date": "2017-04-19",
     "labels": [
       "Blender",
       "Unreal Engine 4"
     ],
-    "desc": "A Blender level study and an Unreal Engine 4 first-person experiment.",
+    "desc": "An early first-person level study using Blender and the Unreal Engine 4 template.",
     "thumbnail": "/public/media/archive/mebbie-ue4.mp4",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/mebbie-ue4"
   },
   {
-    "title": "MEBBIE WebGL",
+    "title": "TexturedCube",
     "date": "2017-04-17",
     "labels": [
       "WebGL"
     ],
-    "desc": "A single textured crate spins in WebGL. This was MEBBIE alpha 0.0.03.",
+    "desc": "A WebGL study in texture mapping. A single wooden crate rotates around its vertical axis.",
     "thumbnail": "/public/media/archive/mebbie-webgl.mp4",
     "url": "/archive/mebbie-webgl/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/mebbie-webgl"
   },
   {
-    "title": "Note Sound",
+    "title": "NoteSound",
     "date": "2017-04-08",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Play the piano one note at a time with the original recordings from 2017.",
+    "desc": "A browser piano experiment. Each key plays a separate recording.",
     "thumbnail": "/public/media/archive/note-sound.mp4",
     "url": "/archive/note-sound/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/note-sound"
@@ -239,65 +239,65 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "Plant bombs, clear a path through the bricks and get out of the blast zone.",
+    "desc": "A grid movement exercise with timed bombs, breakable walls and enemies that patrol the maze.",
     "thumbnail": "/public/media/archive/bomberman.mp4",
     "url": "/archive/bomberman/",
     "repositoryUrl": "https://github.com/goesmad/bomberman"
   },
   {
-    "title": "Comems",
+    "title": "ColorPairs",
     "date": "2017-01-17",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Turn over the tiles and find eight pairs of matching colors. Each match raises the stakes.",
+    "desc": "A memory game I made while learning JavaScript. Eight colors appear twice on a shuffled board.",
     "thumbnail": "/public/media/archive/comems.mp4",
     "url": "/archive/comems/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/comems"
   },
   {
-    "title": "Loui",
+    "title": "WordQuiz",
     "date": "2016-12-03",
     "labels": [
       "HTML",
       "CSS"
     ],
-    "desc": "A landing page for a learning concept built around the meaning of a word.",
+    "desc": "A design for a vocabulary quiz built around a definition and a missing word.",
     "thumbnail": "/public/media/archive/loui.mp4",
     "url": "/archive/loui/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/loui"
   },
   {
-    "title": "Messness",
+    "title": "IconsAndLoaders",
     "date": "2016-10-29",
     "labels": [
       "JavaScript"
     ],
-    "desc": "Scroll through a collection of web icons and loading animations.",
+    "desc": "A collection of icons and loading animations I put together while learning CSS.",
     "thumbnail": "/public/media/archive/messness.mp4",
     "url": "/archive/messness/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/messness"
   },
   {
-    "title": "Framey",
+    "title": "FrameColors",
     "date": "2016-10-28",
     "labels": [
       "HTML",
       "CSS"
     ],
-    "desc": "Try the light and dark themes and switch the frame color in this early CSS study.",
+    "desc": "A CSS study in how light and dark backgrounds change the appearance of a colored border.",
     "thumbnail": "/public/media/archive/framey.mp4",
     "url": "/archive/framey/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/framey"
   },
   {
-    "title": "Elishkarl (2016)",
+    "title": "Elishkarl 2016",
     "date": "2016-07-12",
     "labels": [
       "Java",
       "libGDX"
     ],
-    "desc": "A 2016 Elishkarl level built with a hand-drawn tileset and a Tiled map for desktop and Android.",
+    "desc": "An early side-scrolling version of Elishkarl. I drew the tiles and laid out the first level in Tiled.",
     "thumbnail": "/public/media/archive/elishkarl-2016.mp4",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elishkarl-2016"
   },
@@ -307,28 +307,28 @@
     "labels": [
       "JavaScript"
     ],
-    "desc": "A pocket calculator with a monochrome keypad and support for parentheses.",
+    "desc": "A study in keypad layout and arithmetic with nested parentheses.",
     "thumbnail": "/public/media/archive/guidelines-calculator.mp4",
     "url": "/archive/guidelines-calculator/",
     "repositoryUrl": "https://github.com/goesmad/guidelines-calculator"
   },
   {
-    "title": "Engine Goes Dirt",
+    "title": "EngineGoesDirt 2015",
     "date": "2015-06",
     "labels": [
-      "Blender",
-      "Unity"
+      "Design",
+      "Blender"
     ],
-    "desc": "Race through the red canyons of Adreana. An original render from the 2015 design for Engine Goes Dirt.",
+    "desc": "My diploma project. I designed two cars, three tracks and the race interface, then built the scenes in Blender.",
     "thumbnail": "/public/media/archive/engine-goes-dirt.mp4"
   },
   {
-    "title": "The World Is Yours",
+    "title": "TheWorldIsYours",
     "date": "2015-01-31",
     "labels": [
       "After Effects"
     ],
-    "desc": "Words break apart and fill the frame in a red, black and white typography study.",
+    "desc": "A kinetic typography exercise. The words change size and break across the frame in time with a speech.",
     "thumbnail": "/public/media/archive/world-is-yours.mp4"
   },
   {
@@ -337,7 +337,7 @@
     "labels": [
       "After Effects"
     ],
-    "desc": "A little green box tumbles across a white floor.",
+    "desc": "A short animation about weight and timing. A little green box tumbles across the floor.",
     "thumbnail": "/public/media/archive/funnybox.mp4"
   },
   {
@@ -346,7 +346,7 @@
     "labels": [
       "After Effects"
     ],
-    "desc": "Follow a car from a city street into a tunnel and back out at night.",
+    "desc": "A night drive through a miniature city. I built the street and tunnel as separate After Effects compositions.",
     "thumbnail": "/public/media/archive/shame.mp4"
   },
   {
@@ -355,7 +355,7 @@
     "labels": [
       "After Effects"
     ],
-    "desc": "A car cuts through the dark in a five-second study of headlights and type.",
+    "desc": "An experiment with moving type, headlights and a passing car.",
     "thumbnail": "/public/media/archive/loremeo.mp4"
   }
 ]
