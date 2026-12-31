@@ -1,4 +1,5 @@
 const path = require('path');
+const { createHash } = require('node:crypto');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const archive = require('./src/routes/archive.json');
 
@@ -75,6 +76,23 @@ module.exports = {
         historyApiFallback: true
     },
     plugins: [
+        {
+            apply(compiler) {
+                const { Compilation, sources } = compiler.webpack;
+                compiler.hooks.thisCompilation.tap('VersionHomepageBundle', compilation => {
+                    compilation.hooks.processAssets.tap({
+                        name: 'VersionHomepageBundle',
+                        stage: Compilation.PROCESS_ASSETS_STAGE_SUMMARIZE,
+                    }, () => {
+                        const bundle = compilation.getAsset('bundle.js').source.source();
+                        const version = createHash('sha256').update(bundle).digest('hex').slice(0, 12);
+                        compilation.updateAsset('index.html', html => new sources.RawSource(
+                            html.source().toString().replace('/bundle.js', `/bundle.js?v=${version}`)
+                        ));
+                    });
+                });
+            },
+        },
         new CopyWebpackPlugin({
             patterns: [
                 { from: 'src/index.html', to: 'index.html', transform: addConsentAssets },
