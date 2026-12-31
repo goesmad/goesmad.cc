@@ -4,6 +4,8 @@ import Logo  from '../components/Logo.js';
 import Image from '../components/Image.js';
 import Card  from '../components/Card.js';
 
+const projects = archive.filter(({ category }) => category === 'app' || category === 'game');
+
 export default () => {
     const route = { title: goesmad.meta.title };
     document.title = `${route.title}`;
@@ -58,18 +60,18 @@ export default () => {
                         <div className="col">
                             <div className="cards margin-top" ref={cardsRef}>
                                 <Card
-                                    thumbnail="../../public/media/games/engine-goes-dirt-2026.mp4"
-                                    title="EngineGoesDirt 2026"
-                                    date="2026-12-31"
-                                    labels={['Unity', 'Blender']}
-                                    desc="I brought the original cars and Adreana track into Unity for a three-lap race."
-                                />
-                                <Card
                                     thumbnail="../../public/media/games/elishkarl-v5-loop.mp4"
                                     title="Elishkarl 2026"
                                     date="2026-12-28"
                                     labels={['Unity', 'Blender']}
                                     desc="Karl follows his missing sister’s trail through the Silent Woods."
+                                />
+                                <Card
+                                    thumbnail="../../public/media/games/engine-goes-dirt-2026.mp4"
+                                    title="EngineGoesDirt 2026"
+                                    date="2026-12-31"
+                                    labels={['Unity', 'Blender']}
+                                    desc="I brought the original cars and Adreana track into Unity for a three-lap race."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
@@ -140,7 +142,7 @@ export default () => {
                                     labels={['Javascript', 'node.js', 'socket.io']}
                                     desc="I built this version to experiment with synchronizing ships and projectiles over a network."
                                 />
-                                {archive.map(project => <Card key={project.thumbnail} {...project} />)}
+                                {projects.map(project => <Card key={project.thumbnail} {...project} />)}
                             </div>
                         </div>
                     </div>

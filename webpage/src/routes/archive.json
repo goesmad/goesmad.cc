@@ -1,6 +1,7 @@
 [
   {
     "title": "Bloodmelt",
+    "category": "game",
     "date": "2020-04-03",
     "labels": [
       "JavaScript"
@@ -12,6 +13,7 @@
   },
   {
     "title": "TiltSensor",
+    "category": "app",
     "date": "2019-10-20",
     "labels": [
       "Android",
@@ -23,6 +25,7 @@
   },
   {
     "title": "KarlGoesMad",
+    "category": "game",
     "date": "2019-07-02",
     "labels": [
       "JavaScript"
@@ -33,6 +36,7 @@
   },
   {
     "title": "CrowsGoesMad 2019",
+    "category": "game",
     "date": "2019-03-03",
     "labels": [
       "JavaScript"
@@ -43,6 +47,7 @@
   },
   {
     "title": "KeywordChatbot",
+    "category": "app",
     "date": "2018-11-02",
     "labels": [
       "JavaScript"
@@ -53,6 +58,7 @@
   },
   {
     "title": "PageLayoutEditor",
+    "category": "app",
     "date": "2018-10-28",
     "labels": [
       "JavaScript"
@@ -63,6 +69,7 @@
   },
   {
     "title": "SpaceGoesMad 2018",
+    "category": "game",
     "date": "2018-03",
     "labels": [
       "JavaScript"
@@ -74,6 +81,7 @@
   },
   {
     "title": "MyLittleBars",
+    "category": "design",
     "date": "2017-11-30",
     "labels": [
       "JavaScript"
@@ -84,6 +92,7 @@
   },
   {
     "title": "DragMap",
+    "category": "app",
     "date": "2017-09-10",
     "labels": [
       "JavaScript"
@@ -94,6 +103,7 @@
   },
   {
     "title": "QuickMath",
+    "category": "game",
     "date": "2017-07-01",
     "labels": [
       "JavaScript"
@@ -104,6 +114,7 @@
   },
   {
     "title": "RotatingGate",
+    "category": "game",
     "date": "2017-06-24",
     "labels": [
       "JavaScript"
@@ -114,6 +125,7 @@
   },
   {
     "title": "DepthNavigation",
+    "category": "design",
     "date": "2017-06-13",
     "labels": [
       "JavaScript"
@@ -124,6 +136,7 @@
   },
   {
     "title": "Bubbles",
+    "category": "design",
     "date": "2017-06-10",
     "labels": [
       "JavaScript"
@@ -134,6 +147,7 @@
   },
   {
     "title": "CSS Animated Backgrounds",
+    "category": "design",
     "date": "2017-06-01",
     "labels": [
       "CSS"
@@ -144,6 +158,7 @@
   },
   {
     "title": "HTML Speedrun One",
+    "category": "design",
     "date": "2017-06-01",
     "labels": [
       "HTML",
@@ -155,6 +170,7 @@
   },
   {
     "title": "HTML Speedrun Two",
+    "category": "design",
     "date": "2017-06-01",
     "labels": [
       "HTML",
@@ -166,6 +182,7 @@
   },
   {
     "title": "RadialLines",
+    "category": "design",
     "date": "2017-05-27",
     "labels": [
       "CSS"
@@ -176,6 +193,7 @@
   },
   {
     "title": "LiveCodeEditor",
+    "category": "app",
     "date": "2017-05-18",
     "labels": [
       "JavaScript"
@@ -186,6 +204,7 @@
   },
   {
     "title": "FirstPersonBlockout",
+    "category": "game",
     "date": "2017-04-19",
     "labels": [
       "Blender",
@@ -196,6 +215,7 @@
   },
   {
     "title": "TexturedCube",
+    "category": "design",
     "date": "2017-04-17",
     "labels": [
       "WebGL"
@@ -206,6 +226,7 @@
   },
   {
     "title": "NoteSound",
+    "category": "app",
     "date": "2017-04-08",
     "labels": [
       "JavaScript"
@@ -216,6 +237,7 @@
   },
   {
     "title": "Bomberman",
+    "category": "game",
     "date": "2017-02-11",
     "labels": [
       "JavaScript"
@@ -226,6 +248,7 @@
   },
   {
     "title": "ColorPairs",
+    "category": "game",
     "date": "2017-01-17",
     "labels": [
       "JavaScript"
@@ -236,6 +259,7 @@
   },
   {
     "title": "WordQuiz",
+    "category": "design",
     "date": "2016-12-03",
     "labels": [
       "HTML",
@@ -247,6 +271,7 @@
   },
   {
     "title": "IconsAndLoaders",
+    "category": "design",
     "date": "2016-10-29",
     "labels": [
       "JavaScript"
@@ -257,6 +282,7 @@
   },
   {
     "title": "FrameColors",
+    "category": "design",
     "date": "2016-10-28",
     "labels": [
       "HTML",
@@ -268,6 +294,7 @@
   },
   {
     "title": "Elishkarl 2016",
+    "category": "game",
     "date": "2016-07-12",
     "labels": [
       "Java",
@@ -279,6 +306,7 @@
   },
   {
     "title": "Calculator",
+    "category": "app",
     "date": "2016-07-03",
     "labels": [
       "JavaScript"
@@ -289,6 +317,7 @@
   },
   {
     "title": "EngineGoesDirt 2015",
+    "category": "design",
     "date": "2015-06",
     "labels": [
       "Design",
@@ -299,6 +328,7 @@
   },
   {
     "title": "TheWorldIsYours",
+    "category": "video",
     "date": "2015-01-31",
     "labels": [
       "After Effects"
@@ -307,6 +337,7 @@
   },
   {
     "title": "Funnybox",
+    "category": "video",
     "date": "2014-09-01",
     "labels": [
       "After Effects"
@@ -315,6 +346,7 @@
   },
   {
     "title": "Shame",
+    "category": "video",
     "date": "2014-08-31",
     "labels": [
       "After Effects"
@@ -323,6 +355,7 @@
   },
   {
     "title": "Loremeo",
+    "category": "video",
     "date": "2014-08-16",
     "labels": [
       "After Effects"
@@ -331,53 +364,62 @@
   },
   {
     "title": "Trzeba żyć",
+    "category": "video",
     "date": "2014-01-02",
     "thumbnail": "/public/media/archive/trzeba-zyc.mp4"
   },
   {
     "title": "Venoms",
+    "category": "art",
     "date": "2013-11-05",
     "thumbnail": "/public/media/art/venoms.mp4",
     "url": "/public/media/art/venoms.jpg"
   },
   {
     "title": "Never Regret",
+    "category": "art",
     "date": "2013-07-10",
     "thumbnail": "/public/media/art/never-regret.mp4",
     "url": "/public/media/art/never-regret.jpg"
   },
   {
     "title": "The Possibility of Getting Better",
+    "category": "art",
     "date": "2013-07-08",
     "thumbnail": "/public/media/art/the-possibility-of-getting-better.mp4",
     "url": "/public/media/art/the-possibility-of-getting-better.jpg"
   },
   {
     "title": "Pizza Photomontage",
+    "category": "art",
     "date": "2013-06-21",
     "thumbnail": "/public/media/art/pizza-photomontage.mp4",
     "url": "/public/media/art/pizza-photomontage.jpg"
   },
   {
     "title": "Quote Series: Heart",
+    "category": "art",
     "date": "2013-04-25",
     "thumbnail": "/public/media/art/quote-series-heart.mp4",
     "url": "/public/media/art/quote-series-heart.jpg"
   },
   {
     "title": "Winter Tree",
+    "category": "art",
     "date": "2012-12-23",
     "thumbnail": "/public/media/art/winter-tree.mp4",
     "url": "/public/media/art/winter-tree.jpg"
   },
   {
     "title": "Good Stuff Never Gets Old",
+    "category": "art",
     "date": "2012-12-14",
     "thumbnail": "/public/media/art/good-stuff-never-gets-old.mp4",
     "url": "/public/media/art/good-stuff-never-gets-old.jpg"
   },
   {
     "title": "Happiness",
+    "category": "video",
     "date": "2010-10-28",
     "thumbnail": "/public/media/archive/happiness-2010.mp4"
   }
