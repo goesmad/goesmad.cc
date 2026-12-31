@@ -1,4 +1,5 @@
 import React from 'react';
+import './Label.scss';
 
 export default (props) => {
     const slug = props.type.toLowerCase().replace(/[^a-z0-9]/g, '');
