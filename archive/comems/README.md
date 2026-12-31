@@ -1,4 +1,4 @@
-# ColorPairs
+# MemoryGame
 
 The January 18, 2017 build of Memory. Match all eight pairs of colors to see the victory screen. Click it to start again.
 

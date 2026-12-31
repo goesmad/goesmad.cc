@@ -1,6 +1,6 @@
 [
   {
-    "title": "Bloodmelt",
+    "title": "Bloodmelt 2020",
     "category": "game",
     "date": "2020-04-03",
     "labels": [
@@ -252,7 +252,7 @@
     "repositoryUrl": "https://github.com/goesmad/bomberman"
   },
   {
-    "title": "ColorPairs",
+    "title": "MemoryGame",
     "category": "game",
     "date": "2017-01-18",
     "labels": [
@@ -298,7 +298,7 @@
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/framey"
   },
   {
-    "title": "Elishkarl 2016",
+    "title": "Bloodmelt 2016",
     "category": "game",
     "date": "2016-07-12",
     "labels": [
@@ -307,6 +307,7 @@
     ],
     "desc": "An early side-scrolling version. I drew the tiles and built the first level in Tiled.",
     "thumbnail": "/public/media/archive/elishkarl-2016.mp4",
+    "url": "/archive/bloodmelt/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elishkarl-2016"
   },
   {
