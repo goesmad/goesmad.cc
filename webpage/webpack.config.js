@@ -70,6 +70,14 @@ module.exports = {
                 },
                 { from: 'public/whatif', to: 'whatif' },
                 // Keep each standalone game readable in View Source.
+                {
+                    from: '../archive', to: 'archive', info: { minimized: true },
+                    filter: file => {
+                        const rel = path.relative(path.resolve(__dirname, '../archive'), file);
+                        const project = rel.split(path.sep)[0];
+                        return !['elishkarl-2016', 'mebbie-ue4'].includes(project) && !rel.endsWith('.md');
+                    }
+                },
                 { from: 'games', to: '.', info: { minimized: true } },
                 { from : '.htaccess', to: '.' }
             ],

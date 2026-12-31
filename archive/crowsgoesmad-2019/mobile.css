@@ -1,0 +1,164 @@
+#crowsgoesmad .hud .ammo .string,
+#crowsgoesmad .hud .stage .string,
+#crowsgoesmad .hud .score .string {
+	width: 95px;
+	height: 25px;
+	margin-right: 25px;
+	background-image: url(images/small/hud-string.png);
+}
+
+#crowsgoesmad .hud .ammo .bullets {
+	width: 55px;
+	height: 25px;
+	background-image: url(images/small/bullets.png);
+}
+
+#crowsgoesmad .hud .ammo .bullets[max='2'] {
+	width: 35px;
+}
+
+#crowsgoesmad .hud .ammo .bullets[max='4'] {
+	width: 75px;
+}
+
+#crowsgoesmad .hud .ammo .bullets[max='5'] {
+	width: 95px;
+}
+
+#crowsgoesmad .hud .value .num,
+#crowsgoesmad .hud .divider {
+	width: 15px;
+	height: 25px;
+	background-image: url(images/small/numbers.png);
+}
+
+#crowsgoesmad .hud .value .num:not(:last-of-type),
+#crowsgoesmad .hud .divider {
+	margin-right: 5px;
+}
+
+#crowsgoesmad .hud .divider {
+	background-position-y: -1000%;
+}
+
+#crowsgoesmad .hud .ammo .string,
+#crowsgoesmad .hud .stage .string,
+#crowsgoesmad .hud .score .string {
+	width: 95px;
+	height: 25px;
+	margin-right: 25px;
+	background-image: url(images/small/hud-string.png);
+}
+
+#crowsgoesmad .hud .ammo .bullets {
+	width: 55px;
+	height: 25px;
+	background-image: url(images/small/bullets.png);
+}
+
+#crowsgoesmad .value .num,
+#crowsgoesmad .divider {
+	width: 15px;
+	height: 25px;
+	background-image: url(images/small/numbers.png);
+}
+
+#crowsgoesmad .nav-wrap .nav-button {
+	width: 290px;
+	height: 70px;
+	background-image: url(images/small/buttons.png);
+	background-size: 290px;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-item > div:first-child {
+	width: 120px;
+	height: 25px;
+	margin-right: 30px;
+	background-image: url(images/small/lost-labels.png);
+	background-size: 120px;
+	margin-bottom: 10px;
+}
+
+#crowsgoesmad .value .num[value='%'] {
+	background-image: url(images/small/percent.png);
+	height: 20px;
+	width: 20px;
+	margin-top: 5px;
+}
+
+#crowsgoesmad .sound-ask-wrap .enable-sound-button,
+#crowsgoesmad .sound-ask-wrap .disable-sound-button {
+	display: block;
+	width: 290px;
+	height: 70px;
+	margin: 0 auto;
+	background-image: url(images/small/buttons.png);
+	background-size: 290px;
+	background-position-y: -200%;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-divider {
+	height: 5px;
+	margin: 5px 0 15px;
+}
+
+#crowsgoesmad .value .num:not(:last-of-type),
+#crowsgoesmad .divider {
+	margin-right: 5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap {
+	padding: 25px;
+	margin: 5px 5px 15px 5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-borders .nav-lost-stat-border-top, #crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-borders .nav-lost-stat-border-bottom {
+	width: calc(100% - 10px);
+	height: 5px;
+	left: 5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-borders .nav-lost-stat-border-top {
+	top: -5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-borders .nav-lost-stat-border-bottom {
+	bottom: -5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-borders .nav-lost-stat-border-left, #crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-borders .nav-lost-stat-border-right {
+	width: 5px;
+	height: calc(100% - 10px);
+	top: 5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-borders .nav-lost-stat-border-right {
+	right: -5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-lost-stat-wrap .nav-lost-stat-borders .nav-lost-stat-border-left {
+	left: -5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-button.nav-button-again::before, #crowsgoesmad .nav-wrap .nav-button.nav-button-again::after {
+	width: calc(100% - 10px);
+	height: calc(100% + 10px);
+	top: -5px;
+	left: 5px;
+}
+
+#crowsgoesmad .nav-wrap .nav-button.nav-button-again::after {
+	width: calc(100% + 10px);
+	height: calc(100% - 10px);
+	top: 5px;
+	left: -5px;
+}
+
+#crowsgoesmad .sound-ask-wrap .disable-sound-button {
+	margin-top: 10px;
+	background-position-y: -300%;
+}
+
+#crowsgoesmad .divider {
+	background-position-y: -1000%;
+}

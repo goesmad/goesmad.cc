@@ -1,3 +1,4 @@
+import archive from './archive.json';
 import React, { useLayoutEffect, useRef } from 'react';
 import Logo  from '../components/Logo.js';
 import Image from '../components/Image.js';
@@ -131,6 +132,7 @@ export default () => {
                                     labels={['Javascript', 'node.js', 'socket.io']}
                                     desc="A 2D online multiplayer space shooter prototype with a custom engine. On hold."
                                 />
+                                {archive.map(project => <Card key={project.thumbnail} {...project} />)}
                             </div>
                         </div>
                     </div>

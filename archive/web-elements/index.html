@@ -1,0 +1,31 @@
+<html>
+<head>
+
+<title>WEB Elements | HTML CSS JS</title>
+<meta http-equiv='parent-type' parent='text/html; charset=utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=no'>
+<link rel='stylesheet' href='beautie.css'>
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+
+</head>
+<body>
+    
+    <viewport>
+    
+        <holder style="height:100%"><background id="yod"><div class="parent"></div></background></holder>
+        <script>
+        const rays = document.querySelector('.parent');
+        for (let i=0; i<120; i++) {
+            const ray = document.createElement('div');
+            ray.className = 'stripe';
+            ray.style.transform = 'translateY(-100%) rotate(' + i*3 + 'deg)';
+            rays.appendChild(ray);
+        }
+        </script>
+        
+    </viewport>
+
+<script type='text/javascript' src='wisey.js'></script>
+
+</body>
+</html>

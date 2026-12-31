@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.0" orientation="orthogonal" renderorder="right-down" width="40" height="10" tilewidth="96" tileheight="96" nextobjectid="13">
+ <tileset firstgid="1" name="etg-gfx_01_tiled-export_" tilewidth="96" tileheight="96" tilecount="20" columns="4">
+  <image source="../../../gfx/etg-gfx_01_tiled-export_.png" width="384" height="480"/>
+ </tileset>
+ <layer name="background" width="40" height="10">
+  <data encoding="base64" compression="zlib">
+   eJzjYGBg4BjFo3gUj+JRPIpJxAAxiQyB
+  </data>
+ </layer>
+ <layer name="scenery" width="40" height="10">
+  <data encoding="base64" compression="zlib">
+   eJxjYBgFo2BoAkYgZgJi5oF2CA7ACsRsQMw+0A7BATiBmAuIuXHIC9DRLch2ikDZvEDMB8T8RKglF/DQAAsCsRAQC1PBLJZBjgF1BQNL
+  </data>
+ </layer>
+ <objectgroup name="ground">
+  <object id="6" x="0" y="768" width="3840" height="192"/>
+ </objectgroup>
+ <objectgroup name="boxes">
+  <object id="8" x="1152" y="672" width="96" height="96"/>
+  <object id="9" x="1248" y="672" width="96" height="96"/>
+  <object id="10" x="2208" y="576" width="96" height="96"/>
+  <object id="11" x="2208" y="672" width="96" height="96"/>
+  <object id="12" x="2304" y="672" width="96" height="96"/>
+ </objectgroup>
+</map>

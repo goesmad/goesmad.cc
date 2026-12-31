@@ -1,0 +1,199 @@
+* {
+    user-select: none;
+    image-rendering: pixelated;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    background: #060609;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.frame {
+    display: flex;
+    width: calc( 48px * 16 );
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-wrap: wrap;
+    border: 20px solid #0b0b0e;
+    border-radius: 4px;
+}
+
+.hud {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    width: calc( 48px * 16 );
+    pointer-events: none;
+    background: #0b0b0e;
+    color: #fff;
+    padding-bottom: 20px;
+}
+
+.hud div {
+    position: relative;
+    top: 1px;
+    padding: 2px 40px;
+}
+
+.hud .time { left: 24px; }
+
+.hud .points { text-align: center; }
+
+.hud .stage { right: 24px; }
+
+.hud .lifes_left { left: -48px; }
+
+.hud_heading, .hud_value {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.game {
+    min-width: calc( 48px * 16 );
+    min-height: calc( 48px * 9 );
+    background: #0b0b0e;
+    overflow: hidden;
+}
+
+#viewport {
+    position: relative;
+    width: calc( 48px * 37 );
+    transition: all 600ms ease;
+}
+
+.tile {
+    display: inline-block;
+    position: relative;
+    width: 48px;
+    height: 48px;
+    background: #0b0b0e url('images/tile_grass.png');
+    background-size: 48px;
+    z-index: 0;
+}
+
+.wall { background: #0b0b0e url('images/tile_wall.png'); }
+
+.brick { background: #0b0b0e url('images/tile_brick.png'); }
+
+#player {
+    width: 48px;
+    height: 48px;
+    position: absolute;
+    top: 48px;
+    left: 48px;
+    background: url(images/tile_player2.png);
+    z-index: 50;
+    transition: all 200ms ease-out;
+}
+
+#player.moving { animation: player_moving 600ms; }
+
+@keyframes player_moving {
+    
+    0% { background: url(images/tile_player2.png); }
+    13% { background: url(images/tile_player3.png); }
+    28% { background: url(images/tile_player4.png); }
+    43% { background: url(images/tile_player3.png); }
+    58% { background: url(images/tile_player2.png); }
+    73% { background: url(images/tile_player1.png); }
+    88% { background: url(images/tile_player0.png); }
+    100% { background: url(images/tile_player1.png); }
+    
+}
+
+.bomb {
+    position: absolute;
+    background: url('images/tile_bomb.png');
+    z-index: 40;
+    animation: bomb_counting 2000ms infinite;
+}
+
+@keyframes bomb_counting {
+ 
+    0% { transform: scale(1.00); }
+    25% { transform: scale(1.25); }
+    50% { transform: scale(1.00); }
+    75% { transform: scale(1.50); }
+    99% { transform: scale(0.99); }
+    
+}
+
+.wall, .brick {
+    box-shadow:
+        inset -1px -1px 0px 1px rgba(0, 0, 0, 0.4),
+        inset 1px 1px 0px 1px rgba(255, 255, 255, 0.05);
+}
+
+.falling { animation: bricks_falling 300ms; }
+
+@keyframes bricks_falling {
+    
+    0% { background: url(images/tile_brick_falling0.png); }
+    25% { background: url(images/tile_brick_falling1.png); }
+    50% { background: url(images/tile_brick_falling2.png); }
+    75% { background: url(images/tile_brick_falling3.png); }
+    100% { background: url(images/tile_brick_falling4.png); }
+    
+}
+
+.shadow {
+    box-shadow:
+        inset -1px -1px 0px 1px rgba(0, 0, 0, 0.4),
+        inset 1px 1px 0px 1px rgba(255, 255, 255, 0.05),
+        inset 0px -8px 0px 0px rgba(0, 0, 0, 0.4);
+}
+
+.powerup {
+    width: 48px;
+    height: 48px;
+    position: absolute;
+    z-index: 40;
+    animation: powerup_bouncing 2000ms infinite;
+}
+
+@keyframes powerup_bouncing {
+ 
+    0% { transform: scale(1.00); }
+    50% { transform: scale(1.25); }
+    99% { transform: scale(0.99); }
+    
+}
+
+#bomb_power { background: url(images/tile_powerup_bomb_power_.png); }
+
+#bomb_amount { background: url(images/tile_powerup_bomb_amount_.png); }
+
+.enemy_alpha {
+    position: absolute;
+    background: url(images/tile_enemy_alpha2.png);
+    transition: all 400ms ease-out;
+    animation: enemy_alpha_moving 800ms infinite;
+}
+
+@keyframes enemy_alpha_moving {
+    
+    0% { background: url(images/tile_enemy_alpha2.png); }
+    13% { background: url(images/tile_enemy_alpha3.png); }
+    28% { background: url(images/tile_enemy_alpha4.png); }
+    43% { background: url(images/tile_enemy_alpha3.png); }
+    58% { background: url(images/tile_enemy_alpha2.png); }
+    73% { background: url(images/tile_enemy_alpha1.png); }
+    88% { background: url(images/tile_enemy_alpha0.png); }
+    100% { background: url(images/tile_enemy_alpha1.png); }
+    
+}
+
+
+
+
+
+
+

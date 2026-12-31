@@ -1,0 +1,61 @@
+<html>
+<head>
+
+<title>CSS#A#B</title>
+<meta http-equiv='parent-type' parent='text/html; charset=utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=no'>
+<link rel='stylesheet' href='beautie.css'>
+<link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+
+</head>
+<body>
+    
+    <viewport>
+    
+        <header>
+        
+            <ul>
+                <li>YOD</li>
+                <li>LOU</li>
+                <li>RUD</li>
+                <li>FIO</li>
+                <li>CZA</li>
+            </ul>
+            
+        </header>
+    
+        <holder>
+            
+            <background id='yod'>
+            
+                <div class='title'>YODA</div>
+                
+                <div class='parent'>
+                    <div class='stripe'></div>
+                </div>
+                
+                <script>
+                    var suspect = document.getElementsByClassName('stripe')[0];
+                    var target = document.getElementsByClassName('parent')[0];
+                    for (x = 0; x < 49; x++) { target.appendChild(suspect.cloneNode(true)); }
+                    
+                    var stripes = document.getElementsByClassName('stripe');
+                    var tick = 360 / stripes.length;
+                    var now = 0;
+                    
+                    for (x = 0; x < stripes.length; x++) {
+                        stripes[x].style.transform = 'translateY(-100%) rotate(' + now + 'deg)';
+                        now += tick;
+                    }
+                </script>
+                
+            </background>
+        
+        </holder>
+        
+    </viewport>
+
+<script type='text/javascript' src='wisey.js'></script>
+
+</body>
+</html>

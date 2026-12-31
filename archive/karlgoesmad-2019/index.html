@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Karl Goes Mad</title>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<link href="https://fonts.googleapis.com/css?family=Lora:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="style/desktop.css">
+    <link rel="icon" sizes="256x256" href="images/favicon.png" type="image/x-icon">
+<style>.info-wrapper{display:none!important}</style>
+</head>
+<body>
+    <div class="page-wrapper">
+		<div class="cursor"></div>
+		<div class="info-wrapper">
+			<span>fps.fpsCalculated: <span class="fps-wrapper info-value"></span></span>
+			<span>player.posX: <span class="playerPosX info-value"></span></span>
+			<span>player.posY: <span class="playerPosY info-value"></span></span>
+			<span>player.absolutePosX: <span class="playerAbsolutePosX info-value"></span></span>
+			<span>player.absolutePosY: <span class="playerAbsolutePosY info-value"></span></span>
+		</div>
+		<div class="hud">
+			<div class="time">
+				<span>Time survived</span>
+				<span><span class="time-m">0</span>:<span class="time-s">00</span></span>
+			</div>
+			<div class="location">Bloodhound prison</div>
+			<div class="health-wrapper">
+				<div class="health-icon"></div>
+				<div class="health-bar">
+					<div class="health-fill"></div>
+				</div>
+			</div>
+			<div class="equipment-chosen-wrapper">
+				<div class="equipment-chosen-slot">
+					<div class="equipment-key">1</div>
+				</div>
+				<div class="equipment-chosen-slot equipment-chosen-slot-active">
+					<div class="equipment-key">2</div>
+				</div>
+				<div class="equipment-chosen-slot">
+					<div class="equipment-key">3</div>
+				</div>
+				<div class="equipment-chosen-slot">
+					<div class="equipment-key">4</div>
+				</div>
+				<div class="equipment-chosen-slot">
+					<div class="equipment-key">5</div>
+				</div>
+			</div>
+			<div class="ammo-wrapper">
+				<div class="ammo-weapon-label"></div>
+				<div class="ammo-loaded"></div>
+				<div class="ammo-clip"></div>
+			</div>
+		</div>
+		<div class="shadow"></div>
+		<div class="darkness"></div>
+        <canvas></canvas>
+			<script src="functions/init.js"></script>
+			<script src="functions/fps.js"></script>
+			<script src="functions/display.js"></script>
+			<script src="functions/cursor.js"></script>
+			<script src="functions/keyboard.js"></script>
+			<script src="functions/hud.js"></script>
+			<script src="functions/player.js"></script>
+			<script src="functions/map.js"></script>
+			<script src="functions/collision.js"></script>
+			<script src="functions/loop.js"></script>
+    </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<html style="background: #f7f7f7;"><head>
+
+<title>calc</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no" />
+<link rel="stylesheet" href="style_calc_.css">
+
+
+
+</head>
+<body>
+
+<div style="background: transparent; position: relative;">
+<a name="who"></a>
+
+<div class="grid">
+<div class="pocket">
+
+<form name="calc" >
+<input type="textfield" name="ans" value="" disabled>
+<br />
+<input type="reset" value="C" id="clear"><input type="button" value="*" onClick="document.calc.ans.value+='*'"><input type="button" value="/" onClick="document.calc.ans.value+='/'"><input type="button" value="+" onClick="document.calc.ans.value+='+'">
+<br />
+<input type="button" value="7" onClick="document.calc.ans.value+='7'"><input type="button" value="8" onClick="document.calc.ans.value+='8'"><input type="button" value="9" onClick="document.calc.ans.value+='9'"><input type="button" value="-" onClick="document.calc.ans.value+='-'">
+<br />
+<input type="button" value="4" onClick="document.calc.ans.value+='4'"><input type="button" value="5" onClick="document.calc.ans.value+='5'"><input type="button" value="6" onClick="document.calc.ans.value+='6'"><input type="button" value="(" onClick="document.calc.ans.value+='('">
+<br />
+<input type="button" value="1" onClick="document.calc.ans.value+='1'"><input type="button" value="2" onClick="document.calc.ans.value+='2'"><input type="button" value="3" onClick="document.calc.ans.value+='3'"><input type="button" value=")" onClick="document.calc.ans.value+=')'">
+<br />
+<input type="button" value="0" onClick="document.calc.ans.value+='0'"><input type="button" value="." onClick="document.calc.ans.value+='.'"><input type="button" value="=" onClick="calculate()" id="enter">
+
+</form>
+
+</div>
+
+</div>
+</div>
+
+
+
+
+
+<script>
+function calculate() {
+    const field = document.calc.ans;
+    if (!field.value) return;
+    try {
+        if (!/^[0-9+*/(). -]+$/.test(field.value)) throw Error();
+        const value = Function("return (" + field.value + ")")();
+        field.value = Number.isFinite(value) ? value : "";
+    } catch { field.value = ""; }
+}
+</script></body></html>

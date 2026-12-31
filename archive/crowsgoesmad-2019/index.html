@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>Crows Goes Mad</title>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+    <meta name="description" content="Crows Goes Mad">
+    <meta name="keywords" content="keywords">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#ff0066">
+    <link rel="stylesheet" type="text/css" href="display.css">
+    <link rel="icon" sizes="32x32" href="images/large/favicon.png" type="image/x-icon">
+    <meta name="music" content="Chiptune Adventures by Juhani Junkala">
+</head>
+<body>
+    <div id="crowsgoesmad" class="preload" nav="menu">
+		<div class="ffx-wrap">
+			<div class="ffx-scanlines"></div>
+			<div class="ffx-noise"></div>
+		</div>
+		
+		<div class="screen-too-small"></div>
+		
+		<div class="sound-ask">
+			<div class="sound-ask-wrap">
+				<div class="enable-sound-button"></div>
+				<div class="disable-sound-button"></div>
+			</div>
+		</div>
+		
+		<div class="intro-logo">
+			<div class="logo-wrap">
+				<div class="logo"></div>
+			</div>
+		</div>
+		
+		<div class="nav">
+			<div class="nav-home">
+				<div class="nav-wrap">
+					<div class="nav-button nav-button-start"></div>
+				</div>
+			</div>
+			<div class="nav-lost">
+				<div class="nav-wrap">
+					<div class="nav-lost-stat-wrap">
+						<div class="nav-lost-stat-borders">
+							<div class="nav-lost-stat-border-top"></div>
+							<div class="nav-lost-stat-border-right"></div>
+							<div class="nav-lost-stat-border-bottom"></div>
+							<div class="nav-lost-stat-border-left"></div>
+						</div>
+						<div class="nav-lost-stat-content">
+							<div class="nav-lost-stat-item">
+								<div class="nav-lost-stat-label-stage"></div>
+								<div class="nav-lost-stat-value-stage value"></div>
+							</div>
+							<div class="nav-lost-stat-item">
+								<div class="nav-lost-stat-label-hits"></div>
+								<div class="nav-lost-stat-value-hits value"></div>
+							</div>
+							<div class="nav-lost-stat-item">
+								<div class="nav-lost-stat-label-aim"></div>
+								<div class="nav-lost-stat-value-aim value"></div>
+							</div>
+							
+							<div class="nav-lost-stat-divider"></div>
+							
+							<div class="nav-lost-stat-item">
+								<div class="nav-lost-stat-label-score"></div>
+								<div class="nav-lost-stat-value-score value"></div>
+							</div>
+							<div class="nav-lost-stat-item">
+								<div class="nav-lost-stat-label-best"></div>
+								<div class="nav-lost-stat-value-best value"></div>
+							</div>
+						</div>
+					</div>
+					<div class="nav-button nav-button-again"></div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="hud">
+			<div class="ammo">
+				<div class="string"></div>
+				<div class="bullets"></div>
+			</div>
+			<div class="stage">
+				<div class="string"></div>
+				<div class="value">
+					<div class="num" value="1"></div>
+					<div class="divider"></div>
+					<div class="num" value="1"></div>
+					<div class="num" value="0" style="display: none;"></div>
+				</div>
+			</div>
+			<div class="score">
+				<div class="string"></div>
+				<div class="value">
+					<div class="num" value="0"></div>
+					<div class="num" value="0"></div>
+					<div class="num" value="0"></div>
+					<div class="num" value="0"></div>
+					<div class="num" value="0"></div>
+					<div class="num" value="0"></div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="scene">
+			<div class="grid"></div>
+			<div class="foreground">
+				<div class="plants-ground-wrap">
+					<div class="plants" growth="0"></div>
+					<div class="ground"></div>
+				</div>
+				<div class="fill"></div>
+			</div>
+			<canvas></canvas>
+			<div class="scarecrow" dir="left" activity="false"></div>
+			<div class="background">
+				<div class="clouds">
+					<div class="clouds-front">
+						<div class="cloud cloud-front-a"></div>
+						<div class="cloud cloud-front-b"></div>
+						<div class="cloud cloud-front-c"></div>
+					</div>
+					<div class="clouds-back">
+						<div class="cloud cloud-back-a"></div>
+						<div class="cloud cloud-back-b"></div>
+						<div class="cloud cloud-back-c"></div>
+					</div>
+				</div>
+				<div class="sun-wrapper">
+					<div class="sun"></div>
+				</div>
+				<div class="glow">
+					<div class="glow-part"></div>
+					<div class="glow-part"></div>
+					<div class="glow-part"></div>
+				</div>
+			</div>
+		</div>
+		
+		<div class="crosshair"></div>
+		
+		<div class="logo-trigger"></div>
+		<div class="music-trigger"></div>
+        
+		<script src="system.js"></script>
+    </div>
+</body>
+</html>

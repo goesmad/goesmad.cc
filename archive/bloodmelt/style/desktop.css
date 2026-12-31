@@ -1,0 +1,480 @@
+/* general */
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+* {
+	user-select: none;
+	cursor: none;
+	outline: none;
+}
+
+html,
+body {
+    font-family: 'Roboto Slab', 'Lucida Sans Unicode', 'Lucida Grande', sans-serif;
+    font-size: 8px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: #ffffff;
+    line-height: 1.5rem;
+}
+
+body {
+	margin: 0;
+	background: #0c0c14;
+}
+
+
+
+/* viewport */
+
+.viewport {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    z-index: 0;
+    font-size: 1rem;
+}
+
+
+
+/* canvas */
+
+.viewport canvas {
+    display: block;
+    margin: 0 auto;
+    z-index: 10;
+	/*
+    background: url(../images/background.png);
+    background-size: cover;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+	*/
+    transform: translate3d(0, 0, 0);
+}
+
+
+
+/* info, footer */
+
+.viewport .info-wrapper,
+.viewport .info-footer {
+    display: block;
+    width: calc(50% - 1rem);
+    height: 2rem;
+    margin-left: 1rem;
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    z-index: 999999;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: .2em;
+    line-height: 2rem;
+}
+
+.viewport .info-footer {
+	margin-left: 0;
+	margin-right: 1rem;
+    top: calc(100% - 3rem);
+    left: 50%;
+    text-align: right;
+}
+
+.viewport .info-wrapper > span,
+.viewport .info-footer > span {
+    display: inline-block;
+}
+
+.viewport .info-wrapper > span:not(:last-child),
+.viewport .info-footer > span:not(:last-child) {
+    margin-right: 1rem;
+}
+
+.viewport .info-wrapper > span > span,
+.viewport .info-footer > span > span {
+    display: inline-block;
+    min-width: 2.5rem;
+    margin-left: .25rem;
+}
+
+
+
+/* key debug */
+
+.viewport .key-debug-wrapper {
+    display: block;
+    width: calc(50% - 1rem);
+    height: 2rem;
+    margin-right: 1rem;
+    position: absolute;
+    top: 1rem;
+    left: 50%;
+    z-index: 999999;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: .2em;
+    line-height: 2rem;
+    text-align: right;
+}
+
+.viewport .key-debug-wrapper > span {
+    display: inline-block;
+    opacity: .2;
+    transition: opacity 1s ease;
+}
+
+.viewport .key-debug-wrapper > span:not(:last-child) {
+    margin-right: .5rem;
+}
+
+.viewport .key-debug-wrapper > span.active {
+    opacity: 1;
+    transition: opacity .1s ease;
+}
+
+
+
+/* cursor */
+
+.viewport .cursor {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    box-sizing: border-box;
+    position: absolute;
+    border: .25rem solid #ffffff;
+    border-radius: 2rem;
+    z-index: 999999;
+    transform: translate(-50%, -50%);
+	pointer-events: none;
+}
+
+
+
+/* hud */
+
+.viewport .hud {
+    display: block;
+    width: calc(100% - 20rem);
+    height: calc(100% - 20rem);
+    margin: 10rem 10rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.viewport .hud .status {
+    display: block;
+    width: 100%;
+    height: 10rem;
+    position: absolute;
+    top: calc(100% - 10rem);
+    left: 0;
+}
+
+.viewport .hud .status .status-divider {
+    display: block;
+    width: 1px;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    background: #606070;
+    background: linear-gradient(transparent, #606070, transparent);
+}
+
+.viewport .hud .status .status-left-wrapper {
+    display: block;
+    width: calc(50% - 7.5rem);
+    height: 10rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.viewport .hud .status .status-left-wrapper .status-weapon-wrapper {
+    display: block;
+    width: calc(100% - 10rem);
+    height: 8rem;
+    box-sizing: border-box;
+    padding-top: 2.5rem;
+    padding-bottom: 2rem;
+    padding-right: 2rem;
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    line-height: 1.75rem;
+    text-align: right;
+}
+
+.viewport .hud .status .status-left-wrapper .status-weapon-wrapper > span {
+    display: block;
+    width: 100%;
+    height: 1.75rem;
+}
+
+.viewport .hud .status .status-left-wrapper .status-weapon-wrapper > span.status-weapon-class {
+    display: block;
+    font-size: 1rem;
+    color: #606070;
+    text-transform: uppercase;
+}
+
+.viewport .hud .status .status-left-wrapper .status-weapon-wrapper > span.status-weapon-class[weaponClass='1'] {
+    color: #14aaff;
+}
+
+.viewport .hud .status .status-left-wrapper .status-weapon-wrapper > span.status-weapon-class[weaponClass='2'] {
+    color: #c828ff;
+}
+
+.viewport .hud .status .status-left-wrapper .status-weapon-wrapper > span.status-weapon-class[weaponClass='3'] {
+    color: #ffaa14;
+}
+
+.viewport .hud .status .status-left-wrapper .status-ammo-wrapper {
+    display: block;
+    width: 10rem;
+    height: 8rem;
+    position: absolute;
+    top: 1rem;
+    left: calc(100% - 10rem);
+    font-size: 8rem;
+    font-weight: 300;
+    letter-spacing: 0;
+    line-height: 8rem;
+    text-align: center;
+}
+
+.viewport .hud .status .status-right-wrapper {
+    display: block;
+    width: calc(50% - 7.5rem);
+    height: 10rem;
+    position: absolute;
+    top: 0;
+    left: calc(50% + 7.5rem);
+}
+
+.viewport .hud .status .status-right-wrapper .status-health {
+    display: block;
+    width: 100%;
+    height: 4rem;
+    box-sizing: border-box;
+    position: absolute;
+    top: 1rem;
+    left: 0;
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 4rem;
+    text-align: left;
+}
+
+.viewport .hud .status .status-right-wrapper .status-armor {
+    display: block;
+    width: 100%;
+    height: 4rem;
+    box-sizing: border-box;
+    position: absolute;
+    top: 5rem;
+    left: 0;
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 4rem;
+    text-align: left;
+}
+
+.viewport .hud .status .status-right-wrapper > div > div:first-child {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    margin: 1rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.viewport .hud .status .status-right-wrapper > div > div:last-child {
+    display: block;
+    width: calc(100% - 4rem);
+    height: 4rem;
+    box-sizing: border-box;
+    padding-left: 1rem;
+    position: absolute;
+    top: 0;
+    left: 4rem;
+}
+
+.viewport .hud .status .status-right-wrapper > div > div > img {
+	display: block;
+	width: 2rem;
+	height: 2rem;
+}
+
+.viewport .hud .message {
+    display: block;
+    width: 100%;
+    height: auto;
+    position: absolute;
+    top: calc(100% - 20rem);
+    left: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: .1em;
+    line-height: 1.75rem;
+    text-align: center;
+}
+
+.viewport .hud .message strong {
+    font-weight: 700;
+}
+
+.viewport .hud .stats {
+    display: block;
+    width: 50%;
+    height: 5rem;
+    margin: 1rem 0;
+    position: absolute;
+    top: 0;
+    left: 50%;
+}
+
+.viewport .hud .stats > div {
+    display: block;
+    float: right;
+    width: 4rem;
+}
+
+.viewport .hud .stats > div:not(:last-child) {
+    margin-left: 4rem;
+}
+
+.viewport .hud .stats > div > div:first-child {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-left: .75rem;
+    margin-right: .75rem;
+    margin-bottom: 1rem;
+}
+
+.viewport .hud .stats > div > div:first-child img {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.viewport .hud .stats > div > div:last-child {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    line-height: 1.5rem;
+    text-align: center;
+}
+
+.viewport .hud .loot {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    margin: 0;
+    padding: 2rem;
+    box-sizing: border-box;
+    position: absolute;
+    top: 50%;
+    left: -2rem;
+    transform: translateY(calc(-50% + .5px));
+    z-index: 100;
+}
+
+.viewport .hud .loot .loot-item {
+    display: block;
+    box-sizing: border-box;
+    padding: 1.5rem 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    line-height: 1.5rem;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 4px;
+    box-shadow: inset 0 0 40px 0 rgba(96, 96, 112, .05);
+    color: #606070;
+    transition: all .1s ease;
+}
+
+.viewport .hud .loot .loot-item:hover {
+	background: rgba(8, 8, 12, .8);
+	border: 1px solid rgba(255, 255, 255, 1);
+	box-shadow: inset 0 0 40px 0 rgba(96, 96, 112, .1);
+    color: #ffffff;
+    transform: scale(1.1);
+}
+
+.viewport .hud .loot .loot-item.loot-item-weapon[level='1'] {
+	border: 1px solid rgba(20, 170, 255, .1);
+	box-shadow: inset 0 0 40px 0 rgba(20, 170, 255, .05);
+}
+
+.viewport .hud .loot .loot-item.loot-item-weapon[level='1']:hover {
+	border: 1px solid rgba(20, 170, 255, 1);
+	box-shadow: inset 0 0 80px 0 rgba(20, 170, 255, .1);
+}
+
+.viewport .hud .loot .loot-item.loot-item-weapon[level='2'] {
+	border: 1px solid rgba(200, 40, 255, .1);
+	box-shadow: inset 0 0 40px 0 rgba(200, 40, 255, .05);
+}
+
+.viewport .hud .loot .loot-item.loot-item-weapon[level='2']:hover {
+	border: 1px solid rgba(200, 40, 255, 1);
+	box-shadow: inset 0 0 40px 0 rgba(200, 40, 255, .1);
+}
+
+.viewport .hud .loot .loot-item.loot-item-weapon[level='3'] {
+	border: 1px solid rgba(255, 170, 20, .1);
+	box-shadow: inset 0 0 40px 0 rgba(255, 170, 20, .05);
+}
+
+.viewport .hud .loot .loot-item.loot-item-weapon[level='3']:hover {
+	border: 1px solid rgba(255, 170, 20, 1);
+	box-shadow: inset 0 0 40px 0 rgba(255, 170, 20, .1);
+}
+
+.viewport .hud .loot .loot-item:not(:last-child) {
+    margin-bottom: 2rem;
+}
+
+.viewport .hud .loot .loot-item .loot-item-data {
+    margin-top: 1rem;
+}
+
+.viewport .hud .loot .loot-item .loot-item-data-item {
+    display: table;
+}
+
+.viewport .hud .loot .loot-item .loot-item-data-item > div {
+    display: table-cell;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.viewport .hud .loot .loot-item .loot-item-data-item > div.loot-item-data-item-name {
+    min-width: 12rem;
+}
+
+.viewport .hud .loot .loot-item .loot-item-data-item > div.loot-item-data-item-value {
+    min-width: 6rem;
+}

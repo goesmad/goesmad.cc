@@ -1,0 +1,110 @@
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>THREE</title>
+<style type="text/css">
+
+	body {
+		margin: 0;
+		background: #202048;
+		font-family: sans-serif;
+		font-size: 9px;
+		line-height: 17px;
+		letter-spacing: .025em;
+	}
+
+	.output {
+		display: block;
+		position: fixed;
+		top: 14px;
+		left: 20px;
+		color: #ffffff;
+	}
+
+	.image {
+		display: block;
+		width: 100px;
+		height: 100px;
+		background: #ff40a0;
+		background: linear-gradient( 0deg, #ff40a0, #4020ff);
+		border-radius: 16px;
+		position: fixed;
+		top: calc(50% - 50px);
+		left: calc(50% - 50px);
+		transition: all .2s ease;
+	}
+	
+	.image > .axis {
+		display: block;
+		width: 5000px;
+		height: 1px;
+		position: absolute;
+		top: 50%;
+		left: calc( 50% - 2500px );
+		background: #20e0ff;
+	}
+	
+	.image > .axis + .axis {
+		transform: rotateZ(90deg);
+	}
+</style>
+
+<div class='output'></div>
+
+<div class='image'>
+	<div class='axis'></div>
+	<div class='axis'></div>
+	<div class='axis'></div>
+</div>
+
+<script type="text/javascript">
+
+	var output = document.querySelector( '.output' ),
+		html   = '',
+		image  = document.querySelector( '.image' ),
+		device = {
+			position: {
+				x: 0,
+				y: 0,
+				z: 0
+			},
+			rotation: {
+				x: 0,
+				y: 0,
+				z: 0
+			}
+		};
+	
+	function update() {
+		html = '';
+		html += 'device.position.x = ' + device.position.x + ' [px]<br />';
+		html += 'device.position.y = ' + device.position.y + ' [px]<br />';
+		html += 'device.position.z = ' + device.position.z + ' [px]<br />';
+		html += '<br />';
+		html += 'device.rotation.x = ' + device.rotation.x + ' [deg]<br />';
+		html += 'device.rotation.y = ' + device.rotation.y + ' [deg]<br />';
+		html += 'device.rotation.z = ' + device.rotation.z + ' [deg]';
+		output.innerHTML = html;
+		
+		image.style.transform = 'translateX(' + device.position.x + 'px) translateY(' + device.position.y + 'px) translateZ(' + device.position.z + 'px) rotateX(' + device.rotation.x + 'deg) rotateY(' + device.rotation.y + 'deg) rotateZ(' + device.rotation.z + 'deg)';
+	}
+	
+	window.addEventListener( 'deviceorientation', ( event ) => {
+		device.rotation.x = Math.round( event.gamma / 4 ) * 4;
+		device.rotation.y = Math.round( event.beta  / 4 ) * 4;
+		device.rotation.z = Math.round( event.alpha / 4 ) * 4;
+		
+		device.rotation.x = ( device.rotation.x * -1 );
+		device.rotation.y = ( device.rotation.y * -1 );
+		device.rotation.z = device.rotation.z;
+		
+		update();
+	}, true);
+	
+update();
+    window.addEventListener('pointermove', e => {
+        device.rotation.y = Math.round(120 * (e.clientX / innerWidth - .5));
+        device.rotation.x = Math.round(120 * (.5 - e.clientY / innerHeight));
+        update();
+    });
+    if (window.DeviceOrientationEvent?.requestPermission) {
+        image.addEventListener('click', () => DeviceOrientationEvent.requestPermission());
+    }
+</script>

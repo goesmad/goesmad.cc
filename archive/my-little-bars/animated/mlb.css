@@ -1,0 +1,59 @@
+body { margin: 0; }
+
+#mlb_wrapper {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #503c78;
+}
+
+.mlb_content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.mlb_bar {
+    display: block;
+    width: 200px;
+    height: 200px;
+    position: relative;
+    transition: all .3s ease;
+}
+
+.mlb_vertex {
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: #f0f064;
+    border-radius: 50px;
+    position: absolute;
+    top: calc(50% - 10px);
+    left: calc(50% - 10px);
+    transform: rotate(0deg) translate(-75px);
+    animation: vertex_spinning 2s infinite linear;
+}
+
+@keyframes vertex_spinning {
+    from { transform: rotate(0deg) translate(-75px); }
+    to   { transform: rotate(360deg) translate(-75px); }
+}
+
+.mlb_shape {
+    display: block;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    border: 50px solid #fa6e82;
+    border-radius: 250px;
+}
+
+.mlb_value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 21px;
+    color: #8c78b4;
+    text-align: center;
+    margin-top: 40px;
+}

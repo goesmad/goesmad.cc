@@ -1,18 +1,52 @@
 import React from 'react';
-import ReactPlayer from 'react-player/lazy'
+
 import Image  from '../components/Image.js';
 import Label  from '../components/Label.js';
 import Icon from './Icon.js';
 
 const monthAndYear = new Intl.DateTimeFormat('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+function Preview({ src, poster }) {
+    const ref = React.useRef(null);
+    React.useEffect(() => {
+        const video = ref.current;
+        if (!window.IntersectionObserver) {
+            video.src = src;
+            video.play().catch(() => {});
+            return;
+        }
+
+        // Load clips only when they approach the viewport.
+        const observer = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) {
+                if (!video.hasAttribute('src')) video.src = src;
+                video.play().catch(() => {});
+            } else {
+                if (video.hasAttribute('src')) {
+                    video.pause();
+                    video.removeAttribute('src');
+                    video.load();
+                }
+            }
+        }, { rootMargin: '220px' });
+        observer.observe(video);
+        return () => observer.disconnect();
+    }, [src]);
+    return (
+        <div className="react-player card--video" aria-hidden="true">
+            <video ref={ref} playsInline muted loop preload="none" poster={poster} />
+        </div>
+    );
+}
+
 export default (props) => {
     const slug = props.title.toLowerCase();
     const url = props.url;
 
     const thumbnail_type = (props.thumbnail && props.thumbnail.indexOf('mp4') > -1) ? 'video' : 'image';
+    const poster = '/public/media/posters/' + props.thumbnail.split('/').pop().replace('.mp4', '.jpg');
     const thumbnail = thumbnail_type === 'video' ? (
-        <ReactPlayer className="react-player card--video" width="100%" height="100%" playsinline={true} muted={true} controls={false} playing={true} loop={true} url={props.thumbnail} />
+        <Preview src={props.thumbnail} poster={poster} />
     ) : (
         <Image classes="card--thumbnail" src={props.thumbnail} alt={props.title} />
     );
@@ -29,7 +63,7 @@ export default (props) => {
                 )}
 
                 {(thumbnail_type == 'video') ? (
-                    <ReactPlayer className="react-player card--video card--backdrop" width="100%" height="100%" playsinline={true} muted={true} controls={false} playing={true} loop={true} url={props.thumbnail} />
+                    <div className="card--thumbnail card--backdrop" aria-hidden="true"><img src={poster} loading="lazy" alt="" /></div>
                 ) : (
                     <Image classes="card--thumbnail card--backdrop" src={props.thumbnail} alt="" />
                 )}

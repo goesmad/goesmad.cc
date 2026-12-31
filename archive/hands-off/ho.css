@@ -1,0 +1,193 @@
+body {
+    overflow: hidden;
+    background: #0a1e3c;
+    font-family: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    cursor: default;
+    text-decoration: none;
+    color: #fff;
+}
+
+.ho-viewport {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.ho-section {
+    position: absolute;
+    top: calc(50% + (0px));
+    left: calc(50% + (0px));
+}
+
+.ho-map {
+    width: 300%;
+    height: 300%;
+    position: absolute;
+    top: calc(50% + (0px));
+    left: calc(50% + (0px));
+    transform: translate(-50%, -50%);
+    background: linear-gradient(#f0f, #ff0) 50% 50%;
+    background-size: cover;
+}
+
+.ho-section[ho-section-index='0'] {
+    top: 10%;
+    left: 20%;
+}
+
+.ho-section[ho-section-index='1'] {
+    top: 70%;
+    left: 30%;
+}
+
+.ho-section[ho-section-index='2'] {
+    top: 90%;
+    left: 60%;
+}
+
+.ho-section[ho-section-index='3'] {
+    top: 20%;
+    left: 80%;
+}
+
+.ho-poly-wrap { position: relative; }
+
+.ho-poly {
+    display: block;
+    width: 600px;
+    height: 600px;
+    background: linear-gradient(#002850, #0028f0);
+    opacity: .9;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    animation: ho-ani-poly 14s infinite linear;
+}
+
+@keyframes ho-ani-poly {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.ho-hud {
+    display: block;
+    width: calc(100% - 100px);
+    height: calc(100% - 100px);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.ho-hud-wrap { position: absolute; }
+
+.ho-hud-tl {
+    top: 0;
+    left: 0;
+}
+
+.ho-hud-tr {
+    top: 0;
+    right: 0;
+}
+
+.ho-hud-br {
+    bottom: 0;
+    right: 0;
+}
+
+.ho-hud-bl {
+    bottom: 0;
+    left: 0;
+}
+
+.ho-logo-bold { font-weight: 700; }
+
+.ho-logo {
+    font-weight: 400;
+    letter-spacing: 0.1em;
+}
+
+.ho-coordinates-element {
+    font-size: 9px;
+    line-height: 13px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+}
+
+* {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -khtml-user-select: none;
+    -ms-user-select: none;
+}
+
+.ho-menu-icon {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: #fff;
+}
+
+.ho-menu-icon::before, .ho-menu-icon::after {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    position: absolute;
+    top: -6px;
+    left: 0;
+}
+
+.ho-menu-icon::after { top: 6px; }
+
+.ho-player-eq {
+    display: block;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    animation: ho-ani-eq .7s infinite ease;
+}
+
+.ho-player-eq:nth-child(1) { right: 0px; animation-delay: 0s; }
+.ho-player-eq:nth-child(2) { right: 6px; animation-delay: .1s; }
+.ho-player-eq:nth-child(3) { right: 12px; animation-delay: .6s; }
+.ho-player-eq:nth-child(4) { right: 18px; animation-delay: .3s; }
+.ho-player-eq:nth-child(5) { right: 24px; animation-delay: .8s; }
+
+@keyframes ho-ani-eq {
+    0% { height: 2px; }
+    50% { height: 18px; }
+    100% { height: 2px; }
+}
+
+.ho-hud-bc {
+    bottom: 0px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ho-guide {
+    font-size: 9px;
+    line-height: 13px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    color: #000;
+}

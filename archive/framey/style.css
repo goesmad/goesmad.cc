@@ -1,0 +1,634 @@
+:root {
+    --first-color: #e6e6e6;
+    --second-color: #d9d9d9;
+    --bright-color: #fff;
+    --dark-color: #1a1a1a;
+}
+
+@import url('https://fonts.googleapis.com/css?family=Source+Code+Pro');
+
+body {
+    font-family: 'Source Code Pro', monospace;
+    font-weight: 500;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: var(--first-color);
+    font-size: 12px;
+    line-height: 20px;
+    font-weight: 700;
+    color: var(--dark-color);
+    cursor: default;
+}
+
+a { text-decoration: none; color: inherit; cursor: default; }
+p { margin: 0; cursor: default; }
+
+::selection { color: var(--bright-color); background: var(--dark-color); }
+::-webkit-scrollbar { display: none; }
+
+.viewport {
+    display: flex;
+    height: calc(100% - 44px);
+    margin: 10px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    border-radius: 4px;
+    background: transparent;
+    border: 2px solid var(--second-color);
+    transition: all .3s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+.extra-space {
+    margin-top: 40px !important;
+    margin-bottom: 40px !important;
+    border: none;
+}
+
+.sector { height: 100%; }
+
+.grid {
+    display: flex;
+    margin: 0 15%;
+    width: auto;
+    transition: all 1s ease;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+}
+
+.grid.narrow { margin: 0 25%; }
+.grid.fullwidth { margin: 10px; }
+.grid.fullheight { height: 100%; }
+
+.menu {
+    margin: 0 !important;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: baseline;
+    font-size: 10px;
+    background: var(--first-color);
+    color: #b3b3b3;
+}
+
+.menu-item { padding: 2px 10px; }
+
+.menu-item:hover { color: #999; }
+
+.menu-open:focus ~ .menu-drop {
+    opacity: 1;
+    pointer-events: inherit;
+    
+}
+
+.menu-drop {
+    display: block;
+    position: absolute; 
+    opacity: 0;
+    color: #b3b3b3;
+    padding: 5px 10px;
+    background: var(--first-color);
+    width: 80px;
+    margin-left: -10px;
+    
+}
+
+.menu-drop:hover { color: #999; }
+
+.menu-drop:nth-child(2) { top: 24px; }
+.menu-drop:nth-child(3) { top: 44px; }
+.menu-drop:nth-child(4) { top: 64px; }
+.menu-drop:nth-child(5) { top: 84px; }
+.menu-drop:nth-child(6) { top: 104px; }
+
+
+
+h3 {
+    margin: 30px 0;
+    display: block;
+}
+
+h1 {
+    display: block;
+}
+
+#frame-1::before, #frame-2::before, #frame-3::before, #frame-4::before, #frame-5::before {
+    content: '';
+    display: inline-block;
+    position: relative;
+    top: 1px;
+    padding: 4px;
+    margin-right: 6px;
+    border: 1px solid #1a1a1a;
+}
+
+#frame-1::before { background: cyan; }
+#frame-2::before { background: magenta; }
+#frame-3::before { background: yellow; }
+#frame-4::before { background: black; }
+
+.viewport {
+    display: flex;
+    height: calc(100% - 44px);
+    margin: 10px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    border-radius: 4px;
+    background: transparent;
+    border: 2px solid #d9d9d9;
+    transition: all .3s ease;
+}
+
+.frame:before {
+    content: '';
+    display: flex;
+    padding-bottom: 100%;
+}
+
+.frame:focus { background: var(--second-color); }
+
+*:focus { outline: none; }
+
+.messness-col-1 { width: calc(100% * 1); }
+.messness-col-2 { width: calc(100% / 2.25); }
+.messness-col-3 { width: calc(100% / 4); }
+.messness-col-4 { width: calc(100% / 5); }
+.messness-col-5 { width: calc(100% / 6); }
+.messness-col-6 { width: calc(100% / 8); }
+
+.messness-break { width: 100%; height: 0px; padding: 0; margin: 0; border: 0; }
+
+.messness-btn-close {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+    width: 20px;
+    text-align: center;
+    transition: all .3s ease;
+}
+
+.messness-btn-close::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 3px;
+    background: var(--icon-color);
+    transform: rotate(45deg);
+    position: relative;
+    top: 2px;
+    transition: all .3s ease;
+}
+
+.messness-btn-close::after {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 3px;
+    background: var(--icon-color);
+    transform: rotate(-45deg);
+    position: relative;
+    top: -1px;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-close::before {
+    transform: rotate(-45deg);
+    opacity: 0;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-close::after {
+    transform: rotate(225deg);
+    opacity: 0;
+    transition: all .7s ease;
+}
+
+.messness-btn-menu {
+    display: block;
+    position: relative;
+    left: 0px;
+    width: 18px;
+    height: 3px;
+    background: var(--icon-color);
+    text-align: center;
+    transition: all .3s ease;
+}
+
+.messness-btn-menu::before {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 3px;
+    background: var(--icon-color);
+    position: relative;
+    top: 6px;
+    transition: all .3s ease;
+}
+
+.messness-btn-menu::after {
+    content: '';
+    display: block;
+    width: 18px;
+    height: 3px;
+    background: var(--icon-color);
+    position: relative;
+    top: -9px;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-menu { background: var(--second-color); }
+
+.frame:focus > .messness-btn-menu::before {
+    top: 0px;
+    transform: rotate(-45deg);
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-menu::after {
+    top: -3px;
+    transform: rotate(45deg);
+    transition: all .3s ease;
+}
+
+.messness-motion-wait-a {
+    display: block;
+    position: relative;
+    left: 0px;
+    width: 16px;
+    height: 16px;
+    border: 3px solid var(--icon-color);
+    border-radius: 50px !important;
+    background: transparent;
+    text-align: center;
+    transition: all .3s ease;
+}
+
+.messness-motion-wait-a::after {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 6px;
+    background: var(--first-color);
+    position: relative;
+    top: -1px;
+    left: -5px;
+    transform: rotate(0deg);
+    transform-origin: 13px;
+    transition: all .3s ease;
+    animation-name: spin;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-duration: 0s;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(359deg); }
+}
+
+.messness-motion-wait-a::before {
+    content: '';
+    display: block;
+    width: 10px;
+    height: 6px;
+    background: var(--first-color);
+    position: relative;
+    top: 5px;
+    left: -5px;
+    transform: rotate(0deg);
+    transform-origin: 13px;
+    transition: all .3s ease;
+    animation-name: spin;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-duration: 0s;
+    
+}
+
+.frame:hover > .messness-motion-wait-a::after {
+    background: var(--second-color);
+    transition: all .1s ease;
+}
+
+.frame:hover > .messness-motion-wait-a::before {
+    background: var(--second-color);
+    transition: all .1s ease;
+}
+
+.frame:focus > .messness-motion-wait-a { animation-duration: 3s; }
+
+.frame:focus > .messness-motion-wait-a::after {
+    background: var(--second-color);
+    animation-duration: .7s;
+}
+
+.frame:focus > .messness-motion-wait-a::before {
+    background: var(--second-color);
+    animation-duration: .8s;
+}
+
+.icon { transform: scale(1); }
+
+.icon::before { border-radius: inherit; }
+
+.icon::after { border-radius: inherit; }
+
+.messness-btn-plus {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+    width: 20px;
+    text-align: center;
+    transition: all .3s ease;
+}
+
+.messness-btn-plus::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 3px;
+    background: var(--icon-color);
+    transform: rotate(0deg);
+    position: relative;
+    top: 2px;
+    transition: all .3s ease;
+}
+
+.messness-btn-plus::after {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 3px;
+    background: var(--icon-color);
+    transform: rotate(90deg);
+    position: relative;
+    top: -1px;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-plus::before {
+    transform: rotate(180deg);
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-plus::after {
+    transform: rotate(180deg);
+    transition: all .7s ease;
+}
+
+.messness-btn-minus {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 20px;
+    width: 20px;
+    text-align: center;
+    transition: all .3s ease;
+}
+
+.messness-btn-minus::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 3px;
+    background: var(--icon-color);
+    transform: rotate(180deg);
+    position: relative;
+    top: 2px;
+    transition: all .3s ease;
+}
+
+.messness-btn-minus::after {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 3px;
+    background: var(--icon-color);
+    transform: rotate(180deg);
+    position: relative;
+    top: -1px;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-minus::before {
+    transform: rotate(90deg);
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-minus::after {
+    transform: rotate(0deg);
+    transition: all .7s ease;
+}
+
+.messness-btn-more-h {
+    display: block;
+    position: relative;
+    left: 0px;
+    top: 0px;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    text-align: center;
+    transition: all .3s ease;
+}
+
+.messness-btn-more-h::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    position: relative;
+    left: -8px;
+    top: 0px;
+    transition: all .3s ease;
+}
+
+.messness-btn-more-h::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    position: relative;
+    left: 8px;
+    top: -4px;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-more-h::before {
+    left: 8px;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-more-h::after {
+    left: -8px;
+    transition: all .3s ease;
+}
+
+.messness-btn-more-v {
+    display: block;
+    position: relative;
+    left: 0px;
+    top: 0px;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    text-align: center;
+    transition: all .3s ease;
+}
+
+.messness-btn-more-v::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    position: relative;
+    left: 0px;
+    top: -8px;
+    transition: all .3s ease;
+}
+
+.messness-btn-more-v::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    position: relative;
+    left: 0px;
+    top: 4px;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-more-v::before {
+    top: 8px;
+    transition: all .3s ease;
+}
+
+.frame:focus > .messness-btn-more-v::after {
+    top: -12px;
+    transition: all .3s ease;
+}
+
+.messness-motion-wait-b {
+    display: block;
+    position: relative;
+    left: 0px;
+    top: 0px;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    text-align: center;
+    transition: all .3s ease;
+    animation-name: updownfirst;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-duration: 0s;
+}
+
+.messness-motion-wait-b::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    position: relative;
+    left: -8px;
+    top: 0px;
+    transition: all .3s ease;
+    animation-name: updownsecond;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-duration: 0s;
+}
+
+.messness-motion-wait-b::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--icon-color);
+    position: relative;
+    left: 8px;
+    top: -4px;
+    transition: all .3s ease;
+    animation-name: updownthird;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-duration: 0s;
+}
+
+@keyframes updownfirst {
+    0% { top: -5px; }
+    50% { top: 5px; }
+    100% { top: -4px; }
+}
+
+@keyframes updownsecond {
+    0% { top: 10px; }
+    50% { top: -10px; }
+    100% { top: 9px; }
+}
+
+@keyframes updownthird {
+    0% { top: 6px; }
+    50% { top: -14px; }
+    100% { top: 5px; }
+}
+
+.frame:focus > .messness-motion-wait-b {
+    animation-duration: .7s;
+}
+
+.frame:focus > .messness-motion-wait-b::before {
+    animation-duration: .7s;
+}
+
+.frame:focus > .messness-motion-wait-b::after {
+    animation-duration: .7s;
+}
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
