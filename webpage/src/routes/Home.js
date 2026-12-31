@@ -82,7 +82,7 @@ export default () => {
                                     title="EngineGoesDirt 2026"
                                     date="2026-12-31"
                                     labels={['Unity', 'Blender']}
-                                    desc="Race through Red Mesa, Emerald and Symphony in the Unity remake."
+                                    desc="Race through Red Mesa, Pine Hollow and Snowline in the Unity remake."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
