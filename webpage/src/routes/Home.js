@@ -62,6 +62,15 @@ export default () => {
                         <div className="col">
                             <div className="cards margin-top" ref={cardsRef}>
                                 <Card
+                                    thumbnail="../../public/media/games/cloud-dog-preview.mp4"
+                                    title="CloudDog"
+                                    repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/cloud-dog"
+                                    date="2026-12-31"
+                                    labels={['JavaScript']}
+                                    url="/cloud-dog/"
+                                    desc="Steer a raincloud and call the collie to bring 30 flocks home before time runs out."
+                                />
+                                <Card
                                     thumbnail="../../public/media/games/elishkarl-v5-loop.mp4"
                                     title="Elishkarl 2026"
                                     date="2026-12-28"
