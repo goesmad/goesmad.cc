@@ -1,7 +1,5 @@
-# Comems
+# ColorPairs
 
-Turn over the tiles and find eight pairs of matching colors. Each match raises the stakes.
+The January 18, 2017 build of Memory. Match all eight pairs of colors to see the victory screen. Click it to start again.
 
-Serve this folder with `python -m http.server 8000`, then open [index.html](http://localhost:8000/) in a current desktop browser.
-
-Click two tiles at a time. Finish the board to play again.
+Serve this folder with python -m http.server 8000 and open [the game](http://localhost:8000/).

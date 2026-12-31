@@ -1,4 +1,4 @@
-# Karl Goes Mad
+# Elishkarl 2019
 
 Explore a torchlit dungeon as Karl in browser build 0.0.12.
 

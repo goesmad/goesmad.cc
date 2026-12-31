@@ -10,6 +10,7 @@
 
 body {
     margin: 0;
+    height: 100dvh;
     font-family: 'Poppins', sans-serif;
     font-size: 14px;
     background: #141428;
@@ -21,11 +22,14 @@ body {
 
 .frame {
     display: flex;
-    width: 20%;
     align-items: center;
     justify-content: center;
     position: relative;
     flex-wrap: wrap;
+}
+
+.width {
+    width: min(84vw, 58dvh, 420px);
 }
 
 .card {
@@ -45,31 +49,17 @@ body {
 
 .hud {
     position: absolute;
-    width: 20%;
-    height: calc( 100% - 150px );
+    top: calc(50% - min(42vw, 29dvh, 210px) - 48px);
     pointer-events: none;
     color: #fff;
 }
 
-.level_frame {
+.points_frame {
     position: absolute;
     left: 0;
     top: 0;
-    text-align: left;
-}
-
-.time_frame {
-    position: absolute;
-    top: 0;
     width: 100%;
     text-align: center;
-}
-
-.points_frame {
-    position: absolute;
-    right: 0;
-    top: 0;
-    text-align: right;
 }
 
 .hud_heading {
@@ -89,6 +79,28 @@ body {
     color: #fff;
 }
 
+.winner {
+    display: none;
+    position: absolute;
+    z-index: 500;
+    padding: 40px;
+    background: #fff;
+    color: #fff;
+    border-radius: 2px;
+    box-shadow: 0 0 0 2000px rgba(15, 20, 40, 0.7);
+}
 
+.winner img {
+    width: auto;
+    max-width: 72vw;
+    max-height: min(60dvh, 240px);
+    pointer-events: none;
+}
 
+.show {
+    display: inherit;
+}
 
+.card:not(.disabled), .winner {
+    cursor: pointer !important;
+}

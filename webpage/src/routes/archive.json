@@ -24,7 +24,7 @@
     "repositoryUrl": "https://github.com/goesmad/three-a0"
   },
   {
-    "title": "KarlGoesMad",
+    "title": "Elishkarl 2019",
     "category": "game",
     "date": "2019-07-02",
     "labels": [
@@ -211,7 +211,8 @@
       "Unreal Engine 4"
     ],
     "thumbnail": "/public/media/archive/mebbie-ue4.mp4",
-    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/mebbie-ue4"
+    "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/mebbie-ue4",
+    "showOnHome": false
   },
   {
     "title": "TexturedCube",
@@ -225,7 +226,7 @@
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/mebbie-webgl"
   },
   {
-    "title": "NoteSound",
+    "title": "NoteSound 2017",
     "category": "app",
     "date": "2017-04-08",
     "labels": [
@@ -249,7 +250,7 @@
   {
     "title": "ColorPairs",
     "category": "game",
-    "date": "2017-01-17",
+    "date": "2017-01-18",
     "labels": [
       "JavaScript"
     ],
@@ -313,7 +314,8 @@
     ],
     "thumbnail": "/public/media/archive/guidelines-calculator.mp4",
     "url": "/archive/guidelines-calculator/",
-    "repositoryUrl": "https://github.com/goesmad/guidelines-calculator"
+    "repositoryUrl": "https://github.com/goesmad/guidelines-calculator",
+    "showOnHome": false
   },
   {
     "title": "EngineGoesDirt 2015",
@@ -324,7 +326,8 @@
       "Blender"
     ],
     "desc": "My diploma project. I designed two cars, three tracks and the race interface.",
-    "thumbnail": "/public/media/archive/engine-goes-dirt.mp4"
+    "thumbnail": "/public/media/archive/engine-goes-dirt.mp4",
+    "showOnHome": true
   },
   {
     "title": "TheWorldIsYours",

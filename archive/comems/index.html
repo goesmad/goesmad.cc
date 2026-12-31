@@ -1,68 +1,58 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 
-    <title>Comems</title>
-    
+    <title>ColorPairs</title>
+
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no" />
-    
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+
     <link href="https://fonts.googleapis.com/css?family=Poppins" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    
-    
+
+
 
 </head>
 <body>
-    
-    <div class="hud">
-        
-        <div class="level_frame hud_heading">
-            Level
-            <span class="hud_value" id="level">00</span>
-        </div>
-        
-        <div class="time_frame hud_heading">
-            Time
-            <span class="hud_value" id="time">60</span>
-        </div>
-        
+
+    <div class="winner" id="winner_label" onclick="location.reload()" title="Play again">
+        <img src="images/badass.png" alt="All pairs matched. Play again." />
+    </div>
+
+    <div class="hud width">
+
         <div class="points_frame hud_heading">
             Points
             <span class="hud_value" id="points">0</span>
         </div>
-    
+
     </div>
-    
-    <div class="frame">
-        
-        <div class="card" id="card_01" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_02" onclick="clicked(this.id);"></div>    
-        <div class="card" id="card_03" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_04" onclick="clicked(this.id);"></div>
-        
-        <div class="card" id="card_05" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_06" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_07" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_08" onclick="clicked(this.id);"></div>
-        
-        <div class="card" id="card_09" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_10" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_11" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_12" onclick="clicked(this.id);"></div>
-        
-        <div class="card" id="card_13" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_14" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_15" onclick="clicked(this.id);"></div>
-        <div class="card" id="card_16" onclick="clicked(this.id);"></div>
-        
+
+    <div class="frame width">
+
+        <div class="card" id="card_01" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_02" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_03" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_04" onclick="clicked(this.id)"></div>
+
+        <div class="card" id="card_05" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_06" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_07" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_08" onclick="clicked(this.id)"></div>
+
+        <div class="card" id="card_09" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_10" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_11" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_12" onclick="clicked(this.id)"></div>
+
+        <div class="card" id="card_13" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_14" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_15" onclick="clicked(this.id)"></div>
+        <div class="card" id="card_16" onclick="clicked(this.id)"></div>
+
     </div>
 
     <script type="text/javascript" src="game.js"></script>
-    
+
 </body>
 </html>
-
-
-
-
-

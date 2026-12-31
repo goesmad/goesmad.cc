@@ -1,4 +1,4 @@
-# Note Sound
+# NoteSound 2017
 
 Play the piano one note at a time with the original recordings from 2017.
 

@@ -4,7 +4,9 @@ import Logo  from '../components/Logo.js';
 import Image from '../components/Image.js';
 import Card  from '../components/Card.js';
 
-const projects = archive.filter(({ category }) => category === 'app' || category === 'game');
+const projects = archive.filter(({ category, showOnHome }) =>
+    showOnHome ?? (category === 'app' || category === 'game')
+);
 
 export default () => {
     const route = { title: goesmad.meta.title };
@@ -101,7 +103,7 @@ export default () => {
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/soft-signal-preview.mp4"
-                                    title="SoftSignal"
+                                    title="NoteSound 2025"
                                     repositoryUrl="https://github.com/goesmad/soft-signal"
                                     date="2025-03"
                                     labels={['JavaScript', 'WebAudioAPI']}
@@ -131,7 +133,7 @@ export default () => {
                                 />
                                 <Card
                                     thumbnail="../../public/media/archive/karlgoesmad-0-1-06.mp4"
-                                    title="KarlGoesMad 0.1.06"
+                                    title="Elishkarl 2023"
                                     date="2023-01-08"
                                 />
                                 <Card
