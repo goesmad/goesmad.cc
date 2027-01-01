@@ -16,6 +16,20 @@ const projects = archive.filter(({ title, category, showOnHome }) =>
     !promotedTitles.has(title) && (showOnHome ?? (category === 'app' || category === 'game'))
 );
 
+function SectionSeparator() {
+    return (
+        <section className="about spacing" aria-hidden="true">
+            <div className="container narrow">
+                <div className="row row--heading">
+                    <div className="col center quote gray">
+                        <p>...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
 export default () => {
     const route = { title: goesmad.meta.title };
     document.title = `${route.title}`;
@@ -220,6 +234,8 @@ export default () => {
                 </div>
             </section>
 
+            <SectionSeparator />
+
             <section className="about spacing">
                 <div className="container narrow">
                     <div className="row row--heading">
@@ -231,15 +247,7 @@ export default () => {
                 </div>
             </section>
 
-            <section className="about spacing">
-                <div className="container narrow">
-                    <div className="row row--heading">
-                        <div className="col center quote gray">
-                            <p>...</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <SectionSeparator />
 
             <section className="about spacing">
                 <div className="container narrow">
