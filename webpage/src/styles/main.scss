@@ -557,6 +557,11 @@ footer * {
     align-items: start;
     gap: var(--card-gap);
 
+    @media (width < 640px) {
+        max-width: 85vw;
+        margin-inline: auto;
+    }
+
     &.cards--masonry {
         grid-auto-rows: 1px;
         grid-auto-flow: row dense;
