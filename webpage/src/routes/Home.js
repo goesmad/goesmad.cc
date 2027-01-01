@@ -167,6 +167,13 @@ export default () => {
                                 />
                                 <Card {...archiveByTitle.get('CrowsGoesMad 2019')} />
                                 <Card
+                                    thumbnail="/public/media/art/crowsgoesmad-concept.gif"
+                                    title="CrowsGoesMad Concept"
+                                    date="2019-01-06"
+                                    labels={['Design']}
+                                    url="/public/media/art/crowsgoesmad-concept.gif"
+                                />
+                                <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
                                     title="SpaceGoesMad 2022"
                                     repositoryUrl="https://github.com/goesmad/spacegoesmad"
