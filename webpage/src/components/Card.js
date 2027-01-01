@@ -67,7 +67,7 @@ function Preview({ src, poster, backdropRef }) {
 
 export default (props) => {
     const slug = props.title.toLowerCase();
-    const url = props.url;
+    const url = props.playable ? props.url : undefined;
     const backdropRef = React.useRef(null);
 
     const thumbnail_type = (props.thumbnail && props.thumbnail.indexOf('mp4') > -1) ? 'video' : 'image';

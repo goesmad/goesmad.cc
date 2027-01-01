@@ -87,7 +87,6 @@ export default () => {
                                     title="Elishkarl Concept Art"
                                     date="2019-04-28"
                                     labels={['Design']}
-                                    url="/public/media/art/elishkarl-concept-art.gif?v=8cccdf74b759"
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
@@ -95,6 +94,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/low-orbit"
                                     date="2026-12-29"
                                     labels={['JS']}
+                                    playable
                                     url="/low-orbit/"
                                 />
                                 <Card
@@ -110,6 +110,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/cloud-dog"
                                     date="2026-12-31"
                                     labels={['JS']}
+                                    playable
                                     url="/cloud-dog/"
                                 />
                                 <Card
@@ -118,6 +119,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/paper-peaks"
                                     date="2026-12-29"
                                     labels={['JS']}
+                                    playable
                                     url="/paper-peaks/"
                                 />
                                 <Card
@@ -126,6 +128,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/soft-signal"
                                     date="2026-12-29"
                                     labels={['JS', 'WebAudioAPI']}
+                                    playable
                                     url="/soft-signal/"
                                 />
                                 <Card {...archiveByTitle.get('NoteSound 2017')} />
@@ -135,6 +138,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/whatif"
                                     date="2025-08-09"
                                     labels={['JS', 'React', 'matter.js']}
+                                    playable
                                     url="/whatif/"
                                 />
                                 <Card
@@ -143,6 +147,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/artdashpuzzles"
                                     date="2024-05-11"
                                     labels={['Godot']}
+                                    playable
                                     url="/artdashpuzzles/"
                                 />
                                 <Card
@@ -158,7 +163,6 @@ export default () => {
                                     title="CrowsGoesMad Concept Art"
                                     date="2019-01-06"
                                     labels={['Design']}
-                                    url="/public/media/art/crowsgoesmad-concept.gif?v=cd5751f6df73"
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
@@ -167,20 +171,18 @@ export default () => {
                                     date="2022-11-17"
                                     labels={['JS', 'node.js', 'socket.io']}
                                 />
-                                <Card {...archiveByTitle.get('SpaceGoesMad 2018')} />
                                 <Card
                                     thumbnail="/public/media/art/spacegoesmad-concept-art-2022.gif"
                                     title="SpaceGoesMad Concept Art 2022"
                                     date="2022-11-21"
                                     labels={['Design']}
-                                    url="/public/media/art/spacegoesmad-concept-art-2022.gif"
                                 />
+                                <Card {...archiveByTitle.get('SpaceGoesMad 2018')} />
                                 <Card
                                     thumbnail="/public/media/art/spacegoesmad-concept-art-2018.gif"
                                     title="SpaceGoesMad Concept Art 2018"
                                     date="2018-02-22"
                                     labels={['Design']}
-                                    url="/public/media/art/spacegoesmad-concept-art-2018.gif"
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/keys-lost-preview.mp4"
@@ -188,6 +190,7 @@ export default () => {
                                     repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/keys-lost"
                                     date="2021-01-20"
                                     labels={['JS']}
+                                    playable
                                     url="/keys-lost/"
                                 />
                                 {projects.map(project => <Card key={project.thumbnail} {...project} />)}

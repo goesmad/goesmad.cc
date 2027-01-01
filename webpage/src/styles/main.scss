@@ -573,7 +573,7 @@ footer * {
         transition: border-color $transition--ms-quick ease;
 
         @media (hover: hover) {
-            &:hover {
+            &:has(.card--project-link):hover {
                 border-color: $color--gray-dark;
             }
         }

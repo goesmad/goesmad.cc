@@ -40,6 +40,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/bloodmelt.mp4",
+    "playable": true,
     "url": "/bloodmelt/",
     "repositoryUrl": "https://github.com/goesmad/bloodmelt"
   },
@@ -75,6 +76,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/karlgoesmad-2019.mp4",
+    "playable": true,
     "url": "/karlgoesmad-2019/",
     "repositoryUrl": "https://github.com/goesmad/karlgoesmad-2019"
   },
@@ -86,6 +88,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/crowsgoesmad-2019.mp4",
+    "playable": true,
     "url": "/crowsgoesmad-2019/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/crowsgoesmad-2019"
   },
@@ -119,6 +122,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/spacegoesmad-2018.mp4",
+    "playable": true,
     "url": "/spacegoesmad-2018/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/spacegoesmad-2018"
   },
@@ -153,6 +157,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/quick-math.mp4",
+    "playable": true,
     "url": "/quick-math/",
     "repositoryUrl": "https://github.com/goesmad/quick-math"
   },
@@ -164,6 +169,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/bumpy.mp4",
+    "playable": true,
     "url": "/bumpy/",
     "repositoryUrl": "https://github.com/goesmad/bumpy"
   },
@@ -280,6 +286,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/note-sound.mp4",
+    "playable": true,
     "url": "/note-sound/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/note-sound"
   },
@@ -291,6 +298,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/bomberman.mp4",
+    "playable": true,
     "url": "/bomberman/",
     "repositoryUrl": "https://github.com/goesmad/bomberman"
   },
@@ -302,6 +310,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/comems.mp4",
+    "playable": true,
     "url": "/comems/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/comems"
   },
