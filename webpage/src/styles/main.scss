@@ -134,14 +134,18 @@ img {
 .logo {
     display: block;
     width: 100%;
-    max-width: 200px;
+    max-width: 172px;
     font-size: 1rem;
     font-weight: 900;
     font-style: italic;
     color: $color--white;
 
+    @media (max-width: 1279px) {
+        max-width: 138px;
+    }
+
     @media (max-width: 799px) {
-        max-width: 140px;
+        max-width: 110px;
     }
 }
 
@@ -392,14 +396,15 @@ nav {
     position: relative;
 
     .row--content {
-        padding: 6rem 0;
+        padding: 4rem 0;
 
         @media (max-width: 1279px) {
-            padding: 3rem 0;
+            padding: 1.5rem 0;
         }
 
         .logo img {
             display: block;
+            height: auto;
             margin: 0 auto;
         }
     }

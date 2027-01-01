@@ -1,5 +1,4 @@
 import React    from 'react';
-import src_logo from '../../public/media/logo.svg';
 
 export default (props) => {
     let classes = 'logo';
@@ -8,7 +7,7 @@ export default (props) => {
     return (
         <div className={classes}>
             <a href="/">
-                <img src={src_logo} alt="GoesMad.cc Logo" />
+                <img src="/public/media/goes-mad-02.png" width="600" height="500" alt="GOES MAD home" />
             </a>
         </div>
     );

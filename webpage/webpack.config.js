@@ -96,6 +96,7 @@ module.exports = {
         new CopyWebpackPlugin({
             patterns: [
                 { from: 'src/index.html', to: 'index.html', transform: addConsentAssets },
+                { from: 'src/favicon.ico', to: 'favicon.ico' },
                 {
                     from : 'public', to: 'public',
                     transform: addConsentAssets,
