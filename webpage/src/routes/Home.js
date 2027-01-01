@@ -24,8 +24,6 @@ export default () => {
     const cardsRef = useRef(null);
 
     useLayoutEffect(() => {
-        if (typeof ResizeObserver === 'undefined') return;
-
         const grid = cardsRef.current;
         const cards = [...grid.children];
         let currentColumns = 0;
@@ -34,7 +32,8 @@ export default () => {
             const minWidth = parseFloat(gridStyle.getPropertyValue('--card-min-width'));
             const gap = parseFloat(gridStyle.columnGap);
             const width = grid.getBoundingClientRect().width;
-            const columns = Math.max(1, Math.floor((width + gap) / (minWidth + gap)));
+            const availableColumns = Math.floor((width + gap) / (minWidth + gap));
+            const columns = Math.min(6, Math.max(1, availableColumns));
             if (columns !== currentColumns) {
                 currentColumns = columns;
                 grid.style.setProperty('--card-columns', columns);
@@ -52,6 +51,11 @@ export default () => {
 
         placeCards();
         grid.classList.add('cards--masonry');
+
+        if (typeof ResizeObserver === 'undefined') {
+            window.addEventListener('resize', placeCards);
+            return () => window.removeEventListener('resize', placeCards);
+        }
 
         // Defer layout writes until the observer has finished measuring the grid.
         let frame;
