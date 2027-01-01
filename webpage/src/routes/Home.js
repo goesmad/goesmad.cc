@@ -28,14 +28,24 @@ export default () => {
 
         const grid = cardsRef.current;
         const cards = [...grid.children];
+        let currentColumns = 0;
         const placeCards = () => {
             const gridStyle = getComputedStyle(grid);
-            const columns = Number(gridStyle.getPropertyValue('--card-columns'));
+            const minWidth = parseFloat(gridStyle.getPropertyValue('--card-min-width'));
             const gap = parseFloat(gridStyle.columnGap);
+            const width = grid.getBoundingClientRect().width;
+            const columns = Math.max(1, Math.floor((width + gap) / (minWidth + gap)));
+            if (columns !== currentColumns) {
+                currentColumns = columns;
+                grid.style.setProperty('--card-columns', columns);
+                cards.forEach((card, index) => {
+                    card.style.gridColumnStart = String(index % columns + 1);
+                });
+            }
+
             // Reserve a gap below each card so columns can pack independently.
             const spans = cards.map(card => Math.ceil(card.getBoundingClientRect().height + gap));
             cards.forEach((card, index) => {
-                card.style.gridColumnStart = String(index % columns + 1);
                 card.style.gridRowEnd = `span ${spans[index]}`;
             });
         };
@@ -43,9 +53,18 @@ export default () => {
         placeCards();
         grid.classList.add('cards--masonry');
 
-        const observer = new ResizeObserver(placeCards);
+        // Defer layout writes until the observer has finished measuring the grid.
+        let frame;
+        const observer = new ResizeObserver(() => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(placeCards);
+        });
+        observer.observe(grid);
         cards.forEach(card => observer.observe(card));
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            cancelAnimationFrame(frame);
+        };
     }, []);
 
     return (
@@ -85,7 +104,7 @@ export default () => {
                                 <Card
                                     thumbnail="/public/media/art/elishkarl-concept-art.gif?v=8cccdf74b759"
                                     slug="elishkarl concept art"
-                                    title="Elishkarl"
+                                    title="Elishkarl 2019"
                                     date="2019-04-28"
                                     labels={['Concept']}
                                 />
@@ -162,7 +181,7 @@ export default () => {
                                 <Card
                                     thumbnail="/public/media/art/crowsgoesmad-concept.gif?v=cd5751f6df73"
                                     slug="crowsgoesmad concept art"
-                                    title="CrowsGoesMad"
+                                    title="CrowsGoesMad 2019"
                                     date="2019-01-06"
                                     labels={['Concept']}
                                 />
