@@ -68,6 +68,7 @@ body {
     }
 }
 
+footer,
 section + section.spacing {
     margin-top: 6rem;
 }
@@ -468,15 +469,6 @@ a.brand-link {
     mask-position: center;
     mask-repeat: no-repeat;
     mask-size: contain;
-}
-
-footer,
-section + section.spacing--large {
-    margin-top: 10.5rem;
-
-    @media (max-width: 1279px) {
-        margin-top: 6rem;
-    }
 }
 
 footer {

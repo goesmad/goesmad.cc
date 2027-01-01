@@ -247,7 +247,7 @@ export default () => {
                 </div>
             </section>
 
-            <section className="about spacing--large">
+            <section className="about spacing">
                 <div className="container narrow">
                     <div className="row row--heading">
                         <div className="col gray">
