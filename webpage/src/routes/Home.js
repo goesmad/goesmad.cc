@@ -154,11 +154,11 @@ export default () => {
                                 />
                                 <Card {...archiveByTitle.get('CrowsGoesMad 2019')} />
                                 <Card
-                                    thumbnail="/public/media/art/crowsgoesmad-concept.gif"
-                                    title="CrowsGoesMad Concept"
+                                    thumbnail="/public/media/art/crowsgoesmad-concept.gif?v=cd5751f6df73"
+                                    title="CrowsGoesMad Concept Art"
                                     date="2019-01-06"
                                     labels={['Design']}
-                                    url="/public/media/art/crowsgoesmad-concept.gif"
+                                    url="/public/media/art/crowsgoesmad-concept.gif?v=cd5751f6df73"
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
