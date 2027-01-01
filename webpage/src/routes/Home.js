@@ -74,7 +74,6 @@ export default () => {
                                     title="Elishkarl 2026"
                                     date="2026-12-28"
                                     labels={['Unity', 'Blender']}
-                                    desc="Karl follows his missing sister’s trail through the Silent Woods."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/elishkarl.mp4"
@@ -84,20 +83,24 @@ export default () => {
                                 />
                                 <Card {...archiveByTitle.get('Elishkarl 2019')} />
                                 <Card
+                                    thumbnail="/public/media/art/elishkarl-concept.gif"
+                                    title="Elishkarl Concept"
+                                    date="2019-05-07"
+                                    labels={['Design']}
+                                />
+                                <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
                                     title="LowOrbit"
                                     repositoryUrl="https://github.com/goesmad/low-orbit"
                                     date="2026-12-29"
-                                    labels={['JavaScript']}
+                                    labels={['JS']}
                                     url="/low-orbit/"
-                                    desc="An orbital flight game about steering a probe with gravity."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/engine-goes-dirt-2026-race.mp4"
                                     title="EngineGoesDirt 2026"
                                     date="2026-12-31"
                                     labels={['Unity', 'Blender']}
-                                    desc="Race through Red Mesa, Pine Hollow and Snowline in the Unity remake."
                                 />
                                 <Card {...archiveByTitle.get('EngineGoesDirt 2015')} />
                                 <Card
@@ -105,16 +108,15 @@ export default () => {
                                     title="CloudDog"
                                     repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/cloud-dog"
                                     date="2026-12-31"
-                                    labels={['JavaScript']}
+                                    labels={['JS']}
                                     url="/cloud-dog/"
-                                    desc="Steer a raincloud and call the collie to bring 30 flocks home before time runs out."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/paper-peaks-preview.mp4"
                                     title="PaperPeaks"
                                     repositoryUrl="https://github.com/goesmad/paper-peaks"
                                     date="2026-12-29"
-                                    labels={['JavaScript']}
+                                    labels={['JS']}
                                     url="/paper-peaks/"
                                 />
                                 <Card
@@ -122,9 +124,8 @@ export default () => {
                                     title="NoteSound 2026"
                                     repositoryUrl="https://github.com/goesmad/soft-signal"
                                     date="2026-12-29"
-                                    labels={['JavaScript', 'WebAudioAPI']}
+                                    labels={['JS', 'WebAudioAPI']}
                                     url="/soft-signal/"
-                                    desc="A musical memory game. Each round adds one note to a short synth melody."
                                 />
                                 <Card {...archiveByTitle.get('NoteSound 2017')} />
                                 <Card
@@ -132,9 +133,8 @@ export default () => {
                                     title="WhatIf"
                                     repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/whatif"
                                     date="2025-08-09"
-                                    labels={['Javascript', 'React', 'matter.js']}
+                                    labels={['JS', 'React', 'matter.js']}
                                     url="/whatif/"
-                                    desc="An evolution simulation that tracks changes in species populations over time."
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/artdashpuzzles-preview.mp4"
@@ -157,8 +157,7 @@ export default () => {
                                     title="SpaceGoesMad 2022"
                                     repositoryUrl="https://github.com/goesmad/spacegoesmad"
                                     date="2022-11-17"
-                                    labels={['Javascript', 'node.js', 'socket.io']}
-                                    desc="I built this version to experiment with synchronizing ships and projectiles over a network."
+                                    labels={['JS', 'node.js', 'socket.io']}
                                 />
                                 <Card {...archiveByTitle.get('SpaceGoesMad 2018')} />
                                 <Card
@@ -166,7 +165,7 @@ export default () => {
                                     title="KeysLost"
                                     repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/keys-lost"
                                     date="2021-01-20"
-                                    labels={['JavaScript']}
+                                    labels={['JS']}
                                     url="/keys-lost/"
                                 />
                                 {projects.map(project => <Card key={project.thumbnail} {...project} />)}

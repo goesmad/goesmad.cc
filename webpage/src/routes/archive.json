@@ -37,9 +37,8 @@
     "category": "game",
     "date": "2020-04-03",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
-    "desc": "A survival prototype for testing enemy sight lines, shooting and collisions.",
     "thumbnail": "/public/media/archive/bloodmelt.mp4",
     "url": "/bloodmelt/",
     "repositoryUrl": "https://github.com/goesmad/bloodmelt"
@@ -52,7 +51,6 @@
       "Java",
       "libGDX"
     ],
-    "desc": "An early side-scrolling version. I drew the tiles and built the first level in Tiled.",
     "thumbnail": "/public/media/archive/elishkarl-2016.mp4",
     "url": "/bloodmelt-2016/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elishkarl-2016"
@@ -63,7 +61,7 @@
     "date": "2019-10-20",
     "labels": [
       "Android",
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/three-a0.mp4",
     "url": "/three-a0/",
@@ -74,7 +72,7 @@
     "category": "game",
     "date": "2019-07-02",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/karlgoesmad-2019.mp4",
     "url": "/karlgoesmad-2019/",
@@ -85,7 +83,7 @@
     "category": "game",
     "date": "2019-03-03",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/crowsgoesmad-2019.mp4",
     "url": "/crowsgoesmad-2019/",
@@ -96,7 +94,7 @@
     "category": "app",
     "date": "2018-11-02",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/luika.mp4",
     "url": "/luika/",
@@ -107,7 +105,7 @@
     "category": "app",
     "date": "2018-10-28",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/elematics.mp4",
     "url": "/elematics/",
@@ -118,9 +116,8 @@
     "category": "game",
     "date": "2018-03",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
-    "desc": "An arcade shooter with enemy formations and ship upgrades.",
     "thumbnail": "/public/media/archive/spacegoesmad-2018.mp4",
     "url": "/spacegoesmad-2018/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/spacegoesmad-2018"
@@ -130,7 +127,7 @@
     "category": "design",
     "date": "2017-11-30",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/my-little-bars.mp4",
     "url": "/my-little-bars/",
@@ -142,7 +139,7 @@
     "category": "app",
     "date": "2017-09-10",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/hands-off.mp4",
     "url": "/hands-off/",
@@ -153,7 +150,7 @@
     "category": "game",
     "date": "2017-07-01",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/quick-math.mp4",
     "url": "/quick-math/",
@@ -164,7 +161,7 @@
     "category": "game",
     "date": "2017-06-24",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/bumpy.mp4",
     "url": "/bumpy/",
@@ -175,7 +172,7 @@
     "category": "design",
     "date": "2017-06-13",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/webth.mp4",
     "url": "/webth/",
@@ -186,7 +183,7 @@
     "category": "design",
     "date": "2017-06-10",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/bubbles.mp4",
     "url": "/bubbles/",
@@ -246,7 +243,7 @@
     "category": "app",
     "date": "2017-05-18",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/colde.mp4",
     "url": "/colde/",
@@ -280,7 +277,7 @@
     "category": "app",
     "date": "2017-04-08",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/note-sound.mp4",
     "url": "/note-sound/",
@@ -291,7 +288,7 @@
     "category": "game",
     "date": "2017-02-11",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/bomberman.mp4",
     "url": "/bomberman/",
@@ -302,7 +299,7 @@
     "category": "game",
     "date": "2017-01-18",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/comems.mp4",
     "url": "/comems/",
@@ -325,7 +322,7 @@
     "category": "design",
     "date": "2016-10-29",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/messness.mp4",
     "url": "/messness/",
@@ -348,7 +345,7 @@
     "category": "app",
     "date": "2016-07-03",
     "labels": [
-      "JavaScript"
+      "JS"
     ],
     "thumbnail": "/public/media/archive/guidelines-calculator.mp4",
     "url": "/guidelines-calculator/",
