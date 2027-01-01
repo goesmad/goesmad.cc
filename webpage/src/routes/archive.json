@@ -61,10 +61,11 @@
     "category": "app",
     "date": "2019-10-20",
     "labels": [
-      "Android",
+      "HTML",
       "JS"
     ],
     "thumbnail": "/public/media/archive/three-a0.mp4",
+    "playable": true,
     "url": "/three-a0/",
     "repositoryUrl": "https://github.com/goesmad/three-a0"
   },
@@ -100,6 +101,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/luika.mp4",
+    "playable": true,
     "url": "/luika/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/luika"
   },
@@ -111,6 +113,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/elematics.mp4",
+    "playable": true,
     "url": "/elematics/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/elematics"
   },
@@ -134,6 +137,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/my-little-bars.mp4",
+    "playable": true,
     "url": "/my-little-bars/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/my-little-bars",
     "showOnHome": true
@@ -146,6 +150,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/hands-off.mp4",
+    "playable": true,
     "url": "/hands-off/",
     "repositoryUrl": "https://github.com/goesmad/hands-off"
   },
@@ -215,6 +220,7 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/speedrun-one.mp4",
+    "playable": true,
     "url": "/speedrun-one/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-one",
     "showOnHome": true
@@ -228,6 +234,7 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/speedrun-two.mp4",
+    "playable": true,
     "url": "/speedrun-two/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/speedrun-two",
     "showOnHome": true
@@ -240,6 +247,7 @@
       "CSS"
     ],
     "thumbnail": "/public/media/archive/web-elements.mp4",
+    "playable": true,
     "url": "/web-elements/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/web-elements",
     "showOnHome": true
@@ -252,6 +260,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/colde.mp4",
+    "playable": true,
     "url": "/colde/",
     "repositoryUrl": "https://github.com/goesmad/goesmad.cc/tree/main/archive/colde"
   },
@@ -357,6 +366,7 @@
       "JS"
     ],
     "thumbnail": "/public/media/archive/guidelines-calculator.mp4",
+    "playable": true,
     "url": "/guidelines-calculator/",
     "repositoryUrl": "https://github.com/goesmad/guidelines-calculator"
   },
