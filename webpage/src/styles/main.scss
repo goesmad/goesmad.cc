@@ -470,12 +470,22 @@ a.brand-link {
     mask-size: contain;
 }
 
+footer,
+section + section.spacing--large {
+    margin-top: 10.5rem;
+
+    @media (max-width: 1279px) {
+        margin-top: 6rem;
+    }
+}
+
 footer {
-    margin: 10.5rem 0 4.5rem;
+    margin-inline: 0;
+    margin-bottom: 4.5rem;
     user-select: none;
 
     @media (max-width: 1279px) {
-        margin: 6rem 0 3rem;
+        margin-bottom: 3rem;
     }
 
     .icons-group {

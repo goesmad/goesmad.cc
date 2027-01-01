@@ -247,13 +247,11 @@ export default () => {
                 </div>
             </section>
 
-            <SectionSeparator />
-
-            <section className="about spacing">
+            <section className="about spacing--large">
                 <div className="container narrow">
                     <div className="row row--heading">
                         <div className="col gray">
-                            <h2 className="margin-top fs1">GamesGoesMad is a&nbsp;final destination for me having fun creating games, apps and&nbsp;lots of experiments with web technologies like #python #c++ #js #php #html #css #blender #vscode #godot #arduino #ai #codex #claude.</h2>
+                            <h2 className="fs1">GamesGoesMad is a&nbsp;final destination for me having fun creating games, apps and&nbsp;lots of experiments with web technologies like #python #c++ #js #php #html #css #blender #vscode #godot #arduino #ai #codex #claude.</h2>
                             <p className="margin-top">I'm passionate about creation, both in the digital world and&nbsp;beyond. My life revolves around design and&nbsp;web development. I've been immersed in game development for as long as I can remember, engaging in everything from playing and&nbsp;designing to programming and&nbsp;experimenting. I have a&nbsp;deep appreciation for pixel art, simplicity, retro aesthetics, and&nbsp;both 2D and&nbsp;3D games. This space represents my aspiration to one day make a&nbsp;significant impact with something truly meaningful — perhaps a&nbsp;game, an app, or&nbsp;something entirely different.</p>
                             <p className="margin-top">Thank you for visiting,<br />M</p>
                         </div>
