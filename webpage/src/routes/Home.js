@@ -83,17 +83,11 @@ export default () => {
                                 />
                                 <Card {...archiveByTitle.get('Elishkarl 2019')} />
                                 <Card
-                                    thumbnail="/public/media/art/elishkarl-concept.gif"
-                                    title="Elishkarl Concept"
-                                    date="2019-05-07"
-                                    labels={['Design']}
-                                />
-                                <Card
-                                    thumbnail="/public/media/art/elishkarl-concept-art.gif"
+                                    thumbnail="/public/media/art/elishkarl-concept-art.gif?v=8cccdf74b759"
                                     title="Elishkarl Concept Art"
                                     date="2019-04-28"
                                     labels={['Design']}
-                                    url="/public/media/art/elishkarl-concept-art.gif"
+                                    url="/public/media/art/elishkarl-concept-art.gif?v=8cccdf74b759"
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
