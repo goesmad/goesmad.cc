@@ -89,6 +89,20 @@ export default () => {
                                     labels={['Design']}
                                 />
                                 <Card
+                                    thumbnail="/public/media/art/elishkarl-sketch-14.mp4"
+                                    title="Elishkarl Sketch 14"
+                                    date="2019-04-28"
+                                    labels={['Design']}
+                                    url="/public/media/art/elishkarl-sketch-14.png"
+                                />
+                                <Card
+                                    thumbnail="/public/media/art/elishkarl-sketch-05.mp4"
+                                    title="Elishkarl Sketch 05"
+                                    date="2018-11-12"
+                                    labels={['Design']}
+                                    url="/public/media/art/elishkarl-sketch-05.png"
+                                />
+                                <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
                                     title="LowOrbit"
                                     repositoryUrl="https://github.com/goesmad/low-orbit"
