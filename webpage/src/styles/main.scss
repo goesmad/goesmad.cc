@@ -658,7 +658,7 @@ footer * {
                 display: flex;
                 flex-wrap: wrap;
                 gap: $space-1 $space-2;
-                margin: 0 0 $space-2;
+                margin: $space-1 0 $space-2;
 
                 .label {
                     margin: 0;
