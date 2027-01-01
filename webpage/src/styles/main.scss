@@ -538,27 +538,30 @@ footer * {
 
 
 .grid--featured > .container {
-    max-width: none;
-    padding-inline: clamp(1.5rem, 3vw, 2.5rem);
-}
+    --card-columns: 1;
+    --card-gap: 1.5rem;
 
-.row--cards > .col {
-    min-width: 0;
+    // The original 1480px grid fit four 351px cards and three gaps.
+    max-width: calc(var(--card-columns) * (351px + var(--card-gap)) - var(--card-gap) + 3rem);
+
+    @media (min-width: 640px)  { --card-columns: 2; }
+    @media (min-width: 960px)  { --card-columns: 3; }
+    @media (min-width: 1280px) { --card-columns: 4; }
+    @media (min-width: 1600px) { --card-columns: 5; }
+    @media (min-width: 1920px) { --card-columns: 6; }
 }
 
 .cards {
-    --card-min-width: 280px;
-
     display: grid;
-    grid-template-columns: repeat(var(--card-columns, auto-fill), minmax(min(100%, var(--card-min-width)), 1fr));
+    grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr));
     align-items: start;
-    gap: 1.5rem;
+    gap: var(--card-gap);
 
     &.cards--masonry {
         grid-auto-rows: 1px;
         grid-auto-flow: row dense;
         row-gap: 0;
-        margin-bottom: -1.5rem;
+        margin-bottom: calc(-1 * var(--card-gap));
     }
 
     .card {
