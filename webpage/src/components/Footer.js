@@ -25,6 +25,12 @@ export default () => {
                             <a className="brand-link" href="https://x.com/goesmadcc" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">
                                 <Icon type="twitter" />
                             </a>
+                            <a className="brand-link" href="https://www.threads.com/@goesmadcc" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads">
+                                <Icon type="threads" />
+                            </a>
+                            <a className="brand-link" href="https://www.instagram.com/goesmadcc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                                <Icon type="instagram" />
+                            </a>
                             <a className="brand-link" href="https://www.tiktok.com/@goesmadcc" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
                                 <Icon type="tiktok" />
                             </a>
