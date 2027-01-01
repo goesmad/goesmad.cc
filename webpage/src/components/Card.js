@@ -66,7 +66,7 @@ function Preview({ src, poster, backdropRef }) {
 }
 
 export default (props) => {
-    const slug = props.title.toLowerCase();
+    const slug = props.slug ?? props.title.toLowerCase();
     const url = props.playable ? props.url : undefined;
     const backdropRef = React.useRef(null);
 

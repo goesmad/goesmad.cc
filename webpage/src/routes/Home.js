@@ -84,9 +84,10 @@ export default () => {
                                 <Card {...archiveByTitle.get('Elishkarl 2019')} />
                                 <Card
                                     thumbnail="/public/media/art/elishkarl-concept-art.gif?v=8cccdf74b759"
-                                    title="Elishkarl Concept Art"
+                                    slug="elishkarl concept art"
+                                    title="Elishkarl"
                                     date="2019-04-28"
-                                    labels={['Design']}
+                                    labels={['Concept']}
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
@@ -160,9 +161,10 @@ export default () => {
                                 <Card {...archiveByTitle.get('CrowsGoesMad 2019')} />
                                 <Card
                                     thumbnail="/public/media/art/crowsgoesmad-concept.gif?v=cd5751f6df73"
-                                    title="CrowsGoesMad Concept Art"
+                                    slug="crowsgoesmad concept art"
+                                    title="CrowsGoesMad"
                                     date="2019-01-06"
-                                    labels={['Design']}
+                                    labels={['Concept']}
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
@@ -173,16 +175,18 @@ export default () => {
                                 />
                                 <Card
                                     thumbnail="/public/media/art/spacegoesmad-concept-art-2022.gif"
-                                    title="SpaceGoesMad Concept Art 2022"
+                                    slug="spacegoesmad concept art 2022"
+                                    title="SpaceGoesMad 2022"
                                     date="2022-11-21"
-                                    labels={['Design']}
+                                    labels={['Concept']}
                                 />
                                 <Card {...archiveByTitle.get('SpaceGoesMad 2018')} />
                                 <Card
                                     thumbnail="/public/media/art/spacegoesmad-concept-art-2018.gif"
-                                    title="SpaceGoesMad Concept Art 2018"
+                                    slug="spacegoesmad concept art 2018"
+                                    title="SpaceGoesMad 2018"
                                     date="2018-02-22"
-                                    labels={['Design']}
+                                    labels={['Concept']}
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/keys-lost-preview.mp4"

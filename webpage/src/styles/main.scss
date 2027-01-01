@@ -670,6 +670,10 @@ footer * {
             }
         }
 
+        .card--title {
+            line-height: 1.1;
+        }
+
         .card--desc {
             font-size: max(.9rem * $font-size--scale, 12px);
             line-height: 1.5;
