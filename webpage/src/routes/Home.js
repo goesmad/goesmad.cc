@@ -169,6 +169,20 @@ export default () => {
                                 />
                                 <Card {...archiveByTitle.get('SpaceGoesMad 2018')} />
                                 <Card
+                                    thumbnail="/public/media/art/spacegoesmad-concept-art-2022.gif"
+                                    title="SpaceGoesMad Concept Art 2022"
+                                    date="2022-11-21"
+                                    labels={['Design']}
+                                    url="/public/media/art/spacegoesmad-concept-art-2022.gif"
+                                />
+                                <Card
+                                    thumbnail="/public/media/art/spacegoesmad-concept-art-2018.gif"
+                                    title="SpaceGoesMad Concept Art 2018"
+                                    date="2018-02-22"
+                                    labels={['Design']}
+                                    url="/public/media/art/spacegoesmad-concept-art-2018.gif"
+                                />
+                                <Card
                                     thumbnail="../../public/media/games/keys-lost-preview.mp4"
                                     title="KeysLost"
                                     repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/keys-lost"
