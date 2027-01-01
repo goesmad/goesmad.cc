@@ -19,7 +19,7 @@ export default () => {
                 <div className="row align-h-space align-v-center  margin-top-1 lh1-6">
                     <div className="col">
                         <div className="icons-group">
-                            <a className="brand-link" href="https://github.com/goesmad" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                            <a className="brand-link" href="https://github.com/goesmadcc" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
                                 <Icon type="github" />
                             </a>
                             <a className="brand-link" href="https://x.com/goesmadcc" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" title="X (Twitter)">

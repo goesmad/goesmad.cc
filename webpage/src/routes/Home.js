@@ -122,7 +122,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/low-orbit-preview.mp4"
                                     title="LowOrbit"
-                                    repositoryUrl="https://github.com/goesmad/low-orbit"
+                                    repositoryUrl="https://github.com/goesmadcc/low-orbit"
                                     date="2026-12-29"
                                     labels={['JS']}
                                     playable
@@ -138,7 +138,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/cloud-dog-preview.mp4"
                                     title="CloudDog"
-                                    repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/cloud-dog"
+                                    repositoryUrl="https://github.com/goesmadcc/goesmad.cc/tree/main/webpage/games/cloud-dog"
                                     date="2026-12-31"
                                     labels={['JS']}
                                     playable
@@ -147,7 +147,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/paper-peaks-preview.mp4"
                                     title="PaperPeaks"
-                                    repositoryUrl="https://github.com/goesmad/paper-peaks"
+                                    repositoryUrl="https://github.com/goesmadcc/paper-peaks"
                                     date="2026-12-29"
                                     labels={['JS']}
                                     playable
@@ -156,7 +156,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/soft-signal-preview.mp4"
                                     title="NoteSound 2026"
-                                    repositoryUrl="https://github.com/goesmad/soft-signal"
+                                    repositoryUrl="https://github.com/goesmadcc/soft-signal"
                                     date="2026-12-29"
                                     labels={['JS', 'WebAudioAPI']}
                                     playable
@@ -166,7 +166,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/whatif-preview.mp4"
                                     title="WhatIf"
-                                    repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/whatif"
+                                    repositoryUrl="https://github.com/goesmadcc/goesmad.cc/tree/main/whatif"
                                     date="2025-08-09"
                                     labels={['JS', 'React', 'matter.js']}
                                     playable
@@ -175,7 +175,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/artdashpuzzles-preview.mp4"
                                     title="ArtDashPuzzles"
-                                    repositoryUrl="https://github.com/goesmad/artdashpuzzles"
+                                    repositoryUrl="https://github.com/goesmadcc/artdashpuzzles"
                                     date="2024-05-11"
                                     labels={['Godot']}
                                     playable
@@ -184,7 +184,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/crowsgoesmad-preview.mp4"
                                     title="CrowsGoesMad 2024"
-                                    repositoryUrl="https://github.com/goesmad/crowsgoesmad"
+                                    repositoryUrl="https://github.com/goesmadcc/crowsgoesmad"
                                     date="2024-01-27"
                                     labels={['Godot']}
                                 />
@@ -199,7 +199,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/spacegoesmad.mp4"
                                     title="SpaceGoesMad 2022"
-                                    repositoryUrl="https://github.com/goesmad/spacegoesmad"
+                                    repositoryUrl="https://github.com/goesmadcc/spacegoesmad"
                                     date="2022-11-17"
                                     labels={['JS', 'node.js', 'socket.io']}
                                 />
@@ -221,7 +221,7 @@ export default () => {
                                 <Card
                                     thumbnail="../../public/media/games/keys-lost-preview.mp4"
                                     title="KeysLost"
-                                    repositoryUrl="https://github.com/goesmad/goesmad.cc/tree/main/webpage/games/keys-lost"
+                                    repositoryUrl="https://github.com/goesmadcc/goesmad.cc/tree/main/webpage/games/keys-lost"
                                     date="2021-01-20"
                                     labels={['JS']}
                                     playable
