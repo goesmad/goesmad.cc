@@ -558,7 +558,8 @@ footer * {
     gap: var(--card-gap);
 
     @media (width < 640px) {
-        max-width: 85vw;
+        // Fill the padded container through 360px without a jump above it.
+        max-width: max(85vw, 360px - 3rem);
         margin-inline: auto;
     }
 
