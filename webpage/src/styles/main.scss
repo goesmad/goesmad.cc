@@ -541,10 +541,12 @@ footer * {
     --card-columns: 1;
     --card-gap: 1.5rem;
 
-    // The original 1480px grid fit four 351px cards and three gaps.
-    max-width: calc(var(--card-columns) * (351px + var(--card-gap)) - var(--card-gap) + 3rem);
+    @media (min-width: 640px) {
+        --card-columns: 2;
+        // The original 1480px grid fit four 351px cards and three gaps.
+        max-width: calc(var(--card-columns) * (351px + var(--card-gap)) - var(--card-gap) + 3rem);
+    }
 
-    @media (min-width: 640px)  { --card-columns: 2; }
     @media (min-width: 960px)  { --card-columns: 3; }
     @media (min-width: 1280px) { --card-columns: 4; }
     @media (min-width: 1600px) { --card-columns: 5; }
@@ -556,12 +558,6 @@ footer * {
     grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr));
     align-items: start;
     gap: var(--card-gap);
-
-    @media (width < 640px) {
-        // Fill the padded container through 360px without a jump above it.
-        max-width: max(85vw, 360px - 3rem);
-        margin-inline: auto;
-    }
 
     &.cards--masonry {
         grid-auto-rows: 1px;
