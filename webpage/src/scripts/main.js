@@ -2,7 +2,7 @@ import api from './api.js';
 
 const goesmad = {
     meta: {
-        title: 'GamesGoesMad'
+        title: 'GoesMad.cc'
     },
     
     api: api
