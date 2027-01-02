@@ -7,7 +7,7 @@ import Card  from '../components/Card.js';
 const archiveByTitle = new Map(archive.map(project => [project.title, project]));
 const promotedTitles = new Set([
     'Elishkarl 2019',
-    'EngineGoesDirt 2015',
+    'Dirtway 2015',
     'NoteSound 2017',
     'CrowsGoesMad 2019',
     'SpaceGoesMad 2018',
@@ -130,11 +130,11 @@ export default () => {
                                 />
                                 <Card
                                     thumbnail="../../public/media/games/engine-goes-dirt-2026-race.mp4"
-                                    title="EngineGoesDirt 2026"
+                                    title="Dirtway 2026"
                                     date="2026-12-31"
                                     labels={['Unity', 'Blender']}
                                 />
-                                <Card {...archiveByTitle.get('EngineGoesDirt 2015')} />
+                                <Card {...archiveByTitle.get('Dirtway 2015')} />
                                 <Card
                                     thumbnail="../../public/media/games/cloud-dog-preview.mp4"
                                     title="CloudDog"
